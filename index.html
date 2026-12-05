@@ -349,10 +349,10 @@ footer a{color:#f6efe6;text-decoration:none}footer a:hover{color:var(--brand)}
     <div class="contact-box"><ul class="rv"><li><span>Phone</span><a href="tel:8765987831">876 598 7831</a></li>
 <li><span>WhatsApp</span><a href="https://wa.me/18765987831">Message us</a></li>
 <li><span>Find us</span><a href="https://www.google.com/maps/search/?api=1&query=Merchant's%20Dessert%20Studio%20Jamaica">Jamaica</a></li></ul></div>
-    <div class="owner-card rv"><p><strong>Antoney, this part is for you</strong>Answer a few questions so Aaron can finish your website. It takes about 10 minutes.</p><a href="assistant.html">Open your assistant →</a></div></div></section>
+    <div class="owner-card rv"><p><strong>Antoney, this part is for you</strong>Answer a few questions so Aaron can finish your website. It takes about 10 minutes.</p><a href="./?owner=1">Open your assistant →</a></div></div></section>
 <!--/s:contact-->
 </main>
-<footer><div class="wrap"><span>© 2026 Merchant&#39;s Dessert Studio · Jamaica</span><a href="assistant.html">For the owner</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Merchant&#39;s Dessert Studio · Jamaica</span><a href="./?owner=1">For the owner</a></div></footer>
 <script>
 // Intro: once per visit, skippable, skipped for the owner's assistant links and reduced motion.
 (function () {
@@ -390,6 +390,31 @@ fetch("https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv
     const qty = card && card.querySelector('input[type=number]');
     if (it.soldOut && qty) { qty.value = 0; qty.disabled = true; card.classList.add('out'); p.textContent += ' · Sold out'; }
   });
+  // Details the owner gave his assistant appear on the site by themselves (Settings tab of the Sheet).
+  const info = m.info || {};
+  const order = document.getElementById('order');
+  if (/^off$/i.test(info['Online ordering'] || '') && order) {
+    const form = order.querySelector('form');
+    if (form) form.hidden = true;
+    const head = order.querySelector('.head');
+    head.querySelector('.badge')?.remove();
+    head.querySelector('h2').innerHTML = 'Online ordering <em>opens in March</em>';
+    head.querySelector('p').innerHTML = 'Until then, message us on WhatsApp to order. <a href="https://wa.me/' + String(m.whatsapp || '18765987831').replace(/\D/g, '') + '">Message us</a>';
+  }
+  const how = info['Pickup or delivery'] || '';
+  const radio = (v) => order && order.querySelector('input[name=fulfilment][value=' + v + ']');
+  if (/pickup only/i.test(how) && radio('delivery')) { radio('delivery').closest('label').hidden = true; order.querySelector('textarea[name=address]')?.closest('label')?.setAttribute('hidden', ''); }
+  if (/delivery only/i.test(how) && radio('pickup')) { radio('pickup').closest('label').hidden = true; radio('delivery').checked = true; }
+  const note = (text) => { if (!order || !text) return; const s = document.createElement('small'); s.textContent = text; order.querySelector('.ofields .btn')?.before(s); };
+  if (info['Notice needed']) note('Please order at least ' + info['Notice needed'] + ' ahead.');
+  if (info['Delivery areas and fee'] && !/pickup only/i.test(how)) note('Delivery: ' + info['Delivery areas and fee']);
+  if (info['Payment note']) { const pn = [...(order?.querySelectorAll('.ofields small') || [])].find((x) => /reference and the payment/.test(x.textContent)); if (pn) pn.textContent = info['Payment note']; }
+  const list = document.querySelector('#contact ul');
+  const add = (label, value) => { if (!list || !value) return; const li = document.createElement('li'); const sp = document.createElement('span'); sp.textContent = label; const p = document.createElement('p'); p.textContent = value; li.append(sp, p); list.append(li); };
+  if (info['Area']) { const a = list?.querySelector('a[href*="maps"]'); if (a) { a.textContent = info['Area']; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info['Area'] + ', Jamaica'); } }
+  add('Hours', info['Opening hours']);
+  if (info['Social']) { const h = info['Social'].replace(/^@/, ''); if (list) { const li = document.createElement('li'); li.innerHTML = '<span>Instagram</span>'; const a = document.createElement('a'); a.href = 'https://instagram.com/' + encodeURIComponent(h); a.textContent = '@' + h; li.append(a); list.append(li); } }
+  if (info['Our story']) { const ps = document.querySelectorAll('#about p'); const p = ps[ps.length - 1]; if (p) p.textContent = info['Our story']; }
 }).catch(() => {});
 </script>
 <link rel="stylesheet" href="owner/bot.css">

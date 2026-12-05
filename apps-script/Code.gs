@@ -19,7 +19,8 @@ const CURRENCY = 'J$';
 const MAX_PER_ITEM = 10;
 const TABS = {
   Orders: ['Date', 'Reference', 'Status', 'Name', 'Phone', 'Email', 'Pickup / delivery', 'Address', 'Wanted', 'Items', 'Total', 'Notes'],
-  Answers: ['Date', 'Session', 'Question id', 'Question', 'Answer'],
+  Answers: ['Date', 'Session', 'Question id', 'Question', 'Answer', 'Used on the website'],
+  Conversation: ['Date', 'Session', 'Who', 'Message'],
   Menu: ['Item', 'Price', 'Description', 'Sold out'],
   Settings: ['Setting', 'Value'],
 };
@@ -33,7 +34,7 @@ const DEFAULT_MENU = [
 const DEFAULT_SETTINGS = [
   ['Business name', "Merchant's Dessert Studio"],
   ['WhatsApp', '18765987831'],
-  ['Website', 'https://aaron-c-p.github.io/Merchant-s-Dessert-Studio/'],
+  ['Website', 'https://merchant-desserts.vercel.app/'],
   ['Bank', ''],
   ['Account name', ''],
   ['Account number', ''],
@@ -41,7 +42,32 @@ const DEFAULT_SETTINGS = [
   ['Branch', ''],
   ['Payment note', 'A 50% deposit confirms your order. Send your proof of payment on WhatsApp with your order number.'],
   ['Notify email', ''],
+  ['Designer email', ''],
 ];
+
+/**
+ * What each assistant answer changes on the website. Prices go into the Menu tab; everything else into Settings, which
+ * the website reads (see doGet). So the owner answers once and the site updates by itself.
+ */
+const APPLY = {
+  p_banana: { menu: 'Banana bread' },
+  p_loaf: { menu: 'Strawberry cheesecake loaf' },
+  p_jelly: { menu: 'Strawberry jelly cream cake' },
+  p_classic: { menu: 'Classic cheesecake loaf' },
+  christmas: { setting: 'Online ordering', value: (v) => (/^yes/i.test(v) ? 'On' : 'Off') },
+  fulfil: { setting: 'Pickup or delivery' },
+  delivery: { setting: 'Delivery areas and fee' },
+  notice: { setting: 'Notice needed' },
+  deposit: { setting: 'Payment note', value: (v) => (/^yes/i.test(v) ? 'A 50% deposit confirms your order. Send your proof of payment on WhatsApp with your order number.'
+    : /full/i.test(v) ? 'Small items are paid in full and cakes need a 50% deposit. Send your proof of payment on WhatsApp with your order number.' : null) },
+  location: { setting: 'Area' },
+  hours: { setting: 'Opening hours' },
+  story: { setting: 'Our story' },
+  instagram: { setting: 'Social' },
+  plan: { setting: 'Website payment plan' },
+  pay_day: { setting: 'Website payment day' },
+  agree: { setting: 'Website plan agreed', email: true },
+};
 
 /**
  * The Google Sheet everything is recorded in. If this script is attached to a Sheet, that Sheet. If it is a standalone
@@ -85,13 +111,78 @@ function setup() {
   const blank = ss.getSheetByName('Sheet1');
   if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
   Logger.log('Ready. Your Sheet: ' + ss.getUrl());
+  Logger.log('Admin key (type it into admin.html once): ' + adminKey_());
+}
+
+/** Run from the editor if you need the admin key again. */
+function showAdminKey() { Logger.log('Admin key: ' + adminKey_()); }
+function adminKey_() {
+  const props = PropertiesService.getScriptProperties();
+  let key = props.getProperty('ADMIN_KEY');
+  if (!key) { key = Utilities.getUuid().replace(/-/g, '').slice(0, 20); props.setProperty('ADMIN_KEY', key); }
+  return key;
+}
+
+/** Everything the admin page shows, as JSON. Only with the admin key; bank account numbers are masked. */
+function admin_(p) {
+  const out = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  if (!key || String(p.key || '') !== key) { Utilities.sleep(800); return out({ ok: false, error: key ? 'Wrong admin key.' : 'Run setup in the Apps Script editor first: it makes the admin key.' }); }
+  const rows = (name, limit) => {
+    const v = sheet_(name).getDataRange().getValues();
+    const head = v.shift() || [];
+    const body = limit ? v.slice(-limit) : v;
+    return body.filter((r) => r.some((c) => c !== '')).map((r) => { const o = {}; head.forEach((h, i) => (o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i])); return o; });
+  };
+  const settings = settings_();
+  if (settings['Account number']) settings['Account number'] = '•••• ' + String(settings['Account number']).slice(-4);
+  return out({ ok: true, business: businessName_(), at: new Date().toISOString(), sheet: ss_().getUrl(),
+    orders: rows('Orders'), answers: rows('Answers'), conversation: rows('Conversation', 3000), menu: menu_(), settings: settings });
 }
 
 // ---------- reading the sheet ----------
 function sheet_(name) {
-  const sh = ss_().getSheetByName(name);
+  const ss = ss_();
+  let sh = ss.getSheetByName(name);
+  if (!sh && TABS[name]) { // a tab added in a later version: make it rather than fail
+    sh = ss.insertSheet(name);
+    sh.appendRow(TABS[name]);
+    sh.getRange(1, 1, 1, TABS[name].length).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
   if (!sh) throw new Error('Run setup once: the "' + name + '" tab is missing.');
   return sh;
+}
+function setSetting_(name, value) {
+  const sh = sheet_('Settings');
+  const rows = sh.getDataRange().getValues();
+  const at = rows.findIndex((r, i) => i > 0 && String(r[0]).trim() === name);
+  if (at > 0) sh.getRange(at + 1, 2).setValue(safe_(value));
+  else sh.appendRow([name, safe_(value)]);
+}
+function setPrice_(item, value) {
+  const n = Number(String(value).replace(/[^0-9.]/g, ''));
+  if (!n) return false;
+  const sh = sheet_('Menu');
+  const rows = sh.getDataRange().getValues();
+  const at = rows.findIndex((r, i) => i > 0 && String(r[0]).trim().toLowerCase() === item.toLowerCase());
+  if (at > 0) sh.getRange(at + 1, 2).setValue(n);
+  else sh.appendRow([item, n, '', false]);
+  return true;
+}
+/** Puts one answer onto the website. Returns a note for the Answers tab saying where it went. */
+function apply_(id, answer) {
+  const rule = APPLY[id];
+  if (!rule) return '';
+  if (rule.menu) return setPrice_(rule.menu, answer) ? 'Menu price: ' + rule.menu : '';
+  const value = rule.value ? rule.value(answer) : answer;
+  if (value == null) return '';
+  setSetting_(rule.setting, value);
+  if (rule.email) {
+    const to = settings_()['Designer email'];
+    if (to) { try { MailApp.sendEmail(to, businessName_() + ': website payment plan agreed', answer); } catch (err) { /* recorded anyway */ } }
+  }
+  return 'Settings: ' + rule.setting;
 }
 function settings_() {
   const out = {};
@@ -117,7 +208,9 @@ const safe_ = (v) => (/^[=+\-@]/.test(String(v)) ? "'" + v : v);
 function doGet(e) {
   if (e && e.parameter && e.parameter.menu) {
     const s = settings_();
-    return ContentService.createTextOutput(JSON.stringify({ currency: CURRENCY, whatsapp: s['WhatsApp'] || '', items: menu_() })).setMimeType(ContentService.MimeType.JSON);
+    const info = {};
+    ['Online ordering', 'Pickup or delivery', 'Delivery areas and fee', 'Notice needed', 'Payment note', 'Area', 'Opening hours', 'Our story', 'Social'].forEach((k) => { if (s[k]) info[k] = s[k]; });
+    return ContentService.createTextOutput(JSON.stringify({ currency: CURRENCY, whatsapp: s['WhatsApp'] || '', items: menu_(), info: info })).setMimeType(ContentService.MimeType.JSON);
   }
   return page_('Inbox is running', '<p>This address records orders and answers for ' + esc_(businessName_()) + '.</p>');
 }
@@ -125,10 +218,12 @@ function doGet(e) {
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return page_('Thank you', '<p>Thank you.</p>'); // hidden field only bots fill in
+  if (p.form === 'admin') return admin_(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     if (p.form === 'assistant') return saveAnswers_(p);
+    if (p.form === 'log') return saveLog_(p);
     return saveOrder_(p);
   } catch (err) {
     return page_('Something went wrong', '<p>' + esc_(err.message) + '</p><p>Please go back and try again, or message us on WhatsApp.</p>');
@@ -142,6 +237,7 @@ function saveOrder_(p) {
   const s = settings_();
   const back = s['Website'] || '';
   const fail = (msg) => page_('Your order wasn’t sent', '<p>' + esc_(msg) + '</p>' + (back ? '<p><a class="btn" target="_top" href="' + esc_(back) + '#order">Go back and fix it</a></p>' : '<p>Please go back and fix it.</p>'));
+  if (/^off$/i.test(s['Online ordering'] || '')) return fail('Online ordering is closed right now. Please message us on WhatsApp to order.');
   const name = clean_(p.name, 80), phone = clean_(p.phone, 40);
   if (!name) return fail('Please add your name.');
   if (String(phone).replace(/\D/g, '').length < 7) return fail('Please add a phone number we can reach you on.');
@@ -208,11 +304,28 @@ function saveAnswers_(p) {
     if (!answer) return;
     count++;
     const ask = clean_(p['ask_' + id], 300);
+    let used = '';
+    try { used = apply_(id, answer); } catch (err) { used = 'Not applied: ' + err.message; }
+    const row = [new Date(), session, id, ask, safe_(answer), used];
     const at = rows.findIndex((r, i) => i > 0 && r[1] === session && r[2] === id);
-    if (at > 0) sh.getRange(at + 1, 1, 1, 5).setValues([[new Date(), session, id, ask, safe_(answer)]]);
-    else { sh.appendRow([new Date(), session, id, ask, safe_(answer)]); rows.push([null, session, id]); }
+    if (at > 0) sh.getRange(at + 1, 1, 1, 6).setValues([row]);
+    else { sh.appendRow(row); rows.push([null, session, id]); }
   });
+  if (!sh.getRange(1, 6).getValue()) sh.getRange(1, 6).setValue('Used on the website').setFontWeight('bold');
   return page_('Thank you', '<h1>Thank you!</h1><p>We received ' + count + ' answer' + (count === 1 ? '' : 's') + '. Aaron will use them to finish your website.</p><p class="muted">You can open the link again any time to change an answer.</p>');
+}
+
+/** The whole conversation with the assistant, message by message, in the Conversation tab. */
+function saveLog_(p) {
+  const session = clean_(p.session, 40) || 'unknown';
+  let lines = [];
+  try { lines = JSON.parse(p.lines || '[]'); } catch (err) { lines = []; }
+  const rows = lines.slice(0, 200).map((l) => [l.at ? new Date(l.at) : new Date(), session, clean_(l.who, 20) === 'me' ? 'Owner' : 'Assistant', safe_(clean_(l.text, 1500))]);
+  if (rows.length) {
+    const sh = sheet_('Conversation');
+    sh.getRange(sh.getLastRow() + 1, 1, rows.length, 4).setValues(rows);
+  }
+  return page_('Saved', '<p>Saved ' + rows.length + ' messages.</p>');
 }
 
 // ---------- page ----------

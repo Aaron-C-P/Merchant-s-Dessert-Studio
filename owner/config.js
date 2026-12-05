@@ -4,6 +4,42 @@ window.MDS_ASSISTANT = {
   "owner": "Antoney",
   "designer": "Aaron",
   "business": "Merchant's Dessert Studio",
+  // The assistant speaks for Aaron, with his photo.
+  "name": "Aaron’s assistant",
+  "avatar": "owner/aaron.jpg",
+  // How to reach Aaron about the quote and payment.
+  "contact": { "phone": "876-790-2268", "whatsapp": "18767902268", "message": "Hi Aaron, it’s Antoney. I’d like to talk about my website, the quote and the payment." },
+  // What the assistant knows, from the voice notes and messages.
+  "knowledge": {
+    "quote": "On 18 November Aaron quoted J$45,000 to J$75,000 for your website, and you said “Ok sounds good”. On 29 November you agreed to a payment plan. The total is J$60,000.",
+    "launch": "Your website launches in March, for your anniversary. Christmas orders can start before that if you want them.",
+    "included": "Your website with online ordering, your menu and prices, a Google Sheet with every order, your own login, a short tutorial, and later your own web address and reviews."
+  },
+  // What Aaron is doing. "auto" steps update themselves from the answers.
+  "work": [
+    { "t": "Listened to your voice notes", "d": "Everything you told me about your cakes, prices and customers", "status": "done" },
+    { "t": "Built the first version of your website", "d": "Your photos, menu and story, in your colours", "status": "done" },
+    { "t": "Set up online ordering", "d": "Every order goes into your Google Sheet with an order number", "status": "done" },
+    { "t": "Collecting your answers", "d": "Prices, sizes, flavours, delivery and your story", "auto": "answers" },
+    { "t": "Putting your prices and details on the site", "d": "Happens by itself as you answer", "auto": "live" },
+    { "t": "Agreeing the payment plan", "d": "Right here in the chat", "auto": "plan" },
+    { "t": "Full menu with cake options", "d": "Flavour, colour and topping, each with its price", "status": "next" },
+    { "t": "Your own web address, reviews and final photos", "d": "January to February", "status": "later" },
+    { "t": "Launch", "d": "March, for your anniversary", "status": "later" }
+  ],
+  // Answers to these questions change the website automatically (the Apps Script writes them into the Menu and Settings tabs).
+  "live": ["christmas", "p_banana", "p_loaf", "p_jelly", "p_classic", "fulfil", "delivery", "notice", "deposit", "location", "hours", "story", "instagram"],
+  // The website payment plan agreed in the chat. Change "total" and the amounts here if the final price is different.
+  "payment": {
+    "total": 60000,
+    "currency": "J$",
+    "how": "By bank transfer. Aaron sends you a simple invoice for each payment, with his bank details.",
+    "plans": [
+      { "label": "4 monthly payments of J$15,000", "parts": [["December", 15000, "Site set up, photos and menu in, your login and a short tutorial"], ["January", 15000, "Full menu with prices and options for each cake"], ["February", 15000, "Your own web address, reviews, final photos, testing on your phone"], ["March", 15000, "Your website goes live for your anniversary"]] },
+      { "label": "Half now, half at launch", "parts": [["December", 30000, "To start the work"], ["March", 30000, "When your website goes live"]] },
+      { "label": "Pay in full now", "parts": [["December", 60000, "Everything up to the March launch"]] }
+    ]
+  },
   "questions": [
     {
       "id": "christmas",
@@ -173,6 +209,40 @@ window.MDS_ASSISTANT = {
       "id": "email",
       "kind": "text",
       "ask": "Which email address should we use for your website login?",
+      "context": "",
+      "choices": [],
+      "placeholder": "",
+      "optional": false
+    },
+    {
+      "id": "plan",
+      "kind": "plan",
+      "ask": "Now, your website. How would you like to pay for it?",
+      "context": "On 18 November Aaron quoted J$45,000 to J$75,000, and on 29 November you agreed to a payment plan. Pick the one that suits you best.",
+      "choices": [],
+      "placeholder": "",
+      "optional": false
+    },
+    {
+      "id": "pay_day",
+      "kind": "choice",
+      "needs": "plan",
+      "ask": "Which day of the month suits you for payments?",
+      "context": "",
+      "choices": [
+        "The 1st",
+        "The 15th",
+        "The last day of the month",
+        "Another day (I’ll tell Aaron)"
+      ],
+      "placeholder": "",
+      "optional": false
+    },
+    {
+      "id": "agree",
+      "kind": "agree",
+      "needs": "plan",
+      "ask": "Here is your plan. Shall I send it to Aaron as agreed?",
       "context": "",
       "choices": [],
       "placeholder": "",

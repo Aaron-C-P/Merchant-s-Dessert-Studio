@@ -1,41 +1,53 @@
 # Merchant's Dessert Studio
 
-Custom desserts, made for you. The website for Merchant's Dessert Studio, Jamaica.
+Custom desserts, made for you. The website for Merchant's Dessert Studio, Jamaica. It's live at https://merchant-desserts.vercel.app/ and deploys from `main`.
 
 | File | What it is |
 |---|---|
-| `index.html`, `assets/` | The website, with the order form |
-| `assistant.html` | The welcome page for the owner. It explains the assistant and opens the site with it switched on |
-| `owner/` | The floating assistant (`bot.js`, `bot.css`) and its questions (`config.js`). Only the owner sees it: the site turns it on with `?owner=1` and it stays on for that phone. `?owner=0` turns it off. It has a guided tour, voice answers, read-aloud, and resume. Answers wait on the phone when it's offline. |
-| `apps-script/Code.gs` | The Google Apps Script that records orders and answers in a Google Sheet |
+| `index.html`, `assets/` | The website, with the order form. Details the owner gives his assistant (area, hours, story, delivery, notice) appear on it automatically. |
+| `owner/` | **Aaron's assistant**, for the owner only (`bot.js`, `bot.css`). Its questions, payment plan, contact, knowledge and work steps live in `config.js`. Its rules are in [`owner/DIRECTIVES.md`](owner/DIRECTIVES.md). |
+| `admin.html` | Aaron's admin page: orders, answers, the full conversation, what's on the website, and progress. It has filters, CSV export and auto-refresh. |
+| `assistant.html` | The old link; it now opens the welcome on the site |
+| `apps-script/Code.gs` | The Google Apps Script. It records everything in the Google Sheet and puts answers onto the website. |
+
+## The owner's link
+
+**https://merchant-desserts.vercel.app/?owner=1**
+
+The first time Antoney opens it, a short welcome plays on the website. He then chooses **Talk** or **Type and tap**. The link switches the assistant on for his phone only; `?owner=0` switches it off. Customers never see it.
 
 ## Where the data is stored
 
-Everything is stored in **one Google Sheet**: the one the Apps Script is attached to. It has four tabs:
+Everything is stored in **one Google Sheet**, which has these tabs:
 
-- **Orders:** every order, with its reference, items, total and a **Status** column (New → Waiting for payment → Paid → Ready → Completed)
-- **Answers:** the owner's answers from the floating assistant. There is one row per question, and a changed answer updates its row.
-- **Menu:** items, prices, descriptions and a Sold out tick box. The website reads prices from here, so a change shows on the site straight away.
-- **Settings:** WhatsApp number, the bank details shown after an order, the payment note, and an email to notify on each new order
+- **Orders:** every order, with a **Status** column (New → Waiting for payment → Paid → Ready → Completed).
+- **Answers:** the owner's answers. There is one row per question, updated if he changes it. The **Used on the website** column says where each answer went.
+- **Conversation:** every message between Antoney and the assistant, with the time.
+- **Menu:** items, prices and a Sold out tick box. His price answers are written here automatically.
+- **Settings:** WhatsApp, bank details, the payment note, and these emails:
+  - **Notify email:** gets an email for each new order.
+  - **Designer email:** gets an email when the payment plan is agreed.
 
-## Setup (once)
+  It also holds the details from his answers that the website reads.
 
-1. Open the Apps Script project. It can be attached to a Sheet (**Extensions → Apps Script**) or stand on its own at script.google.com. Replace the code with `apps-script/Code.gs` and save.
-2. Choose the function **setup** and press **Run**. Accept the permissions. The four tabs appear. For a standalone script, setup creates the Sheet itself and shows its link under **Execution log**.
+## Setup (once, and again after each update of `Code.gs`)
+
+1. Open the Apps Script project. It can be attached to a Sheet or stand on its own at script.google.com. Replace the code with `apps-script/Code.gs` and save.
+2. Choose **setup** and press **Run**. Accept the permissions. The **Execution log** shows the Sheet's link and the **admin key**. Run `showAdminKey` any time to see the key again.
 3. Go to **Deploy → Manage deployments**, then edit the web app:
    - Version: **New version**
    - Execute as: **Me**
    - Who has access: **Anyone**
 
-   Press **Deploy**. The web app URL stays the same.
-4. In the **Settings** tab, the owner types in the bank details. Add a **Notify email** to get an email for each order.
-5. In the **Menu** tab, fill in the prices.
+   Press **Deploy**. The URL stays the same.
+4. In **Settings**:
+   - Set **Website** to `https://merchant-desserts.vercel.app/`.
+   - Add your email as **Designer email**.
+   - The owner types in the bank details himself.
+5. Open **https://merchant-desserts.vercel.app/admin.html** and enter the admin key.
 
-## Put the site online
+## Changing the payment plan
 
-In this repository on GitHub, go to **Settings → Pages**. Choose Source: **Deploy from a branch**, branch **main**, folder **/ (root)**.
-
-- The site: `https://aaron-c-p.github.io/Merchant-s-Dessert-Studio/`
-- The owner's assistant: `https://aaron-c-p.github.io/Merchant-s-Dessert-Studio/assistant.html`
+The total and the plans are in `owner/config.js` under `payment`. They are currently J$60,000, inside the J$45,000–75,000 quote. Change them there and push.
 
 Built with The Webber.
