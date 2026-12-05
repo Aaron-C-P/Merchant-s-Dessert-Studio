@@ -57,9 +57,31 @@
 
   // ---------- recording: answers and the whole conversation go to the Google Sheet, with a retry queue ----------
   let flushing = false;
+  // Sends are "no-cors", so the phone can't read Google's reply. Before sending, make sure the Apps Script really is the
+  // current version (its menu address answers with JSON). If it isn't (not deployed, an old version, wrong address),
+  // everything stays on this phone instead of being thrown away, and goes once the Sheet answers.
+  let healthy = false;
+  async function serverOk() {
+    if (healthy) return true;
+    try { const j = await (await fetch(`${C.inbox}?menu=1&t=${Date.now()}`)).json(); healthy = Array.isArray(j.items); } catch { healthy = false; }
+    if (healthy && !S.resynced) {
+      // One time: anything "sent" while the Sheet wasn't working is sent again (answers replace themselves in the Sheet).
+      Object.entries(S.answers).forEach(([id, a]) => { if (a?.value && !S.outbox.some((x) => x.id === id)) S.outbox.push({ id, ask: Q.find((q) => q.id === id)?.ask || id, answer: a.value }); });
+      const queued = new Set(S.logbox.map((l) => l.at + l.text));
+      S.logbox = S.history.filter((l) => !queued.has(l.at + l.text)).concat(S.logbox);
+      S.resynced = true;
+      save();
+    }
+    return healthy;
+  }
   async function flush() {
-    if (flushing || !navigator.onLine || (!S.outbox.length && !S.logbox.length)) return;
+    if (flushing || !navigator.onLine || (!S.outbox.length && !S.logbox.length && S.resynced)) return;
     flushing = true;
+    if (!(await serverOk())) {
+      flushing = false;
+      S.outbox.forEach((x) => log?.querySelectorAll(`[data-st="${CSS.escape(x.id)}"]`).forEach((st) => (st.textContent = 'Saved on this phone · sends when the Sheet is ready')));
+      return;
+    }
     try {
       while (S.outbox.length) {
         const item = S.outbox[0];
@@ -100,7 +122,7 @@
     logTimer = setTimeout(flush, 4000); // a few messages go together
   }
   addEventListener('online', flush);
-  addEventListener('pagehide', () => { if (S.logbox.length && navigator.sendBeacon) { const b = new URLSearchParams({ form: 'log', session: S.session, lines: JSON.stringify(S.logbox) }); if (navigator.sendBeacon(C.inbox, b)) { S.logbox = []; save(); } } });
+  addEventListener('pagehide', () => { if (healthy && S.logbox.length && navigator.sendBeacon) { const b = new URLSearchParams({ form: 'log', session: S.session, lines: JSON.stringify(S.logbox) }); if (navigator.sendBeacon(C.inbox, b)) { S.logbox = []; save(); } } });
   setInterval(flush, 30000);
 
   // ---------- which questions apply, and progress ----------

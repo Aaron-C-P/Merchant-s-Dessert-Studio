@@ -81,6 +81,7 @@ mark{background:#fde68a;border-radius:3px}
 .idea select{font:inherit;font-size:.82rem;padding:.35rem;border:1px solid var(--line);border-radius:8px}
 @media(max-width:560px){.idea{grid-template-columns:1fr}.idea img{width:100%;height:auto}}
 .agr{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:1rem 1.1rem;margin-bottom:.8rem}.agr h3{margin:.4rem 0 .2rem}.agr p{margin:0;font-size:.9rem}.agr .fp{display:block;margin-top:.4rem;font-family:ui-monospace,monospace;font-size:.7rem;color:var(--muted);word-break:break-all}.agrb{display:flex;flex-direction:column;gap:.5rem;min-width:180px}.agrb .btn{text-align:center}
+.help{padding:1.2rem 1.3rem;line-height:1.55}.help h3{margin:0 0 .4rem}.help ol{padding-left:1.2rem}.help li{margin:.3rem 0}.help code{background:var(--cream);padding:.05rem .35rem;border-radius:6px;font-size:.85em;word-break:break-all}.help .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}.help input{flex:1;min-width:220px;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px}.help details{margin-top:1rem}
 </style>
 </head>
 <body>
@@ -128,10 +129,46 @@ mark{background:#fde68a;border-radius:3px}
   let D = null, tab = 'answers', timer = 0;
   const F = { q: '', session: '', who: '', status: '', from: '', to: '', latest: true };
 
+  // The Apps Script address: the website's, unless another was tried on this computer (kept here only).
+  const INBOX = () => localStorage.getItem('mds-admin-inbox') || C.inbox;
+  // When the Sheet can't be read, work out why and say what to do, instead of "Failed to fetch".
+  async function diagnose() {
+    let why = 'old';
+    try {
+      const j = await (await fetch(`${INBOX()}?menu=1&t=${Date.now()}`)).json();
+      why = Array.isArray(j.items) ? 'ok' : j.service ? 'other:' + j.service : 'old';
+    } catch { why = navigator.onLine ? 'old' : 'offline'; }
+    if (why === 'ok') return false; // the script itself is fine: a passing hiccup
+    const addr = INBOX();
+    const id = (addr.match(/\/s\/([\w-]{12})/) || [, ''])[1];
+    const reason = why === 'offline' ? 'This computer is offline.'
+      : why.startsWith('other:') ? `This address belongs to a different Apps Script (<b>${esc(why.slice(6))}</b>), not the dessert studio one.`
+      : 'The Apps Script at this address is not running the current <code>Code.gs</code>: Google says it has no <code>doGet</code> or <code>doPost</code>. Until it is updated nothing can be saved, so Antoney’s phone keeps his answers and signature and sends them once this is fixed.';
+    $('#view').innerHTML = `<div class="card help"><h3>The Google Sheet isn’t answering yet</h3><p>${reason}</p>
+      <p class="hint">Address in use: <code>${esc(addr)}</code></p>
+      <ol><li>Open <a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com</a> and find the project whose <b>Deploy → Manage deployments</b> shows a Deployment ID starting <code>${esc(id)}</code>.</li>
+      <li>Replace everything in <code>Code.gs</code> with the new apps-script/Code.gs from the website’s repository, and press Save.</li>
+      <li>Choose <b>setup</b> and press <b>Run</b>. Accept the permissions.</li>
+      <li><b>Project Settings → Script properties</b>: add ADMIN_KEY with your admin password.</li>
+      <li><b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>. Don’t create a new deployment: that changes the address.</li>
+      <li>Come back and press <b>Check again</b>.</li></ol>
+      <div class="row"><button class="btn" type="button" id="recheck">Check again</button></div>
+      <details><summary>I deployed it at a different address</summary><p class="hint">Paste the Web app URL (it ends in /exec). It is used on this computer only; the website and Antoney’s assistant also need it, so send it to Aaron.</p>
+      <div class="row"><input id="newInbox" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(localStorage.getItem('mds-admin-inbox') || '')}"><button class="btn" type="button" id="useInbox">Use this address</button></div></details></div>`;
+    $('#recheck').onclick = () => load();
+    $('#useInbox').onclick = () => {
+      const v = $('#newInbox').value.trim();
+      if (v && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)) return alert('That doesn’t look like an Apps Script web app address (https://script.google.com/macros/s/…/exec).');
+      if (v) localStorage.setItem('mds-admin-inbox', v); else localStorage.removeItem('mds-admin-inbox');
+      load();
+    };
+    $('#status').textContent = 'The Google Sheet isn’t answering · see below';
+    return true;
+  }
   async function load(quiet) {
     $('#status').textContent = 'Loading…';
     try {
-      const r = await fetch(C.inbox, { method: 'POST', body: new URLSearchParams({ form: 'admin', key }) });
+      const r = await fetch(INBOX(), { method: 'POST', body: new URLSearchParams({ form: 'admin', key }) });
       const j = await r.json();
       if (!j.ok) throw Object.assign(new Error(j.error || 'Could not load'), { auth: /key|password|setup/i.test(j.error || '') });
       D = j;
@@ -143,6 +180,7 @@ mark{background:#fde68a;border-radius:3px}
       if (e.auth) { signOut(e.message); return false; }
       const c = JSON.parse(localStorage.getItem(CACHE) || 'null');
       if (c && !D) { D = c; render(); }
+      if (!c && !D && await diagnose()) return false;
       $('#status').textContent = (c ? 'Offline · showing the copy from ' + fmt(c.at) : 'Could not reach the Sheet') + (quiet ? '' : ' (' + e.message + ')');
       return !!c;
     }
@@ -234,7 +272,7 @@ mark{background:#fde68a;border-radius:3px}
       if (!confirm(`Delete ${label}${scope} from the Google Sheet?\n\nThis cannot be undone (download a CSV first if you want a copy). Orders are not touched, and prices or details already on the website stay as they are.`)) return;
       $('#status').textContent = 'Clearing…';
       try {
-        const r = await fetch(C.inbox, { method: 'POST', body: new URLSearchParams({ form: 'admin', key, action: 'clear', what, session: F.session || '' }) });
+        const r = await fetch(INBOX(), { method: 'POST', body: new URLSearchParams({ form: 'admin', key, action: 'clear', what, session: F.session || '' }) });
         const j = await r.json();
         if (!j.ok) throw new Error(j.error || 'Could not clear');
         if (!j.cleared) throw new Error('The Apps Script is an older version: paste the new Code.gs and deploy a new version first');
@@ -325,7 +363,7 @@ mark{background:#fde68a;border-radius:3px}
   async function send(fields, btn, okMsg) {
     const was = btn.textContent; btn.disabled = true; btn.textContent = 'Uploading…';
     try {
-      const r = await fetch(C.inbox, { method: 'POST', body: new URLSearchParams({ form: 'admin', key, ...fields }) });
+      const r = await fetch(INBOX(), { method: 'POST', body: new URLSearchParams({ form: 'admin', key, ...fields }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'Could not save');
       if (!j.done) throw new Error('The Apps Script is an older version: paste the new Code.gs and deploy a new version first');

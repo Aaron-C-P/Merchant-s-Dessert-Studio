@@ -363,13 +363,22 @@ details.cl .in p{margin:.3rem 0}details.cl .in ul{margin:.3rem 0;padding-left:1.
     const c = o.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(cv, x0 - pad, y0 - pad, w, h, 0, 0, w, h);
     return o.toDataURL('image/png');
   }
+  // Only send when the Apps Script is really the current version; otherwise keep everything on this phone and retry.
+  let healthy = false;
+  async function serverOk() {
+    if (healthy) return true;
+    try { const j = await (await fetch(`${C.inbox}?menu=1&t=${Date.now()}`)).json(); healthy = Array.isArray(j.items); } catch { healthy = false; }
+    return healthy;
+  }
   $('#signBtn').onclick = async () => {
     const btn = $('#signBtn'); btn.disabled = true; btn.textContent = 'Signing…'; $('#err').textContent = '';
     const rec = { name: $('#fullName').value.trim(), at: new Date().toISOString(), plan: chosen, day, version: VERSION, fp: await fingerprint(), sig: trimmed() };
     try {
-      if (C.inbox) {
+      if (!C.inbox || !(await serverOk())) throw new Error('Sheet not ready');
+      {
         const body = new URLSearchParams({ form: 'agreement', name: rec.name, business: C.business || '', plan: rec.plan || '', pay_day: rec.day, commitment: '15000', version: rec.version, fingerprint: rec.fp, signature: rec.sig, signed_at: rec.at, device: navigator.userAgent.slice(0, 200), session: ownerState().session || '' });
         await fetch(C.inbox, { method: 'POST', mode: 'no-cors', body });
+        rec.synced = true;
       }
     } catch (e) { /* kept on this phone and sent again when the page is next opened */ rec.unsent = true; }
     rec.copy = 'pending';
@@ -400,6 +409,7 @@ details.cl .in p{margin:.3rem 0}details.cl .in ul{margin:.3rem 0;padding-left:1.
     const note = (h) => { const n = $('#copyNote'); if (n) n.innerHTML = h; };
     note('Sending your signed copy to Aaron…');
     try {
+      if (rec.unsent || !(await serverOk())) throw new Error('Sheet not ready');
       const pdf = await makePdf(rec);
       if (C.inbox) await fetch(C.inbox, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ form: 'agreement_copy', name: rec.name, fingerprint: rec.fp, signed_at: rec.at, pdf }) });
       rec.copy = 'sent';
@@ -424,7 +434,7 @@ details.cl .in p{margin:.3rem 0}details.cl .in ul{margin:.3rem 0;padding-left:1.
     const box = $('#signed');
     box.hidden = false;
     box.innerHTML = `<div class="done"><h3>✓ Signed. Thank you, ${esc(rec.name.split(' ')[0])}!</h3>
-      <p style="margin:0">Aaron has your signed agreement. <b>Next:</b> he’ll send you the invoice for the J$15,000 commitment fee, due within 7 days. Please wait for the invoice before sending money.</p>
+      <p style="margin:0">${rec.unsent ? 'Your signed agreement is saved on this phone and goes to Aaron by itself as soon as his system is ready (just open this page again later).' : 'Aaron has your signed agreement.'} <b>Next:</b> he’ll send you the invoice for the J$15,000 commitment fee, due within 7 days. Please wait for the invoice before sending money.</p>
       <p id="copyNote" style="margin:.5rem 0 0;font-size:.88rem;color:var(--muted)">${rec.copy === 'sent' ? '✓ Aaron has your signed copy.' : ''}</p>
       <div class="btns noprint"><button type="button" class="pv" id="pdf2">Save my signed copy (PDF)</button><a class="wa" href="https://wa.me/${esc(k.whatsapp || '18767902268')}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Tell Aaron on WhatsApp</a><a href="../">Back to my website</a></div></div>`;
     $('#pdf2').onclick = () => { if (pdfBlob) { const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = pdfBlob.name; a.click(); } else savePdf(); };
@@ -432,10 +442,12 @@ details.cl .in p{margin:.3rem 0}details.cl .in ul{margin:.3rem 0;padding-left:1.
     if (fresh) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   const prev = (() => { try { return JSON.parse(localStorage.getItem(SIGNED)); } catch { return null; } })();
+  // Signed before the Sheet was working? Send it again once (the Sheet ignores a repeat of the same signing).
+  if (prev?.sig && !prev.synced) { prev.unsent = true; if (prev.copy === 'sent') prev.copy = 'pending'; }
   if (prev?.sig) {
     showSigned(prev);
     if (prev.copy === 'pending' && !prev.unsent) setTimeout(() => sendCopy(prev), 1200);
-    if (prev.unsent && C.inbox) fetch(C.inbox, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ form: 'agreement', name: prev.name, business: C.business || '', plan: prev.plan || '', pay_day: prev.day || '', commitment: '15000', version: prev.version, fingerprint: prev.fp, signature: prev.sig, signed_at: prev.at, device: navigator.userAgent.slice(0, 200), session: ownerState().session || '' }) }).then(() => { delete prev.unsent; localStorage.setItem(SIGNED, JSON.stringify(prev)); }).catch(() => {});
+    if (prev.unsent && C.inbox) serverOk().then((ok) => ok && fetch(C.inbox, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ form: 'agreement', name: prev.name, business: C.business || '', plan: prev.plan || '', pay_day: prev.day || '', commitment: '15000', version: prev.version, fingerprint: prev.fp, signature: prev.sig, signed_at: prev.at, device: navigator.userAgent.slice(0, 200), session: ownerState().session || '' }) })).then((r) => { if (!r) return; delete prev.unsent; prev.synced = true; prev.copy = 'pending'; localStorage.setItem(SIGNED, JSON.stringify(prev)); sendCopy(prev); }).catch(() => {});
   }
 
   // ---------- PDF: the browser's own "Save as PDF", with every clause opened ----------
