@@ -4,9 +4,10 @@ Custom desserts, made for you. The website for Merchant's Dessert Studio, Jamaic
 
 | File | What it is |
 |---|---|
-| `index.html`, `assets/` | The website, with the order form. Details the owner gives his assistant (area, hours, story, delivery, notice) appear on it automatically. |
+| `index.html`, `menu.html`, `order.html`, `gallery.html`, `about.html`, `contact.html` | The website, one page per section. On phones a tab bar at the bottom links them (Order is the gold button in the middle). Details the owner gives his assistant (area, hours, story, delivery, notice) appear on it automatically. |
+| `assets/site.css`, `assets/site.js` | Shared styles and script for every page: live prices, products and gallery photos from the Sheet, the order +/− buttons and running total. |
 | `owner/` | **Aaron's assistant**, for the owner only (`bot.js`, `bot.css`). Its questions, payment plan, contact, knowledge and work steps live in `config.js`. Its rules are in [`owner/DIRECTIVES.md`](owner/DIRECTIVES.md). |
-| `admin.html` | Aaron's admin page: orders, answers, the full conversation, what's on the website, and progress. It has filters, CSV export and auto-refresh. |
+| `admin.html` | Aaron's admin page: orders, answers, the full conversation, what's on the website, and progress. It has filters, CSV export and auto-refresh. **Photos & products** adds menu items (with a photo) and gallery photos to the website; **Suggestions** collects ideas for Aaron; **Clear…** deletes Antoney's answers or conversation (one visit or all). |
 | `assistant.html` | The old link; it now opens the welcome on the site |
 | `apps-script/Code.gs` | The Google Apps Script. It records everything in the Google Sheet and puts answers onto the website. |
 
@@ -23,7 +24,9 @@ Everything is stored in **one Google Sheet**, which has these tabs:
 - **Orders:** every order, with a **Status** column (New → Waiting for payment → Paid → Ready → Completed).
 - **Answers:** the owner's answers. There is one row per question, updated if he changes it. The **Used on the website** column says where each answer went.
 - **Conversation:** every message between Antoney and the assistant, with the time.
-- **Menu:** items, prices and a Sold out tick box. His price answers are written here automatically.
+- **Menu:** items, prices, a Sold out tick box, and a Photo link. His price answers are written here automatically; products added on the admin page too.
+- **Gallery:** photos uploaded on the admin page (untick **Show** to hide one). The photos themselves are in a Drive folder, *Website photos*, shared so the website can show them.
+- **Suggestions:** ideas sent from the admin page, with a status.
 - **Settings:** WhatsApp, bank details, the payment note, and these emails:
   - **Notify email:** gets an email for each new order.
   - **Designer email:** gets an email when the payment plan is agreed.

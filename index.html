@@ -11,509 +11,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&family=Allura&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Merchant's Dessert Studio","description":"Merchant's Dessert Studio bakes custom desserts to order in Jamaica: cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holidays and every reason to celebrate. Customize, create, celebrate.","telephone":"876 598 7831","address":{"@type":"PostalAddress","addressLocality":"Jamaica"},"sameAs":[]}</script>
-<style>
-:root{--brand:#b8892f;--ink:#14161c;--muted:#5b6170;--bg:#fbfaf7;--card:#fff;--line:#e8e5de;--radius:2px;--hw:600;--head:'Playfair Display',system-ui,sans-serif;--body:'Lato',system-ui,sans-serif}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:1.0625rem;overflow-x:clip;-webkit-text-size-adjust:100%}
-img{max-width:100%;display:block}a{color:inherit}
-:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.wrap{width:min(1120px,92%);margin:0 auto}
-h1,h2,h3{font-family:var(--head);font-weight:var(--hw);line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
-section{padding:clamp(3rem,7vw,5rem) 0;scroll-margin-top:4.5rem}
-.head{max-width:40rem;margin-bottom:2.2rem}.head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}.head p{color:var(--muted)}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:.9rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:var(--radius);font-weight:700;text-decoration:none;font-size:1rem;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit;min-height:44px}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -10px var(--brand)}
-.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
-.btn-primary:hover::after{transform:translateX(120%);transition:transform .7s}
-.btn-ghost{border:2px solid currentColor;background:transparent;color:var(--ink)}
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.logo{font-family:var(--head);font-weight:var(--hw);font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.55rem}
-.logo i{width:.75rem;height:.75rem;border-radius:50%;background:var(--brand);display:inline-block}.logo img{height:2.2rem;width:auto;border-radius:6px}
-.links{display:flex;gap:1.4rem;font-size:.95rem}.links a{text-decoration:none;color:var(--muted);position:relative}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .25s;transform-origin:left}
-.links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1)}
-.nav .btn{padding:.5rem 1rem;font-size:.9rem;min-height:40px}
-.nvt{position:absolute;opacity:0;pointer-events:none}.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);cursor:pointer;align-items:center;justify-content:center}
-.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
-.nvt:checked~.burger span{background:transparent}.nvt:checked~.burger span::before{transform:translateY(6px) rotate(45deg)}.nvt:checked~.burger span::after{transform:translateY(-6px) rotate(-45deg)}
-.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
-footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
-.social{display:flex;gap:.9rem;flex-wrap:wrap}.social a{text-decoration:none;font-weight:600}.social a:hover{color:var(--brand)}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-
-
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,6%,0) scale(1.12)}}
-@keyframes kb1{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-2%,-2%)}}
-@keyframes kb2{from{transform:scale(1.16) translate(2%,1%)}to{transform:scale(1.02) translate(0,0)}}
-@keyframes rv{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-@keyframes rvimg{from{clip-path:inset(0 0 100% 0);transform:scale(1.08)}to{clip-path:inset(0);transform:none}}
-@keyframes px{from{transform:translateY(-7%) scale(1.14)}to{transform:translateY(7%) scale(1.14)}}
-@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 120ms)}
-.hov{transition:transform .3s,box-shadow .3s,border-color .3s}.hov:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(0,0,0,.35);border-color:var(--brand)}
-@supports (animation-timeline:view()){
-  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-  .rvimg{animation:rvimg linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-  .px img{animation:px linear both;animation-timeline:view()}
-  .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--brand);transform-origin:left;z-index:30;animation:bar linear both;animation-timeline:scroll(root)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .slide:first-child{opacity:1!important}.progress{display:none}
-}
-
-
-.hero{position:relative;min-height:min(86vh,720px);display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--brand);isolation:isolate}
-.slides{position:absolute;inset:0;z-index:-2}.slide{position:absolute;inset:0;opacity:0;overflow:hidden}
-.slide img{width:100%;height:100%;object-fit:cover;animation:kb1 12s ease-in-out infinite alternate}.slide:nth-child(even) img{animation-name:kb2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,12,18,.25),rgba(10,12,18,.78))}
-.hero .wrap{padding:6rem 0 3.5rem}.hero .eyebrow{color:#fff;opacity:.9}
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:1rem;max-width:14ch}.hero p{font-size:1.15rem;max-width:36rem;margin-bottom:1.8rem;opacity:.92}
-.hero .btn-ghost{color:#fff}.hero .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
-.dots{position:absolute;right:4%;bottom:1.4rem;display:flex;gap:.4rem}.dots i{width:.5rem;height:.5rem;border-radius:50%;background:#fff;opacity:.5}
-
-.trust{padding:1.2rem 0;border-block:1px solid var(--line);background:var(--card)}
-.trust ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center;font-weight:600;font-size:.95rem}.trust li::before{content:"✓";color:var(--brand);margin-right:.45rem;font-weight:800}
-
-.order{background:color-mix(in srgb,var(--brand) 7%,var(--bg))}
-.order .badge{display:inline-block;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem}
-.oform{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem;align-items:start}
-.menu{display:grid;gap:.75rem}
-.mi{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;transition:border-color .2s}
-.mi:focus-within{border-color:var(--brand)}
-.mi h3{font-size:1.1rem;font-family:var(--body);font-weight:700;display:flex;align-items:center;gap:.55rem}.mi .mic{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:.7rem;background:color-mix(in srgb,var(--brand) 14%,#fff);color:var(--brand)}.mi .mic svg{width:1.15rem;height:1.15rem}.mi p{color:var(--muted);font-size:.92rem}.mi .price{font-weight:800;color:var(--brand)}
-.mi .qty{grid-row:1/4;grid-column:2;display:grid;justify-items:center;gap:.2rem;font-size:.75rem;color:var(--muted);font-weight:600}
-.mi .qty input{width:4.4rem;text-align:center;font:inherit;font-size:1.1rem;font-weight:700;padding:.55rem .3rem;border:1px solid var(--line);border-radius:calc(var(--radius) * .6);background:var(--bg);color:var(--ink);min-height:44px}
-.mi.out{opacity:.55}.mi.out .qty{font-size:.85rem;color:var(--ink)}
-.ofields{display:grid;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:sticky;top:5rem}
-.ofields h3{font-size:1.25rem}.ofields label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
-.ofields input,.ofields textarea,.ofields select{font:inherit;padding:.75rem .9rem;border:1px solid var(--line);border-radius:calc(var(--radius) * .6);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
-.ofields input:focus,.ofields textarea:focus,.ofields select:focus,.mi .qty input:focus{outline:3px solid color-mix(in srgb,var(--brand) 40%,transparent);border-color:var(--brand)}
-.ofields fieldset{border:0;display:flex;gap:1rem;flex-wrap:wrap}.ofields fieldset label{display:flex;align-items:center;gap:.4rem;font-weight:600}.ofields fieldset input{width:auto;min-height:0}
-.ofields small{color:var(--muted);font-weight:400}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-@media (max-width:860px){.oform{grid-template-columns:1fr}.ofields{position:static}}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;position:relative}
-.card b{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:1rem;background:color-mix(in srgb,var(--brand) 14%,#fff);color:var(--brand);font-family:var(--head);margin-bottom:1.1rem;transition:transform .3s}.card b svg{width:1.6rem;height:1.6rem}.card:hover b{transform:rotate(-6deg) scale(1.06)}
-.card h3{font-size:1.3rem;margin-bottom:.4rem}.card p{color:var(--muted)}
-
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.25rem}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.prod img{width:100%;aspect-ratio:1;object-fit:cover}
-.prod div{padding:1.1rem 1.2rem 1.3rem}.prod h3{font-size:1.15rem}.prod .price{color:var(--brand);font-weight:800;margin:.2rem 0}.prod p{color:var(--muted);font-size:.95rem}
-
-.gallery{background:var(--ink);color:#fff}.gallery .head p{color:#b9bcc6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.grid figure{overflow:hidden;border-radius:var(--radius)}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}.grid figure:hover img{transform:scale(1.08)}
-.grid figure:nth-child(even){margin-top:2rem}
-@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.grid figure:nth-child(even){margin-top:0}}
-
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.about .pic{border-radius:calc(var(--radius) * 1.4);overflow:hidden;aspect-ratio:4/3;background:var(--line)}.about .pic img{width:100%;height:100%;object-fit:cover}
-.about p{color:var(--muted);margin-bottom:1rem}
-
-.ctaband{background:var(--brand);color:#fff;border-radius:calc(var(--radius) * 1.6);padding:clamp(2rem,6vw,3.5rem);text-align:center;position:relative;overflow:hidden}
-.ctaband h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}.ctaband p{opacity:.92;margin-bottom:1.4rem}.ctaband .ctas{justify-content:center}
-.ctaband .btn-primary{background:#fff;color:var(--ink);box-shadow:none}.ctaband .btn-ghost{color:#fff}
-
-.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-.contact-box ul{list-style:none;display:grid;gap:1rem}.contact-box li span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.contact-box li a,.contact-box li p{font-weight:700;font-size:1.1rem;text-decoration:none;overflow-wrap:anywhere}
-.cform{display:grid;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
-.cform label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}.cform input,.cform textarea{font:inherit;padding:.75rem .9rem;border:1px solid var(--line);border-radius:calc(var(--radius) * .6);background:var(--bg);min-height:44px;width:100%}
-.cform input:focus,.cform textarea:focus{outline:3px solid color-mix(in srgb,var(--brand) 40%,transparent);border-color:var(--brand)}.cform small{color:var(--muted)}
-
-@media (max-width:860px){
-  .burger{display:inline-flex}.nav .btn{display:none}
-  .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s}
-  .links a{padding:.95rem 4%;border-top:1px solid var(--line);font-size:1.05rem}
-  .nvt:checked~.links{max-height:80vh}
-  .hero .wrap,.about .wrap,.contact-box{grid-template-columns:1fr}
-  .hero-img{aspect-ratio:4/3}
-}
-@media (max-width:600px){.hero h1{font-size:2.4rem}.btn{width:100%}.ctas{flex-direction:column}.nav .btn{display:none}}
-
-/* ===== Brand layer: taken from the logo. Ivory and white, gold foil capitals, powder-blue script, round seal, thin gold rules with dots ===== */
-:root{--gold:#b8892f;--gold-d:#8a6420;--gold-l:#e9c98a;--blue:#7fa9d4;--blue-d:#4f7fb0;--blue-l:#eef4fa;--ivory:#fdfbf7;--ink:#2a241c;--muted:#756a5b;--line:#ece3d3;--bg:var(--ivory);--brand:var(--gold);
-  --head:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel','Cormorant Garamond',serif;--script:'Allura','Cormorant Garamond',cursive;--ease:cubic-bezier(.22,1,.36,1);--slow:cubic-bezier(.65,0,.35,1)}
-body{background:var(--ivory);color:var(--ink);font-size:1.05rem}
-h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:0}
-.foil{background:linear-gradient(100deg,#7a5517 0%,#b8892f 22%,#f2d796 42%,#b8892f 58%,#8a6420 78%,#d9b46a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 9s ease-in-out infinite}
-@keyframes foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
-.script{font-family:var(--script);font-weight:400;color:var(--blue-d);letter-spacing:0}
-.btn{border-radius:999px;font-family:var(--caps);font-size:.78rem;letter-spacing:.16em;font-weight:600;padding:.95rem 1.6rem;min-height:48px}
-.btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);background-size:180% 100%;color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7);transition:background-position .8s var(--ease),transform .3s var(--ease),box-shadow .3s}
-.btn-primary:hover{background-position:100% 0;box-shadow:0 18px 36px -14px rgba(138,100,32,.8)}
-.btn-ghost{border:1px solid var(--gold);color:var(--gold-d);background:rgba(255,255,255,.6)}
-.btn-ghost:hover{background:#fff}
-.eyebrow{font-family:var(--caps);letter-spacing:.3em;font-size:.72rem;color:var(--gold)}
-
-/* nav: the seal and the two-line name, like the logo */
-.nav{background:rgba(253,251,247,.86);border-bottom:1px solid var(--line)}
-.nav .wrap{padding:.55rem 0}
-.logo{gap:.75rem}
-.logo img{height:3.3rem;width:3.3rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-l),0 6px 16px -8px rgba(138,100,32,.5);transition:transform .6s var(--ease)}
-.logo:hover img{transform:rotate(-8deg) scale(1.04)}
-.wm{display:grid;line-height:1}
-.wm b{font-family:var(--caps);font-weight:600;font-size:1.02rem;letter-spacing:.14em}
-.wm em{font-family:var(--script);font-style:normal;font-size:1.45rem;color:var(--blue-d);margin-top:-.05rem;padding-left:.15rem}
-.links a{font-family:var(--caps);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.links a::after{background:var(--gold)}
-.nav .btn{font-size:.7rem;padding:.6rem 1.1rem;min-height:40px}
-
-/* intro: the seal draws itself, the logo settles in, the motto follows, then the curtain lifts. Unhurried. */
-.intro{display:none}
-.js .intro{display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:radial-gradient(60% 50% at 50% 42%,#fff 0%,var(--ivory) 55%,#f3ece0 100%);color:var(--ink);overflow:hidden;
-  transition:opacity 1.2s var(--slow),clip-path 1.4s var(--slow);clip-path:inset(0 0 0 0)}
-.intro.out{clip-path:inset(0 0 100% 0);opacity:.2}
-.intro::before,.intro::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
-.intro::before{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:radial-gradient(circle,rgba(233,201,138,.55),transparent 65%);animation:drift 16s ease-in-out infinite}
-.intro::after{width:40vmax;height:40vmax;right:-14vmax;bottom:-16vmax;background:radial-gradient(circle,rgba(127,169,212,.38),transparent 65%);animation:drift 18s ease-in-out infinite reverse}
-.intro-in{position:relative;text-align:center;z-index:1}
-.seal{position:relative;width:min(64vmin,340px);aspect-ratio:1;margin:0 auto}
-.seal svg{position:absolute;inset:-7%;width:114%;height:114%;transform:rotate(-90deg)}
-.seal circle{fill:none;stroke:var(--gold);stroke-linecap:round}
-.seal .r1{stroke-width:1.2;stroke-dasharray:604;stroke-dashoffset:604;animation:draw 1.8s var(--slow) .2s forwards}
-.seal .r2{stroke-width:.6;opacity:.55;stroke-dasharray:566;stroke-dashoffset:566;animation:draw 1.8s var(--slow) .5s forwards}
-.seal img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;filter:blur(10px);transform:scale(.94);animation:sealIn 1.6s var(--ease) 1.1s forwards;box-shadow:0 30px 60px -30px rgba(138,100,32,.45)}
-.seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;opacity:0;animation:sheen 1.6s ease-in-out 2.7s forwards;mix-blend-mode:soft-light}
-.intro-t{margin-top:2.2rem;display:flex;justify-content:center;align-items:center;gap:.9rem;font-family:var(--caps);font-size:clamp(.72rem,2.6vw,.9rem);letter-spacing:.38em;color:var(--gold-d)}
-.intro-t b{color:var(--blue);font-size:.7rem;opacity:0;animation:fadeUp .8s var(--ease) forwards}
-.intro-t b:nth-of-type(1){animation-delay:2.75s}.intro-t b:nth-of-type(2){animation-delay:3.1s}
-.intro-t span,.mask span{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
-.intro-t i,.mask i{display:inline-block;font-style:inherit;transform:translateY(110%);animation:wordUp 1.1s var(--ease) forwards}
-.intro-t i{animation-delay:calc(2.4s + var(--w,0) * .35s)}
-.intro-skip{position:absolute;right:5%;bottom:5%;z-index:2;background:none;border:0;color:var(--gold-d);opacity:.75;font-family:var(--caps);font-size:.68rem;letter-spacing:.3em;cursor:pointer;min-height:44px}
-.intro-skip:hover{opacity:1}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes sealIn{to{opacity:1;filter:none;transform:none}}
-@keyframes sheen{0%{opacity:0;background-position:120% 0}30%{opacity:1}100%{opacity:0;background-position:-30% 0}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes wordUp{to{transform:none}}
-
-/* hero: light and airy, text left, photos in an arch right, the seal resting on the arch */
-.hero{display:block;min-height:auto;color:var(--ink);background:radial-gradient(70% 80% at 85% 20%,var(--blue-l),transparent 60%),radial-gradient(50% 60% at 0% 100%,#f8eedc,transparent 60%),var(--ivory);overflow:hidden;isolation:isolate}
-.hero::after{display:none}
-.hero .wrap{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,5.5rem)}
-.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.kicker{display:flex;align-items:center;gap:.8rem;font-family:var(--caps);font-size:.72rem;letter-spacing:.32em;color:var(--gold-d);margin-bottom:1.3rem}
-.kicker i{display:inline-flex;align-items:center;width:3rem;height:1px;background:var(--gold);position:relative}
-.kicker i::before{content:"";position:absolute;left:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.kicker i:last-child::before{left:auto;right:-3px}
-.hero h1{font-size:clamp(2.9rem,5.4vw,5rem);line-height:1;font-weight:600;margin-bottom:1.3rem;max-width:none;letter-spacing:-.01em}
-.hero h1 .scriptline{display:block;margin-top:-.05em}
-.hero h1 .script{font-size:1.12em;line-height:1.1;padding:0 .1em}
-.hero .lede{font-size:1.12rem;line-height:1.7;color:var(--muted);max-width:31rem;margin-bottom:2rem}
-.hero .btn-ghost{color:var(--gold-d)}
-.hero .btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);background-size:180% 100%;color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7)}
-.hfacts{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
-.hfacts b{font-family:var(--caps);font-weight:600;color:var(--gold-d);letter-spacing:.08em;font-size:.82rem}
-.hvisual{position:relative;justify-self:center;width:min(100%,460px)}
-.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(90,64,20,.55);clip-path:inset(100% 0 0 0 round 999px 999px 22px 22px);animation:archIn 1.6s var(--ease) .5s forwards}
-.arch .slides{position:absolute;inset:0;z-index:0}
-.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(42,36,28,.25));pointer-events:none}
-.hvisual::before{content:"";position:absolute;inset:-14px -14px -14px -14px;border:1px solid var(--gold-l);border-radius:999px 999px 30px 30px;pointer-events:none}
-.medal{position:absolute;left:-2.2rem;bottom:2.2rem;width:clamp(6.5rem,14vw,8.5rem);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold-l),0 24px 40px -18px rgba(90,64,20,.55);opacity:0;transform:scale(.6) rotate(-25deg);animation:medalIn 1.2s cubic-bezier(.2,1.3,.4,1) 1.5s forwards}
-.hmeta{position:absolute;right:-.4rem;bottom:-2.4rem;display:flex;align-items:center;gap:.8rem;color:var(--gold-d);font-family:var(--caps);font-size:.7rem;letter-spacing:.25em}
-.hmeta b{font-family:var(--head);font-size:1.15rem;font-weight:600;letter-spacing:.05em}
-.hmeta .hl{width:3rem;height:1px;background:var(--line);overflow:hidden}.hmeta .hl i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:bar 6s linear infinite}
-.js .hero .rise,.js .mask i,.js .arch,.js .medal{animation-play-state:paused}
-.ready .hero .rise,.ready .mask i,.ready .arch,.ready .medal{animation-play-state:running}
-.hero .rise{animation-duration:1.2s}
-.mask i{animation-delay:calc(.15s + var(--w,0) * .16s)}
-@keyframes archIn{to{clip-path:inset(0 0 0 0 round 999px 999px 22px 22px)}}
-@keyframes medalIn{to{opacity:1;transform:none}}
-.dots,.scrollcue{display:none}
-
-/* motto band: powder blue, like the script in the logo */
-.trust{background:linear-gradient(90deg,var(--blue-l),#f7fafd,var(--blue-l));color:var(--blue-d);border-block:1px solid #dfe9f4;padding:1rem 0;overflow:hidden}
-.trust .wrap{width:auto}
-.trust ul{flex-wrap:nowrap;justify-content:flex-start;gap:0;width:max-content;animation:marq 60s linear infinite;font-family:var(--head);font-style:italic;font-weight:500;font-size:1.25rem}
-.trust li{padding:0 1.8rem;white-space:nowrap}.trust li::before{content:"•";font-style:normal;color:var(--gold);margin-right:3.6rem}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* chapters: dot — numeral — dot, as on the logo's rules */
-.head h2{font-weight:600;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.02}
-.head h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--blue-d);font-size:1.15em;padding:0 .05em}
-.head p{font-size:1.05rem}
-.chap{display:flex;align-items:center;gap:.8rem;font-family:var(--caps);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-bottom:1rem}
-.chap b{font-family:var(--head);font-size:1.15rem;font-weight:600;letter-spacing:.04em;color:var(--gold)}
-.chap::before,.chap::after{content:"";width:2.6rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-.chap::before{display:none}
-section{padding:clamp(3.5rem,8vw,6.5rem) 0}
-
-/* order */
-.order{background:linear-gradient(180deg,#fff,var(--ivory))}
-.order .badge{background:var(--blue-l);color:var(--blue-d);border:1px solid #d7e4f2;font-family:var(--caps);font-size:.7rem;letter-spacing:.14em;padding:.45rem .9rem}
-.mi,.ofields,.card,.prod,.cform{border-radius:18px;border-color:var(--line)}
-.mi{background:#fff;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
-.mi:hover{transform:translateY(-2px);box-shadow:0 18px 36px -28px rgba(90,64,20,.5);border-color:var(--gold-l)}
-.mi h3{font-family:var(--head);font-weight:600;font-size:1.35rem}
-.mi .mic{background:var(--blue-l);color:var(--blue-d);border-radius:50%}
-.mi .price{color:var(--gold-d)}
-.mi .qty input{border-radius:12px}
-.ofields{background:#fff;box-shadow:0 30px 60px -44px rgba(90,64,20,.5)}
-.ofields h3{font-family:var(--head);font-size:1.6rem;font-weight:600}
-.ofields input,.ofields textarea,.cform input,.cform textarea{border-radius:12px;background:var(--ivory)}
-
-/* specialities */
-.card{background:#fff;padding:2.1rem;text-align:center}
-.card b{margin:0 auto 1.2rem;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--blue-l);color:var(--blue-d);box-shadow:0 0 0 1px #d7e4f2,0 0 0 6px #fff,0 0 0 7px var(--gold-l)}
-.card h3{font-size:1.55rem;font-weight:600}
-.hov:hover{border-color:var(--gold-l);box-shadow:0 26px 50px -32px rgba(90,64,20,.45)}
-
-/* menu */
-.prod{background:#fff;position:relative}
-.prod img,.prod .art{aspect-ratio:4/5;transition:transform 1.2s var(--ease)}.prod:hover img{transform:scale(1.05)}
-.prod div:not(.art){padding:1.2rem 1.3rem 1.4rem}
-.prod h3{font-size:1.4rem;font-weight:600}
-.prod .tag{position:absolute;top:.9rem;left:.9rem;background:rgba(255,255,255,.92);color:var(--gold-d);font-family:var(--caps);font-size:.6rem;letter-spacing:.18em;padding:.4rem .7rem;border-radius:999px;box-shadow:0 0 0 1px var(--gold-l)}
-.prod .art{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fff 0%,var(--blue-l) 55%,#dce8f4 100%);color:var(--blue-d);font-family:var(--script);font-style:normal;font-size:2.6rem;line-height:1;text-align:center;padding:1rem;position:relative}
-.prod .art::before{content:"";position:absolute;inset:12%;border:1px solid var(--gold-l);border-radius:50%}
-
-/* gallery */
-.gallery{background:var(--blue-l);color:var(--ink);position:relative;overflow:hidden;isolation:isolate}
-.gallery .head p{color:var(--muted)}
-.gallery .glow{display:none}
-.grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.grid figure{border-radius:999px 999px 18px 18px;box-shadow:0 26px 50px -34px rgba(60,80,110,.6)}
-.grid img{aspect-ratio:3/4}
-.grid figure:nth-child(even){margin-top:3rem}
-
-/* about */
-.about .pic{border-radius:999px 999px 22px 22px;box-shadow:0 0 0 10px #fff,0 0 0 11px var(--gold-l),0 40px 70px -40px rgba(90,64,20,.5)}
-
-/* closing band: a gold-ringed card with the seal on top */
-.ctaband{background:radial-gradient(80% 120% at 50% 0%,#fff,var(--ivory) 70%);color:var(--ink);border:1px solid var(--gold-l);border-radius:28px;padding:clamp(4.5rem,9vw,6rem) clamp(1.5rem,6vw,4rem) clamp(2.5rem,6vw,3.5rem);margin-top:3rem;overflow:visible;isolation:isolate}
-.ctaband .glow{display:none}
-.ctaband::before{content:"";position:absolute;left:50%;top:0;width:6.5rem;height:6.5rem;transform:translate(-50%,-50%);border-radius:50%;background:#fff url(assets/logo-a95362.jpg) center/cover;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold-l),0 18px 30px -16px rgba(90,64,20,.5)}
-.ctaband h2{font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem)}
-.ctaband h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--blue-d)!important;font-size:1.15em}
-.ctaband p{color:var(--muted);opacity:1}
-.ctaband .btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7)}
-.ctaband .btn-ghost{color:var(--gold-d)}
-
-/* contact and owner card */
-.contact-box li span{font-family:var(--caps);letter-spacing:.2em;color:var(--gold-d)}
-.contact-box li a,.contact-box li p{font-family:var(--head);font-size:1.4rem;font-weight:600}
-.owner-card{margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 1.3rem;border:1px dashed var(--gold-l);border-radius:16px;background:#fff}
-.owner-card p{color:var(--muted);font-size:.92rem}.owner-card strong{color:var(--ink);font-family:var(--head);font-weight:600;font-size:1.2rem;display:block}
-.owner-card a{font-family:var(--caps);font-size:.68rem;letter-spacing:.2em;font-weight:600;color:var(--gold-d);text-decoration:none;white-space:nowrap}
-.owner-card a:hover{text-decoration:underline}
-
-/* footer: the seal and the motto */
-footer{background:#fff;color:var(--muted);border-top:1px solid var(--line);padding:3rem 0 3.5rem}
-footer .wrap{flex-direction:column;text-align:center;gap:1rem}
-.fseal{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-l)}
-.motto{font-family:var(--caps);font-size:.72rem;letter-spacing:.38em;color:var(--gold-d)}.motto b{color:var(--blue);font-weight:400;margin:0 .6rem}
-footer a{color:var(--gold-d);text-decoration:none;font-family:var(--caps);font-size:.68rem;letter-spacing:.18em}footer a:hover{color:var(--ink)}
-.progress{background:linear-gradient(90deg,var(--gold),var(--blue))}
-
-@media (max-width:860px){
-  .hgrid{grid-template-columns:1fr}
-  .hvisual{width:min(86%,380px);margin-top:1rem}
-  .medal{left:-1.2rem;width:6rem}
-  .hmeta{display:none}
-  .grid{grid-template-columns:1fr 1fr}.grid figure:nth-child(even){margin-top:1.5rem}.grid figure:nth-child(3){grid-column:1/-1;width:60%;justify-self:center}
-  .wm b{font-size:.9rem}.wm em{font-size:1.25rem}.logo img{height:2.9rem;width:2.9rem}
-}
-@media (max-width:600px){.kicker{letter-spacing:.2em;gap:.55rem;font-size:.66rem}.kicker i{width:1.4rem}.hero h1{font-size:clamp(2.8rem,13vw,3.6rem)}.hfacts{gap:.4rem 1rem}}
-@media (prefers-reduced-motion:reduce){.js .intro{display:none}.mask i,.intro-t i{transform:none}.arch{clip-path:none}.medal{opacity:1;transform:none}.foil{animation:none}.trust ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
-
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="has-tabbar page-home">
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-in"><div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" cx="100" cy="100" r="90"/></svg><img src="assets/logo-a95362.jpg" alt="" width="340" height="340"></div>
     <p class="intro-t"><span><i style="--w:0">Customize</i></span><b>•</b><span><i style="--w:1">Create</i></span><b>•</b><span><i style="--w:2">Celebrate</i></span></p></div>
   <button class="intro-skip" type="button" tabindex="-1">Skip</button></div>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#home" aria-label="Merchant&#39;s Dessert Studio, home"><img src="assets/logo-a95362.jpg" alt="" width="53" height="53"><span class="wm" aria-hidden="true"><b>MERCHANT’S</b><em>Dessert Studio</em></span></a>
+  <a class="logo" href="./" aria-label="Merchant&#39;s Dessert Studio, home"><img src="assets/logo-a95362.jpg" alt="" width="53" height="53"><span class="wm" aria-hidden="true"><b>MERCHANT’S</b><em>Dessert Studio</em></span></a>
   <input type="checkbox" id="nv" class="nvt" aria-label="Toggle menu"><label for="nv" class="burger" aria-hidden="true"><span></span></label>
-  <nav class="links" aria-label="Main"><a href="#order">Order</a><a href="#services">Services</a><a href="#products">Menu & products</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn btn-primary" href="#order">Order now</a>
+  <nav class="links" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="menu.html">Menu</a><a href="order.html">Order</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="btn btn-primary" href="order.html">Order now</a>
 </div></header>
 <main>
-<style>@keyframes sw{0%{opacity:0}5.56%{opacity:1}33.33%{opacity:1}38.89%{opacity:0}100%{opacity:0}}</style><section id="home" class="hero"><div class="wrap hgrid">
+<section id="home" class="hero"><div class="wrap hgrid">
   <div class="htext">
     <p class="kicker rise" style="--d:1"><i></i>Jamaica · Baked to order<i></i></p>
     <h1 class="mask"><span><i style="--w:0"><span class="foil">Custom</span></i></span> <span><i style="--w:1"><span class="foil">desserts,</span></i></span><span class="scriptline"><span><i style="--w:3" class="script">made for you</i></span></span></h1>
     <p class="lede rise" style="--d:4">Cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holidays and every reason to celebrate. Tell us the occasion, and we’ll make it beautiful.</p>
-    <div class="ctas rise" style="--d:5"><a class="btn btn-primary" href="#order">Order for Christmas</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div>
+    <div class="ctas rise" style="--d:5"><a class="btn btn-primary" href="order.html">Order for Christmas</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div>
     <ul class="hfacts rise" style="--d:6"><li><b>Baked</b> to order</li><li><b>Pickup</b> or delivery</li><li><b>Custom</b> cakes</li></ul>
   </div>
   <div class="hvisual"><div class="arch"><div class="slides" aria-hidden="false"><div class="slide" style="animation:sw 18s linear infinite;animation-delay:0s"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Merchant&#39;s Dessert Studio — photo" fetchpriority="high"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:6s"><img src="assets/strawberry-jelly-cake-1707f8.jpg" alt="" loading="lazy"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:12s"><img src="assets/cheesecake-loaf-f0d593.webp" alt="" loading="lazy"></div></div></div><img class="medal" src="assets/logo-a95362.jpg" alt="Merchant&#39;s Dessert Studio logo" width="136" height="136">
     <div class="hmeta" aria-hidden="true"><b id="hnum">01</b><span class="hl"><i></i></span><span>03</span></div></div>
 </div></section>
 
-<!--s:trust-->
 <div class="trust" aria-label="What we bake"><div class="wrap"><ul><li>Cheesecake loaves</li><li>Strawberry jelly cream cakes</li><li>Banana bread</li><li>Custom celebration cakes</li><li>Baked to order in Jamaica</li><li>Call or WhatsApp us</li><li aria-hidden="true">Cheesecake loaves</li><li aria-hidden="true">Strawberry jelly cream cakes</li><li aria-hidden="true">Banana bread</li><li aria-hidden="true">Custom celebration cakes</li><li aria-hidden="true">Baked to order in Jamaica</li><li aria-hidden="true">Call or WhatsApp us</li></ul></div></div>
-<!--/s:trust-->
 
-<!--s:order-->
-<section id="order" class="order"><div class="wrap">
-    <div class="head rv"><p class="chap"><b>01</b>Order</p><span class="badge">Order by 20 December for Christmas</span><h2>Christmas orders <em>are open</em></h2><p>Choose your desserts, tell us when you need them, and we will confirm on WhatsApp.</p></div>
-    <form class="oform" method="post" action="https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv_r-1Fl0m4lUpcM9c_gNng3BSctw4u2pAywWQ/exec"><input type="hidden" name="form" value="order"><input type="hidden" name="n_a8911584" value="Banana bread"><input type="hidden" name="n_cc34b5ea" value="Strawberry cheesecake loaf"><input type="hidden" name="n_eb1f4183" value="Strawberry jelly cream cake"><input type="hidden" name="n_d388c238" value="Classic cheesecake loaf"><input type="hidden" name="n_ebc07f99" value="Custom cake">
-      <div class="menu"><div class="mi">
-      <h3><span class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11a4 4 0 0 1 2-7.5h10A4 4 0 0 1 19 11v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 8l1.5 2M13 7l1.5 2"/></svg></span>Banana bread</h3><p class="price" data-item="Banana bread">Price on request</p><p>Our best seller</p>
-      <label class="qty">How many<input type="number" name="q_a8911584" min="0" max="10" value="0" inputmode="numeric" aria-label="How many Banana bread"></label>
-    </div>
-<div class="mi">
-      <h3><span class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 20 9v9z"/><path d="M3 14.5 20 6v3"/><circle cx="15.5" cy="6.2" r="1.4"/></svg></span>Strawberry cheesecake loaf</h3><p class="price" data-item="Strawberry cheesecake loaf">Price on request</p><p>Whipped cream and fresh strawberry topping</p>
-      <label class="qty">How many<input type="number" name="q_cc34b5ea" min="0" max="10" value="0" inputmode="numeric" aria-label="How many Strawberry cheesecake loaf"></label>
-    </div>
-<div class="mi">
-      <h3><span class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0"/><path d="M12 12V8"/><path d="M12 5.6c.9-.9.9-1.8 0-2.6-.9.8-.9 1.7 0 2.6z"/></svg></span>Strawberry jelly cream cake</h3><p class="price" data-item="Strawberry jelly cream cake">Price on request</p><p>Soft sponge, cream and a strawberry jelly top</p>
-      <label class="qty">How many<input type="number" name="q_eb1f4183" min="0" max="10" value="0" inputmode="numeric" aria-label="How many Strawberry jelly cream cake"></label>
-    </div>
-<div class="mi">
-      <h3><span class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 20 9v9z"/><path d="M3 14.5 20 6v3"/><circle cx="15.5" cy="6.2" r="1.4"/></svg></span>Classic cheesecake loaf</h3><p class="price" data-item="Classic cheesecake loaf">Price on request</p><p>Rich and creamy</p>
-      <label class="qty">How many<input type="number" name="q_d388c238" min="0" max="10" value="0" inputmode="numeric" aria-label="How many Classic cheesecake loaf"></label>
-    </div>
-<div class="mi">
-      <h3><span class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10 4 6 4 6 6.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z"/></svg></span>Custom cake</h3><p class="price" data-item="Custom cake">Price on request</p><p>Write the flavour, colour, topping and occasion in the notes and we will quote you</p>
-      <label class="qty">How many<input type="number" name="q_ebc07f99" min="0" max="10" value="0" inputmode="numeric" aria-label="How many Custom cake"></label>
-    </div></div>
-      <div class="ofields">
-        <h3>Your details</h3>
-        <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
-        <label>Email <small>(optional)</small><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-        <fieldset><legend class="sr">Pickup or delivery</legend><label><input type="radio" name="fulfilment" value="pickup" checked> Pickup</label><label><input type="radio" name="fulfilment" value="delivery"> Delivery</label></fieldset>
-        <label>Delivery address <small>(for delivery)</small><textarea name="address" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
-        <label>When do you need it?<input name="wanted" maxlength="80" placeholder="e.g. Saturday 20 December, morning"></label>
-        <label>Anything else? <small>(message on the cake, allergies…)</small><textarea name="notes" rows="3" maxlength="600"></textarea></label>
-        <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
-        <small>Pickup: We will send the pickup location and time on WhatsApp.</small><small>Delivery: Tell us the delivery day, time and location. We confirm the fee on WhatsApp.</small>
-        <button class="btn btn-primary" type="submit">Place order</button>
-        <small>After you order you'll get a reference and the payment details. Your order is confirmed once payment is received.</small>
-      </div>
-    </form></div></section>
-<!--/s:order-->
-
-<!--s:services-->
 <section id="services"><div class="wrap">
-    <div class="head rv"><p class="chap"><b>02</b>Our kitchen</p><h2>From our <em>kitchen</em></h2><p>What we are known for.</p></div>
+    <div class="head rv"><p class="chap"><b>01</b>Our kitchen</p><h2>From our <em>kitchen</em></h2><p>What we are known for.</p></div>
     <div class="cards"><article class="card hov rv" style="animation-delay:0ms"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 20 9v9z"/><path d="M3 14.5 20 6v3"/><circle cx="15.5" cy="6.2" r="1.4"/></svg></b><h3>Cheesecake loaves</h3><p>Creamy cheesecake baked as a loaf, topped with strawberries and whipped cream.</p></article>
 <article class="card hov rv" style="animation-delay:60ms"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0"/><path d="M12 12V8"/><path d="M12 5.6c.9-.9.9-1.8 0-2.6-.9.8-.9 1.7 0 2.6z"/></svg></b><h3>Cream and jelly cakes</h3><p>Light sponge layered with cream and finished with a glossy strawberry jelly top.</p></article>
 <article class="card hov rv" style="animation-delay:120ms"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10 4 6 4 6 6.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z"/></svg></b><h3>Custom celebration desserts</h3><p>Tell us the occasion, flavour and size and we will make it for you.</p></article></div>
   </div></section>
-<!--/s:services-->
 
-<!--s:products-->
 <section id="products"><div class="wrap">
-    <div class="head rv"><p class="chap"><b>03</b>Menu</p><h2>Menu <em>favourites</em></h2><p>Message us to order or ask about availability.</p></div>
-    <div class="pgrid"><article class="prod hov rv"><div class="art" role="img" aria-label="Banana bread">Banana<br>bread</div><span class="tag">Best seller</span><div><h3>Banana bread</h3><p>Our best seller: moist, golden and baked fresh</p></div></article><article class="prod hov rv"><img src="assets/cheesecake-loaf-f0d593.webp" alt="Strawberry cheesecake loaf" loading="lazy"><div><h3>Strawberry cheesecake loaf</h3><p>Cheesecake loaf with whipped cream and fresh strawberry topping</p></div></article><article class="prod hov rv"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Cakes in jars" loading="lazy"><span class="tag">Coming soon</span><div><h3>Cakes in jars</h3><p>Layered cake and cream in a jar, coming soon</p></div></article><article class="prod hov rv"><img src="assets/strawberry-jelly-cake-1707f8.jpg" alt="Strawberry jelly cream cake" loading="lazy"><div><h3>Strawberry jelly cream cake</h3><p>Soft sponge with cream and a strawberry jelly top</p></div></article><article class="prod hov rv"><img src="assets/cheesecake-loaf-f0d593.webp" alt="Classic cheesecake loaf" loading="lazy"><div><h3>Classic cheesecake loaf</h3><p>Rich and creamy, sliced or whole</p></div></article></div>
+    <div class="head rv"><p class="chap"><b>02</b>Menu</p><h2>Menu <em>favourites</em></h2><p>A few of the desserts people order most.</p></div>
+    <div class="pgrid"><article class="prod hov rv"><div class="art" role="img" aria-label="Banana bread">Banana<br>bread</div><span class="tag">Best seller</span><div><h3>Banana bread</h3><p>Our best seller: moist, golden and baked fresh</p></div></article><article class="prod hov rv"><img src="assets/cheesecake-loaf-f0d593.webp" alt="Strawberry cheesecake loaf" loading="lazy"><div><h3>Strawberry cheesecake loaf</h3><p>Cheesecake loaf with whipped cream and fresh strawberry topping</p></div></article><article class="prod hov rv"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Cakes in jars" loading="lazy"><span class="tag">Coming soon</span><div><h3>Cakes in jars</h3><p>Layered cake and cream in a jar, coming soon</p></div></article></div><p class="more rv"><a class="btn btn-ghost" href="menu.html">See the full menu</a></p>
   </div></section>
-<!--/s:products-->
 
-<!--s:gallery-->
-<section id="gallery" class="gallery"><div class="wrap">
-    <i class="glow g2" aria-hidden="true"></i><div class="head rv"><p class="chap"><b>04</b>Gallery</p><h2>Take a <em>look</em></h2><p>Fresh from our kitchen.</p></div>
-    <div class="grid"><figure class="rvimg"><img src="assets/strawberry-jelly-cake-1707f8.jpg" alt="Strawberry jelly cream cake" loading="lazy"></figure><figure class="rvimg"><img src="assets/cheesecake-loaf-f0d593.webp" alt="Cheesecake loaf" loading="lazy"></figure><figure class="rvimg"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Strawberry cheesecake loaf" loading="lazy"></figure></div>
-  </div></section>
-<!--/s:gallery-->
-
-<!--s:about-->
-<section id="about" class="about"><div class="wrap">
-    <div class="pic rvimg px"><img src="assets/cheesecake-loaf-f0d593.webp" alt="Merchant&#39;s Dessert Studio — about us" loading="lazy"></div>
-    <div class="rv"><p class="chap"><b>05</b>About us</p><div class="head" style="margin-bottom:1rem"><h2>Made for family, friends and <em>every celebration</em></h2></div>
-      <p>Merchant&#39;s Dessert Studio is a Custom dessert bakery in Jamaica. We focus on doing good work, being easy to reach, and treating every customer well.</p><p>Baking since 2018. Every dessert is baked to order, so it arrives fresh and made the way you want it. Tell us the occasion, the flavour and the size, and we will make it for you.</p></div>
-  </div></section>
-<!--/s:about-->
-
-<!--s:cta-->
 <section id="cta" style="padding-bottom:0"><div class="wrap"><div class="ctaband rv"><i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i><h2>Make this Christmas <em>a little sweeter</em></h2>
-    <p>Order by 20 December. Message us, call, or order online.</p><div class="ctas"><a class="btn btn-primary" href="#order">Order now</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div></div></div></section>
-<!--/s:cta-->
-
-<!--s:contact-->
-<section id="contact"><div class="wrap"><div class="head rv"><p class="chap"><b>06</b>Contact</p><h2>Get in <em>touch</em></h2><p>The quickest way to reach us is below.</p></div>
-    <div class="contact-box"><ul class="rv"><li><span>Phone</span><a href="tel:8765987831">876 598 7831</a></li>
-<li><span>WhatsApp</span><a href="https://wa.me/18765987831">Message us</a></li>
-<li><span>Find us</span><a href="https://www.google.com/maps/search/?api=1&query=Merchant's%20Dessert%20Studio%20Jamaica">Jamaica</a></li></ul></div>
-    <div class="owner-card rv"><p><strong>Antoney, this part is for you</strong>Answer a few questions so Aaron can finish your website. It takes about 10 minutes.</p><a href="./?owner=1">Open your assistant →</a></div></div></section>
-<!--/s:contact-->
+    <p>Order by 20 December. Message us, call, or order online.</p><div class="ctas"><a class="btn btn-primary" href="order.html">Order now</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div></div></div></section>
 </main>
 <footer><div class="wrap"><img class="fseal" src="assets/logo-a95362.jpg" alt="Merchant&#39;s Dessert Studio" width="88" height="88" loading="lazy">
+  <nav class="flinks" aria-label="Pages"><a href="./">Home</a><a href="menu.html">Menu</a><a href="order.html">Order</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <p class="motto">Customize<b>•</b>Create<b>•</b>Celebrate</p>
   <span>© 2026 Merchant&#39;s Dessert Studio · Jamaica</span>
   <span style="display:flex;gap:1.4rem"><a href="./?owner=1">For the owner</a><a href="admin.html" rel="nofollow">Admin</a></span></div></footer>
-<script>
-// Intro: once per visit, skippable, skipped for the owner's assistant links and reduced motion.
-(function () {
-  const intro = document.getElementById('intro');
-  const root = document.documentElement;
-  const q = new URLSearchParams(location.search);
-  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false; try { seen = sessionStorage.getItem('mds-intro') === '1'; } catch (e) {}
-  let done = false;
-  function go(fast) {
-    if (done) return; done = true;
-    try { sessionStorage.setItem('mds-intro', '1'); } catch (e) {}
-    root.classList.add('ready');
-    if (!intro) return;
-    if (fast) { intro.remove(); return; }
-    intro.classList.add('out');
-    setTimeout(() => intro.remove(), 1500);
-  }
-  if (!intro || seen || quiet || q.has('owner') || q.has('start') || location.hash) return go(true);
-  document.body.style.overflow = 'hidden';
-  const release = () => { document.body.style.overflow = ''; };
-  const t = setTimeout(() => { release(); go(); }, 4900);
-  intro.addEventListener('click', () => { clearTimeout(t); release(); go(); });
-  addEventListener('keydown', function k(e) { if (!done) { clearTimeout(t); release(); go(); } removeEventListener('keydown', k); });
-})();
-// Hero slide counter follows the 6-second photo change.
-(function () { const n = document.getElementById('hnum'); if (!n) return; let i = 0; setInterval(() => { i = (i + 1) % 3; n.textContent = '0' + (i + 1); }, 6000); })();
-// Prices and sold-out items come live from the Google Sheet (Menu tab).
-fetch("https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv_r-1Fl0m4lUpcM9c_gNng3BSctw4u2pAywWQ/exec?menu=1").then((r) => r.json()).then((m) => {
-  document.querySelectorAll('[data-item]').forEach((p) => {
-    const it = m.items.find((x) => x.name.toLowerCase() === p.dataset.item.toLowerCase());
-    if (!it) return;
-    p.textContent = it.price ? m.currency + it.price.toLocaleString('en-US') : 'Price on request';
-    const card = p.closest('.mi');
-    const qty = card && card.querySelector('input[type=number]');
-    if (it.soldOut && qty) { qty.value = 0; qty.disabled = true; card.classList.add('out'); p.textContent += ' · Sold out'; }
-  });
-  // Details the owner gave his assistant appear on the site by themselves (Settings tab of the Sheet).
-  const info = m.info || {};
-  const order = document.getElementById('order');
-  if (/^off$/i.test(info['Online ordering'] || '') && order) {
-    const form = order.querySelector('form');
-    if (form) form.hidden = true;
-    const head = order.querySelector('.head');
-    head.querySelector('.badge')?.remove();
-    head.querySelector('h2').innerHTML = 'Online ordering <em>opens in March</em>';
-    head.querySelector('p').innerHTML = 'Until then, message us on WhatsApp to order. <a href="https://wa.me/' + String(m.whatsapp || '18765987831').replace(/\D/g, '') + '">Message us</a>';
-  }
-  const how = info['Pickup or delivery'] || '';
-  const radio = (v) => order && order.querySelector('input[name=fulfilment][value=' + v + ']');
-  if (/pickup only/i.test(how) && radio('delivery')) { radio('delivery').closest('label').hidden = true; order.querySelector('textarea[name=address]')?.closest('label')?.setAttribute('hidden', ''); }
-  if (/delivery only/i.test(how) && radio('pickup')) { radio('pickup').closest('label').hidden = true; radio('delivery').checked = true; }
-  const note = (text) => { if (!order || !text) return; const s = document.createElement('small'); s.textContent = text; order.querySelector('.ofields .btn')?.before(s); };
-  if (info['Notice needed']) note('Please order at least ' + info['Notice needed'] + ' ahead.');
-  if (info['Delivery areas and fee'] && !/pickup only/i.test(how)) note('Delivery: ' + info['Delivery areas and fee']);
-  if (info['Payment note']) { const pn = [...(order?.querySelectorAll('.ofields small') || [])].find((x) => /reference and the payment/.test(x.textContent)); if (pn) pn.textContent = info['Payment note']; }
-  const list = document.querySelector('#contact ul');
-  const add = (label, value) => { if (!list || !value) return; const li = document.createElement('li'); const sp = document.createElement('span'); sp.textContent = label; const p = document.createElement('p'); p.textContent = value; li.append(sp, p); list.append(li); };
-  if (info['Area']) { const a = list?.querySelector('a[href*="maps"]'); if (a) { a.textContent = info['Area']; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info['Area'] + ', Jamaica'); } }
-  add('Hours', info['Opening hours']);
-  if (info['Social']) { const h = info['Social'].replace(/^@/, ''); if (list) { const li = document.createElement('li'); li.innerHTML = '<span>Instagram</span>'; const a = document.createElement('a'); a.href = 'https://instagram.com/' + encodeURIComponent(h); a.textContent = '@' + h; li.append(a); list.append(li); } }
-  if (info['Our story']) { const ps = document.querySelectorAll('#about p'); const p = ps[ps.length - 1]; if (p) p.textContent = info['Our story']; }
-}).catch(() => {});
-</script>
+<nav class="tabbar" aria-label="Pages"><a href="./" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>Home</a><a href="menu.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0"/><path d="M12 12V8"/><path d="M12 5.6c.9-.9.9-1.8 0-2.6-.9.8-.9 1.7 0 2.6z"/></svg></span>Menu</a><a href="order.html" class="tb-order"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>Order</a><a href="gallery.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg></span>Gallery</a><a href="contact.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>Contact</a></nav>
+<script src="assets/site.js"></script>
 <link rel="stylesheet" href="owner/bot.css">
 <script src="owner/config.js" defer></script>
 <script src="owner/bot.js" defer></script>

@@ -21,7 +21,9 @@ const TABS = {
   Orders: ['Date', 'Reference', 'Status', 'Name', 'Phone', 'Email', 'Pickup / delivery', 'Address', 'Wanted', 'Items', 'Total', 'Notes'],
   Answers: ['Date', 'Session', 'Question id', 'Question', 'Answer', 'Used on the website'],
   Conversation: ['Date', 'Session', 'Who', 'Message'],
-  Menu: ['Item', 'Price', 'Description', 'Sold out'],
+  Menu: ['Item', 'Price', 'Description', 'Sold out', 'Photo', 'Added'],
+  Gallery: ['Date', 'Photo', 'Caption', 'Show'],
+  Suggestions: ['Date', 'From', 'Suggestion', 'Photo', 'Status'],
   Settings: ['Setting', 'Value'],
 };
 const DEFAULT_MENU = [
@@ -128,6 +130,12 @@ function admin_(p) {
   const out = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
   if (!key || String(p.key || '') !== key) { Utilities.sleep(800); return out({ ok: false, error: key ? 'Wrong admin password.' : 'Run setup in the Apps Script editor first: it makes the admin password.' }); }
+  let cleared = null;
+  if (p.action === 'clear') cleared = clear_(p.what, p.session);
+  let done = null;
+  if (/^(product|photo|suggestion|hide_photo|suggestion_status)$/.test(p.action || '')) {
+    try { done = upload_(p); } catch (err) { return out({ ok: false, error: err.message }); }
+  }
   const rows = (name, limit) => {
     const v = sheet_(name).getDataRange().getValues();
     const head = v.shift() || [];
@@ -137,7 +145,103 @@ function admin_(p) {
   const settings = settings_();
   if (settings['Account number']) settings['Account number'] = '•••• ' + String(settings['Account number']).slice(-4);
   return out({ ok: true, business: businessName_(), at: new Date().toISOString(), sheet: ss_().getUrl(),
-    orders: rows('Orders'), answers: rows('Answers'), conversation: rows('Conversation', 3000), menu: menu_(), settings: settings });
+    orders: rows('Orders'), answers: rows('Answers'), conversation: rows('Conversation', 3000), menu: menu_(), settings: settings, cleared: cleared, done: done,
+    gallery: rows('Gallery'), suggestions: rows('Suggestions') });
+}
+
+/**
+ * Clears the owner's assistant records from the admin page: what = 'answers', 'conversation' or 'both'; with a session id,
+ * only that session's rows. Orders are never touched. Prices and settings already put on the website stay as they are.
+ */
+function clear_(what, session) {
+  const tabs = what === 'answers' ? ['Answers'] : what === 'conversation' ? ['Conversation'] : what === 'both' ? ['Answers', 'Conversation'] : [];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    let removed = 0;
+    tabs.forEach((name) => {
+      const sh = sheet_(name);
+      const last = sh.getLastRow();
+      if (last < 2) return;
+      const width = TABS[name].length;
+      const body = sh.getRange(2, 1, last - 1, width).getValues();
+      const keep = session ? body.filter((r) => String(r[1]) !== String(session)) : [];
+      removed += body.length - keep.length;
+      sh.getRange(2, 1, last - 1, width).clearContent();
+      if (keep.length) sh.getRange(2, 1, keep.length, width).setValues(keep);
+    });
+    return { what: what, session: session || '', removed: removed };
+  } finally { lock.releaseLock(); }
+}
+
+/**
+ * Uploads from the admin page. Photos are saved in a Drive folder (shared as "anyone with the link can view", so the
+ * website can show them) and the link goes in the Sheet:
+ *   product     → Menu tab (adds the item, or updates its price, description and photo); it appears on the website
+ *   photo       → Gallery tab; it appears on the website's gallery
+ *   suggestion  → Suggestions tab, for Aaron (an idea, a change, with or without a photo)
+ */
+function upload_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (p.action === 'hide_photo') {
+      const sh = sheet_('Gallery'); const v = sh.getDataRange().getValues();
+      const at = v.findIndex((r, i) => i > 0 && String(r[1]) === String(p.photo));
+      if (at > 0) sh.getRange(at + 1, 4).setValue(false);
+      return { action: p.action };
+    }
+    if (p.action === 'suggestion_status') {
+      const sh = sheet_('Suggestions'); const v = sh.getDataRange().getValues();
+      const at = v.findIndex((r, i) => i > 0 && (r[0] instanceof Date ? r[0].toISOString() : String(r[0])) === String(p.date));
+      if (at > 0) sh.getRange(at + 1, 5).setValue(clean_(p.status, 30));
+      return { action: p.action };
+    }
+    const photo = p.image ? savePhoto_(p.image, p.action + ' ' + (p.name || p.caption || '')) : '';
+    if (p.action === 'product') {
+      const name = clean_(p.name, 80);
+      if (!name) throw new Error('Give the product a name.');
+      const sh = sheet_('Menu');
+      if (!sh.getRange(1, 5).getValue()) sh.getRange(1, 5, 1, 2).setValues([['Photo', 'Added']]).setFontWeight('bold');
+      const v = sh.getDataRange().getValues();
+      const at = v.findIndex((r, i) => i > 0 && String(r[0]).trim().toLowerCase() === name.toLowerCase());
+      const price = Number(String(p.price || '').replace(/[^0-9.]/g, '')) || '';
+      if (at > 0) {
+        if (price) sh.getRange(at + 1, 2).setValue(price);
+        if (p.desc) sh.getRange(at + 1, 3).setValue(safe_(clean_(p.desc, 300)));
+        if (photo) sh.getRange(at + 1, 5).setValue(photo);
+      } else {
+        sh.appendRow([safe_(name), price, safe_(clean_(p.desc, 300)), false, photo, new Date()]);
+        sh.getRange(sh.getLastRow(), 4).insertCheckboxes();
+      }
+      return { action: p.action, name: name, photo: photo };
+    }
+    if (p.action === 'photo') {
+      if (!photo) throw new Error('Choose a photo.');
+      sheet_('Gallery').appendRow([new Date(), photo, safe_(clean_(p.caption, 200)), true]);
+      return { action: p.action, photo: photo };
+    }
+    const text = clean_(p.text, 3000);
+    if (!text && !photo) throw new Error('Write the suggestion or add a photo.');
+    sheet_('Suggestions').appendRow([new Date(), safe_(clean_(p.from, 40) || 'Admin'), safe_(text), photo, 'New']);
+    const to = settings_()['Designer email'];
+    if (to) { try { MailApp.sendEmail(to, businessName_() + ': new suggestion', text + (photo ? '\n\nPhoto: ' + photo : '')); } catch (err) { /* saved anyway */ } }
+    return { action: p.action };
+  } finally { lock.releaseLock(); }
+}
+/** Saves a data: URL image (already made small by the admin page) into the website photos folder; returns its link. */
+function savePhoto_(dataUrl, name) {
+  const m = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+  if (!m) throw new Error('That file is not a photo (JPEG, PNG or WebP).');
+  if (m[2].length > 8 * 1024 * 1024) throw new Error('That photo is too big.');
+  const props = PropertiesService.getScriptProperties();
+  let folder = null;
+  try { folder = props.getProperty('PHOTO_FOLDER') && DriveApp.getFolderById(props.getProperty('PHOTO_FOLDER')); } catch (err) { folder = null; }
+  if (!folder) { folder = DriveApp.createFolder(businessName_() + ' · Website photos'); props.setProperty('PHOTO_FOLDER', folder.getId()); }
+  const ext = m[1].split('/')[1].replace('jpeg', 'jpg');
+  const file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], clean_(name, 60).replace(/[^\w ·-]/g, '') + '.' + ext));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w1600';
 }
 
 // ---------- reading the sheet ----------
@@ -195,6 +299,8 @@ function menu_() {
     price: Number(String(r[1]).replace(/[^0-9.]/g, '')) || 0,
     desc: String(r[2] || ''),
     soldOut: r[3] === true || /^(yes|true|x)$/i.test(String(r[3])),
+    photo: /^https:\/\//.test(String(r[4] || '')) ? String(r[4]) : '',
+    added: !!r[5],
   }));
 }
 const clean_ = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 300);
@@ -210,7 +316,9 @@ function doGet(e) {
     const s = settings_();
     const info = {};
     ['Online ordering', 'Pickup or delivery', 'Delivery areas and fee', 'Notice needed', 'Payment note', 'Area', 'Opening hours', 'Our story', 'Social'].forEach((k) => { if (s[k]) info[k] = s[k]; });
-    return ContentService.createTextOutput(JSON.stringify({ currency: CURRENCY, whatsapp: s['WhatsApp'] || '', items: menu_(), info: info })).setMimeType(ContentService.MimeType.JSON);
+    const gallery = sheet_('Gallery').getDataRange().getValues().slice(1).filter((r) => r[1] && r[3] !== false && !/^(no|false)$/i.test(String(r[3])))
+      .map((r) => ({ photo: String(r[1]), caption: String(r[2] || '') }));
+    return ContentService.createTextOutput(JSON.stringify({ currency: CURRENCY, whatsapp: s['WhatsApp'] || '', items: menu_(), info: info, gallery: gallery })).setMimeType(ContentService.MimeType.JSON);
   }
   return page_('Inbox is running', '<p>This address records orders and answers for ' + esc_(businessName_()) + '.</p>');
 }
@@ -236,7 +344,7 @@ function doPost(e) {
 function saveOrder_(p) {
   const s = settings_();
   const back = s['Website'] || '';
-  const fail = (msg) => page_('Your order wasn’t sent', '<p>' + esc_(msg) + '</p>' + (back ? '<p><a class="btn" target="_top" href="' + esc_(back) + '#order">Go back and fix it</a></p>' : '<p>Please go back and fix it.</p>'));
+  const fail = (msg) => page_('Your order wasn’t sent', '<p>' + esc_(msg) + '</p>' + (back ? '<p><a class="btn" target="_top" href="' + esc_(back) + 'order.html">Go back and fix it</a></p>' : '<p>Please go back and fix it.</p>'));
   if (/^off$/i.test(s['Online ordering'] || '')) return fail('Online ordering is closed right now. Please message us on WhatsApp to order.');
   const name = clean_(p.name, 80), phone = clean_(p.phone, 40);
   if (!name) return fail('Please add your name.');

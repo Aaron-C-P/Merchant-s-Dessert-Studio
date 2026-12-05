@@ -872,6 +872,7 @@
   // ---------- guided tour of the website ----------
   const STEPS = [
     { sel: 'header, .nav, nav', k: 'Your website', t: 'Welcome to your website', p: 'This is what your customers see. Your logo and name sit at the top, with the menu to every part of the page.' },
+    { sel: '.tabbar, .links', k: 'Pages', t: 'Each part has its own page', p: 'Home, Menu, Order, Gallery, About and Contact each have their own page. On a phone, the bar at the bottom takes customers to any of them with one tap, and the gold button in the middle is Order.' },
     { sel: '.hero, #top, main section:first-of-type', k: 'First impression', t: 'Your welcome section', p: 'The first thing people see: your photos, what you make, and a button that takes them straight to the order form.' },
     { sel: '#order', k: 'Orders', t: 'Customers order here', p: 'They pick the desserts and how many, choose pickup or delivery, and say when they need it. Each order lands in your Google Sheet with an order number.' },
     { sel: '#order .price', k: 'Prices', t: 'Your prices go here by themselves', p: 'When you tell me a price, it appears here. You can also change it in the Menu tab of your Google Sheet, or tick “Sold out”.' },

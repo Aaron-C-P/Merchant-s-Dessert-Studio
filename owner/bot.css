@@ -212,4 +212,11 @@
   .mdsb-panel{right:8px;left:8px;width:auto;bottom:86px;height:calc(100dvh - 100px)}
   .mdsb-fab{right:14px;bottom:14px;width:60px;height:60px}.mdsb-hint{right:84px;bottom:24px}
 }
+/* the phone tab bar sits at the bottom of every page: keep the assistant above it */
+@media (max-width:860px){
+  .has-tabbar .mdsb-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .has-tabbar .mdsb-hint{bottom:calc(102px + env(safe-area-inset-bottom))}
+  .has-tabbar .mdsb-panel{bottom:calc(164px + env(safe-area-inset-bottom));height:calc(100dvh - 180px)}
+}
+@media (max-width:560px){.has-tabbar .mdsb-panel{bottom:calc(84px + env(safe-area-inset-bottom));height:calc(100dvh - 96px - env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.mdsb *,.mdsb-fab,.mdsb-panel,.mdsb-spot,.mdsb-tip,.mdsb-wel{animation:none!important;transition:none!important}.mdsb-ww>span,.mdsb-wfade{transform:none!important;opacity:1!important}}
