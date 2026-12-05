@@ -1,119 +1,128 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Your website assistant · Merchant&#39;s Dessert Studio</title><style>:root{--b:#b8892f}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f3ee;color:#1d1a16;line-height:1.5}
-main{max-width:40rem;margin:0 auto;padding:1.2rem 1rem 15rem}header{display:flex;align-items:center;gap:.7rem;padding:.4rem 0 1rem}
-.av{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--b);color:#fff;font-weight:800;flex:none}
-header b{display:block}header span{font-size:.85rem;color:#6b645a}
-.q{background:#fff;border:1px solid #e7e1d8;border-radius:1rem;padding:1rem;margin:0 0 .9rem}.q legend{font-weight:700;padding:0;margin-bottom:.4rem}
-.ctx{font-size:.9rem;color:#6b645a;margin:.1rem 0 .5rem}input[type=text],textarea{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid #d9d1c5;border-radius:.7rem;background:#fff}
-textarea{min-height:5.5rem}label.ch{display:inline-flex;gap:.4rem;align-items:center;margin:.2rem .8rem .2rem 0}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:.4rem;border:0;border-radius:999px;padding:.8rem 1.3rem;font:inherit;font-weight:700;background:var(--b);color:#fff;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:#1d1a16;border:1px solid #d9d1c5}.opt{font-weight:400;color:#8a8276;font-size:.85rem}
-/* chat mode */
-.chat .q{display:none}.log{display:grid;gap:.6rem}.bub{max-width:85%;padding:.7rem .95rem;border-radius:1.1rem;animation:in .35s ease-out both}
-.bot{background:#fff;border:1px solid #e7e1d8;border-bottom-left-radius:.3rem}.me{background:var(--b);color:#fff;justify-self:end;border-bottom-right-radius:.3rem}
-.bot small{display:block;color:#6b645a;margin-top:.25rem}.typing{display:inline-flex;gap:.25rem}.typing i{width:.45rem;height:.45rem;border-radius:50%;background:#bbb2a5;animation:dot 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-.bar{position:fixed;inset:auto 0 0;background:#fffdf9;border-top:1px solid #e7e1d8;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom))}
-.bar .in{max-width:40rem;margin:0 auto;display:grid;gap:.5rem}.bar .row{display:flex;gap:.5rem;flex-wrap:wrap}.bar .row .btn{flex:1}
-.prog{height:3px;background:#ece5da;border-radius:3px;overflow:hidden}.prog span{display:block;height:100%;background:var(--b);transition:width .4s}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}.chips button{border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;padding:.5rem .9rem;font:inherit;font-weight:600}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}@keyframes dot{50%{opacity:.3;transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.bub{animation:none}.typing i{animation:none}}</style></head>
-<body><main><header><div class="av" aria-hidden="true">M</div><div><b>Merchant&#39;s Dessert Studio · website assistant</b><span>Your answers go straight into your website.</span></div></header>
-<p data-intro>Hi Antoney! I’m your website assistant, set up by Aaron. I listened to your voice notes, so I’ll only ask what is still missing. Answer what you can, skip anything, and come back to this link any time.</p>
-<form method="post" action="https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv_r-1Fl0m4lUpcM9c_gNng3BSctw4u2pAywWQ/exec" data-form>
-<input type="hidden" name="form" value="assistant"><input type="hidden" name="session" value="" data-session><input type="hidden" name="ask_christmas" value="Do you want to take Christmas orders on the website this year?"><input type="hidden" name="ask_p_banana" value="How much is the banana bread?"><input type="hidden" name="ask_p_loaf" value="How much is the strawberry cheesecake loaf?"><input type="hidden" name="ask_p_jelly" value="How much is the strawberry jelly cream cake?"><input type="hidden" name="ask_p_classic" value="How much is a classic cheesecake loaf?"><input type="hidden" name="ask_sizes" value="What sizes do your cakes come in, and what does each size cost?"><input type="hidden" name="ask_flavours" value="Which cake flavours can customers choose?"><input type="hidden" name="ask_toppings" value="Which colours and toppings do you offer? Do any cost extra?"><input type="hidden" name="ask_jars" value="Cakes in jars: which flavours, and how much each?"><input type="hidden" name="ask_fulfil" value="Do customers pick up, or do you deliver too?"><input type="hidden" name="ask_delivery" value="Which areas do you deliver to, and what is the delivery fee?"><input type="hidden" name="ask_notice" value="How many days’ notice do you need for an order?"><input type="hidden" name="ask_deposit" value="Is a 50% deposit right for every order?"><input type="hidden" name="ask_location" value="Which area or parish are you in? No full address needed."><input type="hidden" name="ask_hours" value="When can customers collect orders or reach you?"><input type="hidden" name="ask_story" value="Tell customers your story in a few lines."><input type="hidden" name="ask_instagram" value="Your Instagram, TikTok or Facebook name, if you have one."><input type="hidden" name="ask_email" value="Which email address should we use for your website login?"><input type="hidden" name="ask_extra" value="Anything else you want on the website for the March launch?">
-<fieldset class="q" data-q="christmas" data-kind="choice" data-optional="0" data-choices="[&quot;Yes, switch it on&quot;,&quot;No, wait for March&quot;]">
-  <legend>Do you want to take Christmas orders on the website this year?</legend><p class="ctx">On 18 November you said maybe not, because people order last minute. The Christmas order page is ready if you want it.</p><label class="ch"><input type="radio" name="a_christmas" value="Yes, switch it on" > Yes, switch it on</label><label class="ch"><input type="radio" name="a_christmas" value="No, wait for March" > No, wait for March</label></fieldset>
-<fieldset class="q" data-q="p_banana" data-kind="price" data-optional="0" data-choices="[]">
-  <legend>How much is the banana bread?</legend><p class="ctx">You said banana bread is your best seller right now.</p><input type="text" name="a_p_banana" value="" placeholder="" inputmode="decimal"></fieldset>
-<fieldset class="q" data-q="p_loaf" data-kind="price" data-optional="0" data-choices="[]">
-  <legend>How much is the strawberry cheesecake loaf?</legend><p class="ctx">The one with whipped cream from your photos.</p><input type="text" name="a_p_loaf" value="" placeholder="" inputmode="decimal"></fieldset>
-<fieldset class="q" data-q="p_jelly" data-kind="price" data-optional="0" data-choices="[]">
-  <legend>How much is the strawberry jelly cream cake?</legend><input type="text" name="a_p_jelly" value="" placeholder="" inputmode="decimal"></fieldset>
-<fieldset class="q" data-q="p_classic" data-kind="price" data-optional="0" data-choices="[]">
-  <legend>How much is a classic cheesecake loaf?</legend><input type="text" name="a_p_classic" value="" placeholder="" inputmode="decimal"></fieldset>
-<fieldset class="q" data-q="sizes" data-kind="long" data-optional="0" data-choices="[]">
-  <legend>What sizes do your cakes come in, and what does each size cost?</legend><textarea name="a_sizes" placeholder="e.g. 6 inch J$6,000, 8 inch J$8,500"></textarea></fieldset>
-<fieldset class="q" data-q="flavours" data-kind="long" data-optional="0" data-choices="[]">
-  <legend>Which cake flavours can customers choose?</legend><p class="ctx">You said customers should pick the flavour, colour and topping, and you design the cake from that.</p><textarea name="a_flavours" placeholder=""></textarea></fieldset>
-<fieldset class="q" data-q="toppings" data-kind="long" data-optional="0" data-choices="[]">
-  <legend>Which colours and toppings do you offer? Do any cost extra?</legend><textarea name="a_toppings" placeholder=""></textarea></fieldset>
-<fieldset class="q" data-q="jars" data-kind="long" data-optional="1" data-choices="[]">
-  <legend>Cakes in jars: which flavours, and how much each? <span class="opt">(optional)</span></legend><p class="ctx">You mentioned adding cakes in jars to the menu.</p><textarea name="a_jars" placeholder=""></textarea></fieldset>
-<fieldset class="q" data-q="fulfil" data-kind="choice" data-optional="0" data-choices="[&quot;Pickup only&quot;,&quot;Delivery only&quot;,&quot;Both&quot;]">
-  <legend>Do customers pick up, or do you deliver too?</legend><p class="ctx">You said customers should give a delivery day, time and location.</p><label class="ch"><input type="radio" name="a_fulfil" value="Pickup only" > Pickup only</label><label class="ch"><input type="radio" name="a_fulfil" value="Delivery only" > Delivery only</label><label class="ch"><input type="radio" name="a_fulfil" value="Both" > Both</label></fieldset>
-<fieldset class="q" data-q="delivery" data-kind="long" data-optional="1" data-choices="[]">
-  <legend>Which areas do you deliver to, and what is the delivery fee? <span class="opt">(optional)</span></legend><textarea name="a_delivery" placeholder=""></textarea></fieldset>
-<fieldset class="q" data-q="notice" data-kind="text" data-optional="0" data-choices="[]">
-  <legend>How many days’ notice do you need for an order?</legend><p class="ctx">You make about 3–4 cakes a week, so this helps customers plan.</p><input type="text" name="a_notice" value="" placeholder="e.g. 3 days" ></fieldset>
-<fieldset class="q" data-q="deposit" data-kind="choice" data-optional="0" data-choices="[&quot;Yes, 50% for every order&quot;,&quot;Full payment for small items&quot;,&quot;Something else (I’ll tell Aaron)&quot;]">
-  <legend>Is a 50% deposit right for every order?</legend><p class="ctx">You said customers pay a 50% down payment.</p><label class="ch"><input type="radio" name="a_deposit" value="Yes, 50% for every order" > Yes, 50% for every order</label><label class="ch"><input type="radio" name="a_deposit" value="Full payment for small items" > Full payment for small items</label><label class="ch"><input type="radio" name="a_deposit" value="Something else (I’ll tell Aaron)" > Something else (I’ll tell Aaron)</label></fieldset>
-<fieldset class="q" data-q="location" data-kind="text" data-optional="0" data-choices="[]">
-  <legend>Which area or parish are you in? No full address needed.</legend><input type="text" name="a_location" value="" placeholder="" ></fieldset>
-<fieldset class="q" data-q="hours" data-kind="text" data-optional="0" data-choices="[]">
-  <legend>When can customers collect orders or reach you?</legend><input type="text" name="a_hours" value="" placeholder="e.g. Mon–Sat, 9am–6pm" ></fieldset>
-<fieldset class="q" data-q="story" data-kind="long" data-optional="0" data-choices="[]">
-  <legend>Tell customers your story in a few lines.</legend><p class="ctx">You said you started baking in 2018, took a break, and reopened recently.</p><textarea name="a_story" placeholder=""></textarea></fieldset>
-<fieldset class="q" data-q="instagram" data-kind="text" data-optional="1" data-choices="[]">
-  <legend>Your Instagram, TikTok or Facebook name, if you have one. <span class="opt">(optional)</span></legend><input type="text" name="a_instagram" value="" placeholder="@yourname" ></fieldset>
-<fieldset class="q" data-q="email" data-kind="text" data-optional="0" data-choices="[]">
-  <legend>Which email address should we use for your website login?</legend><input type="text" name="a_email" value="" placeholder="" ></fieldset>
-<fieldset class="q" data-q="extra" data-kind="long" data-optional="1" data-choices="[]">
-  <legend>Anything else you want on the website for the March launch? <span class="opt">(optional)</span></legend><textarea name="a_extra" placeholder=""></textarea></fieldset>
-<div class="log" data-log aria-live="polite"></div>
-<p data-plain><button class="btn">Send my answers</button></p>
-</form></main>
-<script>
-(() => { const k = 'mds-session'; let s = localStorage.getItem(k); if (!s) { s = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(k, s); } document.querySelector('[data-session]').value = s; })();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Your website assistant · Merchant's Dessert Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:Lato,system-ui,sans-serif;background:#120c06;color:#fff;overflow:hidden}
+.serif{font-family:"Playfair Display",Georgia,serif}
+/* soft moving light, like the portfolio intro, in the studio's gold and blush */
+.bg{position:fixed;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite}
+.b1{width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:#b8892f}
+.b2{width:46vmax;height:46vmax;right:-16vmax;bottom:-18vmax;background:#c98b7d;animation-delay:-8s;opacity:.4}
+.b3{width:30vmax;height:30vmax;right:10vmax;top:8vmax;background:#8fb8de;animation-delay:-14s;opacity:.18}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent,rgba(18,12,6,.8))}
+@keyframes drift{50%{transform:translate3d(5%,4%,0) scale(1.08)}}
 
+/* loader */
+.loader{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#120c06;transition:opacity .8s,visibility .8s}
+.loader.gone{opacity:0;visibility:hidden}
+.mono{font-size:64px;font-style:italic;letter-spacing:.12em;animation:mono 1.3s cubic-bezier(.2,.8,.2,1) both}
+.line{display:block;width:150px;height:1px;margin:22px auto 0;background:rgba(255,255,255,.15);overflow:hidden}
+.line i{display:block;height:100%;width:0;background:#e9c46a;animation:fill 1.5s .2s ease-in-out forwards}
+@keyframes mono{from{opacity:0;letter-spacing:.6em}}@keyframes fill{to{width:100%}}
+
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.top .brand{font-size:18px;font-style:italic}.top .count{font:600 12px/1 ui-monospace,monospace;letter-spacing:.3em;opacity:.7}
+.stage{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:0 22px}
+.stage::before,.stage::after{content:"";flex:1}
+.scene{max-width:640px;width:100%;margin:0 auto;padding:12px 0 24px}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:#f4d9d4;font-weight:700}
+.kicker::before{content:"";width:38px;height:1px;background:#f4d9d4}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.05;font-weight:500;margin:18px 0 0}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+p.lead{font-size:clamp(18px,4.6vw,21px);line-height:1.6;color:rgba(255,255,255,.88);margin:20px 0 0;max-width:34em}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;
+  font-size:17px;line-height:1.5;backdrop-filter:blur(6px)}
+.steps b{display:block;font-size:18px}.steps span.n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#b8892f;font-weight:900}
+.fade{opacity:0;transform:translateY(12px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#fff;color:#120c06;border:0;border-radius:999px;padding:16px 26px;font:900 15px Lato,sans-serif;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 18px 40px -16px rgba(233,196,106,.7)}
+.cta:hover{background:#fbe9c4}
+.ctl{display:flex;align-items:center;gap:12px;padding:12px 22px calc(18px + env(safe-area-inset-bottom));max-width:700px;width:100%;margin:0 auto}
+.round{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.round:disabled{opacity:.3}.round.solid{background:#fff;color:#120c06;border:0}.round svg{width:20px;height:20px}
+.bars{flex:1;display:flex;gap:6px}.bars button{flex:1;height:26px;border:0;background:none;padding:12px 0;cursor:pointer}
+.bars i{display:block;height:2px;background:rgba(255,255,255,.22)}.bars button.on i,.bars button.done i{background:#fff}
+.skip{border:0;background:none;color:rgba(255,255,255,.7);font:700 12px Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:10px 4px}
+:focus-visible{outline:3px solid #e9c46a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.blob,.w>span,.fade,.mono,.line i{animation:none!important;transform:none!important;opacity:1!important}.line i{width:100%}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="loader" aria-hidden="true"><div><div class="mono serif">MDS</div><span class="line"><i></i></span></div></div>
+<main>
+  <div class="top"><span class="brand serif">Merchant’s Dessert Studio</span><span class="count" data-count>01 / 04</span></div>
+  <div class="stage"><div class="scene" data-scene aria-live="polite"></div></div>
+  <nav class="ctl" aria-label="Welcome steps">
+    <button class="round" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="bars" data-bars></div>
+    <button class="round solid" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="skip" data-skip>Skip</button>
+  </nav>
+</main>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:20px;background:#fff;color:#120c06">Please turn on JavaScript to use your website assistant.</p></noscript>
+<script>
 (() => {
-  const form = document.querySelector('[data-form]'), log = document.querySelector('[data-log]');
-  const qs = [...form.querySelectorAll('.q')];
-  if (!qs.length) return;
-  document.body.classList.add('chat');
-  document.querySelector('[data-plain]').hidden = true;
-  document.querySelector('[data-intro]').hidden = true;
-  const bar = document.createElement('div'); bar.className = 'bar';
-  bar.innerHTML = '<div class="in"><div class="prog"><span></span></div><div data-ctl></div></div>';
-  document.body.append(bar);
-  const ctl = bar.querySelector('[data-ctl]'), prog = bar.querySelector('.prog span');
-  const bubble = (cls, html) => { const d = document.createElement('div'); d.className = 'bub ' + cls; d.innerHTML = html; log.append(d); d.scrollIntoView({ behavior: 'smooth', block: 'end' }); return d; };
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const say = (html, wait = 650) => new Promise((r) => { const t = bubble('bot', '<span class="typing"><i></i><i></i><i></i></span>'); setTimeout(() => { t.innerHTML = html; t.scrollIntoView({ behavior: 'smooth', block: 'end' }); r(); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : wait); });
-  const field = (q) => q.querySelector('input[type=text],textarea');
+  // The owner reads at his own pace: nothing moves on by itself.
+  const OPEN = './?owner=1&start=1';
+  const SCENES = [
+    { k: 'Hello', t: 'Hi Antoney', html: '<p class="lead fade" style="animation-delay:.6s">This is your <b>website assistant</b>. It helps Aaron finish your website the way you want it.</p><p class="lead fade" style="animation-delay:1s">Take your time reading. Tap the arrow when you are ready.</p>' },
+    { k: 'How it works', t: 'Three easy steps', html: '<ol class="steps">' + [
+        ['Look around', 'A one-minute tour shows you each part of your website.'],
+        ['Answer a few questions', 'Prices, flavours, delivery, your story. Type, tap a choice, or speak your answer.'],
+        ['Aaron finishes your site', 'Your answers go straight to Aaron and into your website.'],
+      ].map((s, n) => '<li class="fade" style="animation-delay:' + (0.5 + n * 0.35) + 's"><span class="n">' + (n + 1) + '</span><div><b>' + s[0] + '</b>' + s[1] + '</div></li>').join('') + '</ol>' },
+    { k: 'Good to know', t: 'No pressure', html: '<ol class="steps">' + [
+        ['About 10 minutes', 'Do it all at once, or a few questions at a time.'],
+        ['Skip anything', 'Not sure yet? Skip it. It comes back at the end.'],
+        ['Saved as you go', 'Every answer is saved on your phone and sent to Aaron, even if the signal drops.'],
+        ['Only you see it', 'Customers see your normal website. The gold assistant button is only on your phone.'],
+      ].map((s, n) => '<li class="fade" style="animation-delay:' + (0.5 + n * 0.3) + 's"><span class="n">✓</span><div><b>' + s[0] + '</b>' + s[1] + '</div></li>').join('') + '</ol>' },
+    { k: 'Ready', t: 'Let’s finish your website', html: '<p class="lead fade" style="animation-delay:.6s">Your website opens next, with a gold button in the corner. That is me. Tap it whenever you want to carry on.</p><a class="cta fade" style="animation-delay:1s" href="' + OPEN + '">Open my website <span aria-hidden="true">→</span></a>' },
+  ];
+  const $ = (s) => document.querySelector(s);
+  const scene = $('[data-scene]'), bars = $('[data-bars]'), count = $('[data-count]');
   let i = 0;
-  async function ask() {
-    prog.style.width = Math.round((i / qs.length) * 100) + '%';
-    if (i >= qs.length) {
-      await say('That is everything. Thank you! Press <b>Send</b> and your answers go into your website.');
-      ctl.innerHTML = '<div class="row"><button class="btn" data-send>Send my answers</button></div>';
-      ctl.querySelector('[data-send]').onclick = () => form.submit();
-      return;
-    }
-    const q = qs[i], kind = q.dataset.kind, opt = q.dataset.optional === '1';
-    const ctx = q.querySelector('.ctx');
-    await say(esc(q.querySelector('legend').childNodes[0].textContent.trim()) + (ctx ? '<small>' + esc(ctx.textContent) + '</small>' : ''));
-    const skip = '<button class="btn ghost" type="button" data-skip>' + (opt ? 'Skip' : 'Skip for now') + '</button>';
-    if (kind === 'choice') {
-      const choices = JSON.parse(q.dataset.choices || '[]');
-      ctl.innerHTML = '<div class="chips">' + choices.map((c) => '<button type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div><div class="row">' + skip + '</div>';
-      ctl.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { const r = [...q.querySelectorAll('input[type=radio]')].find((x) => x.value === b.dataset.c); if (r) r.checked = true; answer(b.dataset.c); });
-    } else {
-      const f = field(q);
-      ctl.innerHTML = (kind === 'long' ? '<textarea rows="3"></textarea>' : '<input type="text"' + (kind === 'price' ? ' inputmode="decimal"' : '') + '>') + '<div class="row">' + skip + '<button class="btn" type="button" data-next>Next</button></div>';
-      const box = ctl.querySelector('input,textarea');
-      box.value = f.value; box.placeholder = f.placeholder || (kind === 'price' ? 'e.g. 3500' : 'Type your answer');
-      box.focus();
-      const next = () => { if (!box.value.trim()) return box.focus(); f.value = box.value.trim(); answer(f.value); };
-      ctl.querySelector('[data-next]').onclick = next;
-      if (kind !== 'long') box.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } };
-    }
-    ctl.querySelector('[data-skip]').onclick = () => { bubble('me', '<i>Skipped</i>'); i++; ask(); };
+  bars.innerHTML = SCENES.map((s, n) => '<button aria-label="Go to: ' + s.k + '"><i></i></button>').join('');
+  [...bars.children].forEach((b, n) => (b.onclick = () => show(n)));
+  const words = (t) => t.split(' ').map((w, n) => '<span class="w"><span style="animation-delay:' + (0.15 + n * 0.09) + 's">' + w + '</span></span>').join(' ');
+  function show(n) {
+    i = Math.max(0, Math.min(SCENES.length - 1, n));
+    const s = SCENES[i];
+    scene.innerHTML = '<div class="kicker fade">' + s.k + '</div><h1 class="serif">' + words(s.t) + '</h1>' + s.html;
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SCENES.length).padStart(2, '0');
+    [...bars.children].forEach((b, n) => { b.classList.toggle('on', n === i); b.classList.toggle('done', n < i); b.setAttribute('aria-current', n === i ? 'step' : 'false'); });
+    $('[data-back]').disabled = i === 0;
+    $('[data-next]').style.visibility = i === SCENES.length - 1 ? 'hidden' : 'visible';
+    $('[data-skip]').style.visibility = i === SCENES.length - 1 ? 'hidden' : 'visible';
+    $('.stage').scrollTop = 0;
+    (i === SCENES.length - 1 ? scene.querySelector('.cta') : $('[data-next]')).focus({ preventScroll: true });
   }
-  // Each answer is saved straight away, so closing the page halfway loses nothing.
-  const save = () => fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) }).catch(() => {});
-  function answer(v) { bubble('me', esc(v)); ctl.innerHTML = ''; save(); i++; ask(); }
-  say(document.querySelector('[data-intro]').innerHTML, 300).then(ask);
+  $('[data-back]').onclick = () => show(i - 1);
+  $('[data-next]').onclick = () => show(i + 1);
+  $('[data-skip]').onclick = () => show(SCENES.length - 1);
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  // Swipe left and right on a phone.
+  let x0 = null;
+  addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  try { const k = 'mds-owner-v1'; const s = JSON.parse(localStorage.getItem(k) || '{}'); s.owner = true; localStorage.setItem(k, JSON.stringify(s)); } catch {}
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => { $('.loader').classList.add('gone'); show(0); }, fast ? 0 : 1700);
 })();
-</script></body></html>
+</script>
+</body>
+</html>

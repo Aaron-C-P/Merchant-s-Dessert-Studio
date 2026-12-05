@@ -43,9 +43,27 @@ const DEFAULT_SETTINGS = [
   ['Notify email', ''],
 ];
 
-/** Run once from the editor: creates the tabs with headings, the menu and the settings. */
+/**
+ * The Google Sheet everything is recorded in. If this script is attached to a Sheet, that Sheet. If it is a standalone
+ * script (made at script.google.com), setup creates a Sheet in your Drive and remembers it.
+ */
+function ss_() {
+  const bound = SpreadsheetApp.getActiveSpreadsheet();
+  if (bound) return bound;
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (!id) throw new Error('Run setup once in the Apps Script editor first.');
+  return SpreadsheetApp.openById(id);
+}
+
+/** Run once from the editor: creates (or finds) the Sheet, then the tabs with headings, the menu and the settings. */
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const props = PropertiesService.getScriptProperties();
+  let ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss && props.getProperty('SHEET_ID')) ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+  if (!ss) {
+    ss = SpreadsheetApp.create("Merchant's Dessert Studio · Orders and answers");
+    props.setProperty('SHEET_ID', ss.getId());
+  }
   Object.keys(TABS).forEach((name) => {
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
@@ -64,11 +82,14 @@ function setup() {
   if (settings.getLastRow() === 1) settings.getRange(2, 1, DEFAULT_SETTINGS.length, 2).setValues(DEFAULT_SETTINGS);
   const status = SpreadsheetApp.newDataValidation().requireValueInList(['New', 'Waiting for payment', 'Paid', 'Ready', 'Completed', 'Cancelled']).build();
   ss.getSheetByName('Orders').getRange('C2:C').setDataValidation(status);
+  const blank = ss.getSheetByName('Sheet1');
+  if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
+  Logger.log('Ready. Your Sheet: ' + ss.getUrl());
 }
 
 // ---------- reading the sheet ----------
 function sheet_(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  const sh = ss_().getSheetByName(name);
   if (!sh) throw new Error('Run setup once: the "' + name + '" tab is missing.');
   return sh;
 }
