@@ -9,9 +9,9 @@
  *   Settings  WhatsApp number, bank details shown after an order, and an email to notify
  *
  * Setup (once):
- *   1. Open the Google Sheet, Extensions → Apps Script, paste this file as Code.gs and save.
+ *   1. Open the Google Sheet, Extensions â†’ Apps Script, paste this file as Code.gs and save.
  *   2. Run the function `setup` once (it creates the four tabs) and accept the permissions.
- *   3. Deploy → Manage deployments → edit the web app → Version: New version → Deploy.
+ *   3. Deploy â†’ Manage deployments â†’ edit the web app â†’ Version: New version â†’ Deploy.
  *      Execute as: Me. Who has access: Anyone. The web app URL stays the same.
  */
 
@@ -87,7 +87,7 @@ function setup() {
   let ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss && props.getProperty('SHEET_ID')) ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
   if (!ss) {
-    ss = SpreadsheetApp.create("Merchant's Dessert Studio · Orders and answers");
+    ss = SpreadsheetApp.create("Merchant's Dessert Studio Â· Orders and answers");
     props.setProperty('SHEET_ID', ss.getId());
   }
   Object.keys(TABS).forEach((name) => {
@@ -111,11 +111,11 @@ function setup() {
   const blank = ss.getSheetByName('Sheet1');
   if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
   Logger.log('Ready. Your Sheet: ' + ss.getUrl());
-  Logger.log('Admin key (type it into admin.html once): ' + adminKey_());
+  Logger.log('Admin password: ' + adminKey_() + '  (to choose your own: Project Settings > Script properties > ADMIN_KEY)');
 }
 
 /** Run from the editor if you need the admin key again. */
-function showAdminKey() { Logger.log('Admin key: ' + adminKey_()); }
+function showAdminKey() { Logger.log('Admin password: ' + adminKey_()); }
 function adminKey_() {
   const props = PropertiesService.getScriptProperties();
   let key = props.getProperty('ADMIN_KEY');
@@ -127,7 +127,7 @@ function adminKey_() {
 function admin_(p) {
   const out = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  if (!key || String(p.key || '') !== key) { Utilities.sleep(800); return out({ ok: false, error: key ? 'Wrong admin key.' : 'Run setup in the Apps Script editor first: it makes the admin key.' }); }
+  if (!key || String(p.key || '') !== key) { Utilities.sleep(800); return out({ ok: false, error: key ? 'Wrong admin password.' : 'Run setup in the Apps Script editor first: it makes the admin password.' }); }
   const rows = (name, limit) => {
     const v = sheet_(name).getDataRange().getValues();
     const head = v.shift() || [];
@@ -135,7 +135,7 @@ function admin_(p) {
     return body.filter((r) => r.some((c) => c !== '')).map((r) => { const o = {}; head.forEach((h, i) => (o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i])); return o; });
   };
   const settings = settings_();
-  if (settings['Account number']) settings['Account number'] = '•••• ' + String(settings['Account number']).slice(-4);
+  if (settings['Account number']) settings['Account number'] = 'â€¢â€¢â€¢â€¢ ' + String(settings['Account number']).slice(-4);
   return out({ ok: true, business: businessName_(), at: new Date().toISOString(), sheet: ss_().getUrl(),
     orders: rows('Orders'), answers: rows('Answers'), conversation: rows('Conversation', 3000), menu: menu_(), settings: settings });
 }
@@ -236,7 +236,7 @@ function doPost(e) {
 function saveOrder_(p) {
   const s = settings_();
   const back = s['Website'] || '';
-  const fail = (msg) => page_('Your order wasn’t sent', '<p>' + esc_(msg) + '</p>' + (back ? '<p><a class="btn" target="_top" href="' + esc_(back) + '#order">Go back and fix it</a></p>' : '<p>Please go back and fix it.</p>'));
+  const fail = (msg) => page_('Your order wasnâ€™t sent', '<p>' + esc_(msg) + '</p>' + (back ? '<p><a class="btn" target="_top" href="' + esc_(back) + '#order">Go back and fix it</a></p>' : '<p>Please go back and fix it.</p>'));
   if (/^off$/i.test(s['Online ordering'] || '')) return fail('Online ordering is closed right now. Please message us on WhatsApp to order.');
   const name = clean_(p.name, 80), phone = clean_(p.phone, 40);
   if (!name) return fail('Please add your name.');
@@ -266,7 +266,7 @@ function saveOrder_(p) {
 
   const initials = (s['Business name'] || 'MDS').split(/\s+/).map((w) => w[0]).join('').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 3) || 'ORD';
   const ref = initials + '-' + Math.floor(1000 + Math.random() * 9000);
-  const items = lines.map((l) => l.qty + ' × ' + l.name).join('; ');
+  const items = lines.map((l) => l.qty + ' Ã— ' + l.name).join('; ');
   sheet_('Orders').appendRow([new Date(), ref, 'New', safe_(name), safe_(phone), safe_(clean_(p.email, 120)), fulfilment, safe_(address), safe_(clean_(p.wanted, 120)), items, totalText, safe_(clean_(p.notes, 1000))]);
 
   if (s['Notify email']) {
@@ -280,13 +280,13 @@ function saveOrder_(p) {
   const bank = s['Account number']
     ? '<dl>' + [['Bank', s['Bank']], ['Account name', s['Account name']], ['Account number', s['Account number']], ['Account type', s['Account type']], ['Branch', s['Branch']], ['Reference', ref]]
       .filter((r) => r[1]).map((r) => '<dt>' + r[0] + '</dt><dd>' + esc_(r[1]) + '</dd>').join('') + '</dl>'
-    : '<p>We’ll send you the payment details on WhatsApp.</p>';
+    : '<p>Weâ€™ll send you the payment details on WhatsApp.</p>';
   const wa = String(s['WhatsApp'] || '').replace(/\D/g, '');
   const msg = unpriced ? 'Hi, I just placed order ' + ref + '. Please confirm the total.' : 'Hi, I just placed order ' + ref + ' (' + totalText + '). Here is my proof of payment:';
   return page_('Order ' + ref, '<h1>Thank you, ' + esc_(name.split(' ')[0]) + '! Your order is in.</h1>' +
     '<p>Your reference is <span class="ref">' + esc_(ref) + '</span> Keep it for payment and pickup.</p>' +
-    '<div class="card"><table>' + lines.map((l) => '<tr><td>' + l.qty + ' × ' + esc_(l.name) + '</td><td>' + (l.price ? money_(l.qty * l.price) : 'to confirm') + '</td></tr>').join('') +
-    '<tr class="t"><td>Total</td><td>' + esc_(totalText) + '</td></tr></table><p class="muted">' + fulfilment + (address ? ': ' + esc_(address) : '') + (p.wanted ? ' · Wanted: ' + esc_(clean_(p.wanted, 120)) : '') + '</p></div>' +
+    '<div class="card"><table>' + lines.map((l) => '<tr><td>' + l.qty + ' Ã— ' + esc_(l.name) + '</td><td>' + (l.price ? money_(l.qty * l.price) : 'to confirm') + '</td></tr>').join('') +
+    '<tr class="t"><td>Total</td><td>' + esc_(totalText) + '</td></tr></table><p class="muted">' + fulfilment + (address ? ': ' + esc_(address) : '') + (p.wanted ? ' Â· Wanted: ' + esc_(clean_(p.wanted, 120)) : '') + '</p></div>' +
     '<div class="card"><h2>How to pay</h2>' + bank + (s['Payment note'] ? '<p class="muted">' + esc_(s['Payment note']) + '</p>' : '') + '</div>' +
     (wa ? '<p><a class="btn" target="_top" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">' + (unpriced ? 'Confirm my order on WhatsApp' : 'Send proof of payment on WhatsApp') + '</a></p>' : '') +
     (back ? '<p><a class="btn ghost" target="_top" href="' + esc_(back) + '">Back to the website</a></p>' : ''));
