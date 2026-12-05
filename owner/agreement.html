@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Website agreement · Aaron Prince, Technology &amp; Digital Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--v:#6d4aff;--v-d:#4b2fd1;--v-l:#efeaff;--ink:#17151f;--muted:#5f5b6b;--line:#e4e0ee;--paper:#fff;--bg:#f6f4fb;--ok:#1f8a5b;--warn:#b26b00;--gold:#b8892f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--v-d)}
+.wrap{max-width:820px;margin:0 auto;padding:0 1.1rem}
+/* brand bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.8rem;min-height:62px}
+.mark{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;min-width:0}
+.mark img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--v)}
+.mark b{display:block;font-size:.95rem;line-height:1.1}.mark small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sp{flex:1}
+.pill{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap}
+.pill.v{background:var(--v);border-color:var(--v);color:#fff}
+/* steps */
+.steps{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 0 .2rem;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+.steps a{flex:none;display:flex;align-items:center;gap:.4rem;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .75rem .35rem .35rem}
+.steps a i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--v-l);color:var(--v-d);font-size:.72rem}
+.steps a.done i{background:var(--ok);color:#fff}
+/* paper */
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:22px;margin:1.2rem auto 2rem;box-shadow:0 30px 60px -40px rgba(40,20,120,.35);overflow:hidden}
+.cover{padding:2.2rem 1.6rem 1.6rem;background:radial-gradient(90% 120% at 100% 0%,var(--v-l),transparent 60%),#fff;border-bottom:1px solid var(--line)}
+.kick{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--v-d);margin:0 0 .6rem}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,7vw,3.3rem);line-height:1.02;margin:0 0 .8rem;letter-spacing:-.01em}
+h1 em{color:var(--v)}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}
+.party{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;background:#fff}
+.party small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.party b{display:block;font-size:1rem}.party span{display:block;color:var(--muted);font-size:.85rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1rem;color:var(--muted);font-size:.82rem}
+section{padding:1.6rem;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.1;margin:0 0 .3rem}
+h2 small{display:block;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--v-d);margin-bottom:.3rem}
+.lead{color:var(--muted);margin:.2rem 0 1rem}
+/* short version */
+.tldr{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.tldr li{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:start;background:var(--bg);border-radius:14px;padding:.8rem .9rem}
+.tldr li span{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:12px;background:#fff;font-size:1.1rem}
+.tldr b{display:block}
+/* money */
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+.money div{border:1px solid var(--line);border-radius:14px;padding:.8rem;text-align:center}
+.money small{display:block;color:var(--muted);font-size:.75rem}
+.money b{display:block;font-size:1.25rem}
+.money .hi{background:var(--v);border-color:var(--v);color:#fff}.money .hi small{color:#e6deff}
+.note{border-left:3px solid var(--warn);background:#fff7ea;border-radius:0 12px 12px 0;padding:.7rem .9rem;font-size:.92rem;margin:1rem 0}
+table.plan{width:100%;border-collapse:collapse;font-size:.92rem;margin:.6rem 0}
+table.plan td{padding:.55rem .2rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.plan td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+table.plan small{display:block;color:var(--muted)}
+.choose{display:grid;gap:.5rem;margin:.8rem 0}
+.choose label{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;cursor:pointer}
+.choose input{margin-top:.3rem;accent-color:var(--v);width:18px;height:18px;flex:none}
+.choose label:has(input:checked){border-color:var(--v);background:var(--v-l)}
+/* clauses */
+.terms{counter-reset:c}
+details.cl{border:1px solid var(--line);border-radius:14px;margin:.5rem 0;background:#fff}
+details.cl>summary{list-style:none;cursor:pointer;padding:.85rem 1rem;display:flex;gap:.7rem;align-items:baseline;font-weight:600}
+details.cl>summary::-webkit-details-marker{display:none}
+details.cl>summary::before{counter-increment:c;content:counter(c);flex:none;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:8px;background:var(--v-l);color:var(--v-d);font-size:.78rem}
+details.cl>summary::after{content:'+';margin-left:auto;color:var(--muted);font-weight:400}
+details.cl[open]>summary::after{content:'–'}
+details.cl .in{padding:0 1rem .9rem 3.3rem;color:#2f2b3a;font-size:.94rem}
+details.cl .in p{margin:.3rem 0}details.cl .in ul{margin:.3rem 0;padding-left:1.1rem}
+.edge{display:grid;gap:.5rem}
+.edge div{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;font-size:.92rem}
+.edge b{display:block;color:var(--v-d)}
+/* sign */
+.field{display:grid;gap:.3rem;margin:.8rem 0;font-weight:600;font-size:.9rem}
+.field input{font:inherit;font-weight:400;font-size:1rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;min-height:48px}
+.field input:focus,.pad:focus-within{outline:3px solid var(--v-l);border-color:var(--v)}
+.pad{position:relative;border:1.5px dashed #c9c2dd;border-radius:14px;background:#fcfbff;touch-action:none}
+.pad canvas{display:block;width:100%;height:170px;border-radius:14px;cursor:crosshair}
+.pad .x{position:absolute;left:1rem;right:1rem;bottom:2.6rem;border-bottom:1px solid #c9c2dd;pointer-events:none}
+.pad .hint{position:absolute;left:1rem;bottom:.7rem;color:var(--muted);font-size:.78rem;pointer-events:none}
+.pad button{position:absolute;right:.6rem;top:.6rem}
+.typed{font-family:Caveat,cursive;font-size:2.2rem;line-height:1;color:#1c1a5a}
+.chk{display:flex;gap:.7rem;align-items:flex-start;margin:.6rem 0;font-size:.93rem}
+.chk input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--v);flex:none}
+.go{display:block;width:100%;font:inherit;font-weight:700;font-size:1.02rem;background:var(--v);color:#fff;border:0;border-radius:14px;padding:1rem;margin-top:1rem;cursor:pointer;box-shadow:0 14px 30px -14px var(--v)}
+.go:disabled{opacity:.45;cursor:default;box-shadow:none}
+.err{color:#b3261e;font-size:.88rem;min-height:1.2em;margin:.4rem 0 0}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.sig{border-top:1px solid var(--ink);padding-top:.4rem;font-size:.82rem;color:var(--muted)}
+.sig .mk{min-height:64px;display:flex;align-items:flex-end}
+.sig .mk img{max-height:64px;max-width:100%}
+.sig b{color:var(--ink);display:block;font-size:.9rem}
+.done{border:1px solid #bfe5d2;background:#effaf4;border-radius:16px;padding:1rem 1.1rem}
+.done h3{margin:0 0 .3rem;color:var(--ok)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.btns a,.btns button{flex:1 1 180px;text-align:center;text-decoration:none;font:inherit;font-weight:600;font-size:.92rem;border-radius:12px;padding:.8rem 1rem;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btns .wa{background:#1f8a5b;border-color:#1f8a5b;color:#fff}.btns .pv{background:var(--v);border-color:var(--v);color:#fff}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:0 1rem 3rem}
+.fp{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;word-break:break-all;color:var(--muted)}
+/* tour */
+.tour-dim{position:fixed;inset:0;z-index:40;pointer-events:none}
+.tour-ring{position:absolute;border-radius:16px;box-shadow:0 0 0 4px var(--v),0 0 0 9999px rgba(23,21,31,.55);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.tour-card{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;width:min(440px,calc(100vw - 1.6rem));background:#fff;border-radius:18px;padding:1rem 1.1rem;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.tour-card small{color:var(--v-d);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+.tour-card h4{margin:.2rem 0 .3rem;font-size:1.1rem}.tour-card p{margin:0;color:var(--muted);font-size:.92rem}
+.tour-card .row{display:flex;gap:.5rem;margin-top:.8rem;align-items:center}.tour-card .row .sp{flex:1}
+@media (max-width:600px){
+  .parties,.sigs{grid-template-columns:1fr}
+  .money{grid-template-columns:1fr 1fr}.money .hi{grid-column:1/-1}
+  section,.cover{padding-left:1.1rem;padding-right:1.1rem}
+  details.cl .in{padding-left:1rem}
+  .bar .pill:not(.v){display:none}
+}
+/* while the signed PDF is being made */
+.pdfmode .noprint,.pdfmode #signed,.pdfmode .pad button,.pdfmode details.cl>summary::after{display:none!important}
+.pdfmode .signsec{break-before:page}
+.pdfmode .cover{background:linear-gradient(160deg,var(--v-l),#fff 55%)} /* the PDF maker can't draw the radial gradient */
+.pdfmode details.cl{border-radius:0;border-width:0 0 1px}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .bar,.steps,.tour-dim,.tour-card,.noprint,.pad button,.go,.err{display:none!important}
+  .doc{border:0;box-shadow:none;margin:0;border-radius:0}
+  details.cl{break-inside:avoid;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  details.cl>summary::after{display:none}
+  details.cl .in{display:block!important}
+  section{break-inside:auto}
+  .signsec{break-before:page}
+  #signed{display:none!important}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="../" aria-label="Back to the website"><img src="aaron.jpg" alt=""><span><b>Aaron Prince</b><small>Technology &amp; Digital Solutions · Webber</small></span></a>
+  <span class="sp"></span>
+  <button class="pill" type="button" id="pdf">Save as PDF</button>
+  <button class="pill v" type="button" id="tourBtn">Show me around</button>
+</div><div class="wrap"><nav class="steps" aria-label="Steps">
+  <a href="#short" data-s="short"><i>1</i>The short version</a><a href="#money" data-s="money"><i>2</i>Price &amp; payment</a><a href="#terms" data-s="terms"><i>3</i>The details</a><a href="#changes" data-s="changes"><i>4</i>If things change</a><a href="#sign" data-s="sign"><i>5</i>Sign</a>
+</nav></div></header>
+
+<main class="wrap">
+<article class="doc" id="doc">
+  <div class="cover" id="top">
+    <p class="kick">Website services agreement</p>
+    <h1>Your website, <em>agreed in plain words</em></h1>
+    <p class="lead">This agreement is between Aaron and Antoney for the Merchant’s Dessert Studio website. It explains what Aaron builds, what it costs, how payment works, and what happens if plans change. It takes about five minutes to read.</p>
+    <div class="parties">
+      <div class="party"><small>Provider</small><b>Aaron Prince</b><span>Technology &amp; Digital Solutions, trading as Webber</span><span>Mandeville, Manchester, Jamaica · 876-790-2268</span></div>
+      <div class="party"><small>Client</small><b id="clientName">Antoney</b><span>Merchant’s Dessert Studio</span><span>Jamaica</span></div>
+    </div>
+    <div class="meta"><span>Reference <b>MDS-WEB-2026-01</b></span><span>Issued <b>5 December 2026</b></span><span>Version <b id="ver">1.0</b></span></div>
+  </div>
+
+  <section id="short">
+    <h2><small>Step 1</small>The short version</h2>
+    <p class="lead">If you read nothing else, read this. The full details are in steps 3 and 4.</p>
+    <ul class="tldr">
+      <li><span>🧁</span><div><b>What you get</b>Your website with online ordering, your menu and prices, a Google Sheet with every order, your own admin page, a short tutorial, and later your own web address and reviews.</div></li>
+      <li><span>💡</span><div><b>The price is an estimate for now</b>J$60,000 is Aaron’s working estimate, in the J$45,000 to J$75,000 range he gave on 18 November. The final price is set in writing once your menu and cake options are settled. You can say yes or no to it then.</div></li>
+      <li><span>🤝</span><div><b>J$15,000 to commit</b>To keep going, Aaron asks for a J$15,000 commitment fee when you sign. It counts toward the total. It covers the setup already done, so it isn’t refunded once work continues.</div></li>
+      <li><span>🗓️</span><div><b>Launch in March 2027</b>For your anniversary, as long as your answers and photos come in on time. Christmas orders can open before then if you want them.</div></li>
+      <li><span>🔑</span><div><b>It’s yours</b>Your Google Sheet, your customers’ orders and your web address belong to you. The website is fully yours once it is paid for.</div></li>
+      <li><span>🚪</span><div><b>You can stop</b>Either of you can end this with a written message. You pay only for work done up to that day.</div></li>
+    </ul>
+  </section>
+
+  <section id="money">
+    <h2><small>Step 2</small>Price and payment</h2>
+    <div class="money"><div><small>Range given 18 Nov</small><b>J$45k–75k</b></div><div><small>Working estimate</small><b>J$60,000</b></div><div class="hi"><small>Commitment fee, on signing</small><b>J$15,000</b></div></div>
+    <div class="note"><b>This plan is tentative.</b> The amounts after the commitment fee follow the J$60,000 estimate. When the final price is set, the remaining payments are adjusted to match it, and Aaron sends you the new figures in writing before anything else is due.</div>
+    <p><b>Choose how you’d like to pay the rest</b> (you can change this until the final price is set):</p>
+    <div class="choose" id="plans"></div>
+    <div id="planTable"></div>
+    <p style="font-size:.9rem;color:var(--muted)">Payments are by bank transfer. Aaron sends an invoice with his bank details for each payment. Please don’t send money before you receive the invoice.</p>
+  </section>
+
+  <section id="terms" class="terms">
+    <h2><small>Step 3</small>The details</h2>
+    <p class="lead">Tap any heading to open it. Everything here is also in the PDF.</p>
+    <details class="cl" open><summary>What Aaron will build</summary><div class="in">
+      <ul><li>A mobile-friendly website for Merchant’s Dessert Studio, with separate pages for Home, Menu, Order, Gallery, About and Contact.</li>
+      <li>Online ordering. Every order is saved in your Google Sheet with an order number. You can switch ordering on or off.</li>
+      <li>Your menu, prices and photos, which you can update from your admin page.</li>
+      <li>Your admin page, with orders, uploads and suggestions.</li>
+      <li>A short tutorial, and help through the assistant on your website.</li>
+      <li>Before launch: setting up your own web address, a place for reviews, final photos, and testing on your phone.</li></ul>
+    </div></details>
+    <details class="cl"><summary>What isn’t included</summary><div class="in">
+      <ul><li>Paid services from other companies: your web address (about US$15–20 a year), paid email, card payment providers, and advertising. You pay these directly and they are in your name.</li>
+      <li>Card or bank payments taken on the website, mobile apps, delivery tracking, loyalty points, and other big new features. Aaron can quote for these separately (see “If things change”).</li>
+      <li>Professional photography, printing, logo redesign, and running your social media.</li></ul>
+    </div></details>
+    <details class="cl"><summary>Price</summary><div class="in">
+      <p>The range of J$45,000 to J$75,000 given on 18 November, and the J$60,000 working estimate, are estimates and not a final price. Aaron will give you the final price in writing once your menu and cake options are settled, and no later than <b>31 January 2027</b>.</p>
+      <p>If the final price is within the range, the plan continues at that price. If you need more than the range covers, Aaron will explain why and you can choose to go ahead, cut back what’s included, or stop. If you stop, the stopping rules in clause 12 apply.</p>
+    </div></details>
+    <details class="cl"><summary>Commitment fee</summary><div class="in">
+      <p>A commitment fee of <b>J$15,000</b> is due within <b>7 days of signing</b>. Aaron continues the work once it is received. The fee counts toward the final price.</p>
+      <p>It pays for the setup already done (the first version of your site, ordering, your Sheet and admin page), so it is not refundable once work continues, except as clause 13 says (if Aaron ends the agreement).</p>
+    </div></details>
+    <details class="cl"><summary>Payments after the commitment fee</summary><div class="in">
+      <p>You pay the rest under the plan you chose above, on the day of the month you prefer. Each payment is due <b>7 days after</b> Aaron sends the invoice.</p>
+      <p>If a payment is more than <b>14 days late</b>, Aaron may pause the work until it is paid, and the launch date moves by the same amount of time. He will remind you before pausing. He will never take a live website offline over a late payment without giving you <b>30 days’ written notice</b> first.</p>
+    </div></details>
+    <details class="cl"><summary>Timeline</summary><div class="in">
+      <p>The target launch is <b>March 2027</b>. Aaron needs your answers, prices and photos to keep to it. If something you need to send is more than 10 days late, the date moves by the same time. If Aaron is delayed by illness or an emergency, he will tell you as soon as he can, and the date moves fairly.</p>
+    </div></details>
+    <details class="cl"><summary>Your part</summary><div class="in">
+      <ul><li>Answer Aaron’s questions (the assistant makes this quick) and reply to messages within a reasonable time.</li>
+      <li>Send only photos, text and logos that are yours or that you have permission to use.</li>
+      <li>Keep your passwords private. Tell Aaron quickly if you think someone else has them.</li>
+      <li>Use your customers’ details only to handle their orders, and treat them with care.</li></ul>
+    </div></details>
+    <details class="cl"><summary>Changes and revisions</summary><div class="in">
+      <p>Each stage includes <b>two rounds of changes</b>. A “round” is one list of changes sent together. Changing something you already approved, or anything beyond two rounds, is a change request: Aaron tells you the price and time before doing it, and does it only after you say yes in writing.</p>
+    </div></details>
+    <details class="cl"><summary>Who owns what</summary><div class="in">
+      <ul><li><b>Yours from the start:</b> your business name and logo, your photos and text, your Google Sheet, your customers’ orders and details, and your web address.</li>
+      <li><b>Yours when fully paid:</b> the website design and content made for you. Aaron then gives you everything needed to move it if you ever want to.</li>
+      <li><b>Aaron keeps:</b> his general tools and code (such as the Webber platform and the assistant), which he uses for other clients. You may use them on your website for as long as you like.</li>
+      <li>Aaron may show your website in his portfolio. If you’d rather he didn’t, tell him in writing.</li></ul>
+    </div></details>
+    <details class="cl"><summary>Hosting and support after launch</summary><div class="in">
+      <p>The website runs on free hosting (Vercel) and your own Google account, so there are no monthly hosting fees today. If a provider starts charging, Aaron will tell you before anything is due.</p>
+      <p>For <b>30 days after launch</b>, Aaron fixes anything that doesn’t work as agreed, free of charge. After that, ongoing help and updates are available at a price you agree first. Simple things, like prices, sold-out items and photos, you can always change yourself.</p>
+    </div></details>
+    <details class="cl"><summary>Privacy and data</summary><div class="in">
+      <p>Aaron opens your Sheet and admin page only to build and support your website. He keeps your business and customer details confidential and never sells or shares them. Your conversations with the assistant are saved in your Sheet so Aaron can act on them. You can ask him to delete them at any time.</p>
+    </div></details>
+    <details class="cl"><summary>If you want to stop</summary><div class="in">
+      <p>You can end this agreement at any time by telling Aaron in writing (WhatsApp counts). You pay for the work done up to that day, and the commitment fee is kept. Aaron hands over your content, photos and Sheet. If you have paid for more work than was done, he refunds the difference within 14 days.</p>
+    </div></details>
+    <details class="cl"><summary>If Aaron needs to stop</summary><div class="in">
+      <p>Aaron can end this agreement with 14 days’ written notice, or straight away if payments are more than 30 days late. If he ends it for any reason other than late payment, he refunds everything you paid for work that wasn’t done, the commitment fee included if no work happened after you signed. He also hands over everything made so far, so another designer can continue.</p>
+    </div></details>
+    <details class="cl"><summary>Things outside anyone’s control</summary><div class="in">
+      <p>Neither of you is responsible for delays caused by events you can’t reasonably control, such as storms, power or internet cuts, or outages at Google, Vercel or other providers. Aaron will help get things working again as soon as he can.</p>
+    </div></details>
+    <details class="cl"><summary>Limits</summary><div class="in">
+      <p>Aaron builds the website with care, but he can’t promise a number of sales or orders. If something goes wrong because of his work, the most he owes is the amount you have paid under this agreement. This doesn’t limit anything the law won’t allow to be limited.</p>
+    </div></details>
+    <details class="cl"><summary>Disagreements, law and signatures</summary><div class="in">
+      <p>If you disagree about something, talk to each other first. If that doesn’t settle it within 30 days, try mediation in Jamaica before going to court. The laws of Jamaica apply.</p>
+      <p>This is the whole agreement. Changes count only when both of you agree to them in writing, and WhatsApp or email is fine for that. Electronic signatures are valid for this agreement, as Jamaica’s Electronic Transactions Act allows. Each of you gets a copy.</p>
+    </div></details>
+  </section>
+
+  <section id="changes">
+    <h2><small>Step 4</small>If things change</h2>
+    <p class="lead">Common situations, and what happens in each.</p>
+    <div class="edge">
+      <div><b>“The final price is more than I expected.”</b>Aaron explains it in writing first. You can go ahead, cut back what’s included, or stop and pay only for work done.</div>
+      <div><b>“I want to add something new, like card payments or an app.”</b>That’s a change request. You get a price and a time first, and nothing starts until you say yes.</div>
+      <div><b>“I changed my mind about the design.”</b>Two rounds of changes per stage are included. Anything you already approved becomes a small change request.</div>
+      <div><b>“I’m busy and can’t answer for a while.”</b>That’s fine. The launch date moves by the same time. After 60 days without a reply, the project is paused, not cancelled.</div>
+      <div><b>“I need to pause or spread out payments.”</b>Tell Aaron early. A new date for a payment, agreed in writing, isn’t a late payment.</div>
+      <div><b>“I want to change my payment plan.”</b>You can switch plans any time before the final price is set. Just tell Aaron.</div>
+      <div><b>“I want to stop.”</b>Send a message. You pay for work done up to that day, you keep your content and Sheet, and any overpayment is refunded.</div>
+      <div><b>“Aaron is sick or unavailable.”</b>He tells you as soon as he can, and dates move fairly. If he can’t continue, you get a refund for work not done, plus everything made so far.</div>
+      <div><b>“The website is down.”</b>Message Aaron. During the first 30 days after launch, fixes are free. If an outside provider caused it, he helps get it back up.</div>
+      <div><b>“My business name, logo or menu changes.”</b>You can change menu items, prices and photos yourself. A new name or logo is a change request.</div>
+      <div><b>“I want to move my website to someone else.”</b>Once it is paid for, Aaron gives you everything needed to move it.</div>
+      <div><b>“Christmas orders before launch.”</b>Switch them on whenever you’re ready. They use the same order form and Sheet.</div>
+    </div>
+  </section>
+
+  <section id="sign" class="signsec">
+    <h2><small>Step 5</small>Sign</h2>
+    <div id="signForm">
+      <p class="lead">Type your name, sign with your finger, and tick the boxes. You’ll get a copy to save as a PDF.</p>
+      <label class="field">Your full name<input id="fullName" autocomplete="name" maxlength="80" placeholder="e.g. Antoney Merchant"></label>
+      <div class="field">Your signature
+        <div class="pad"><canvas id="pad" aria-label="Signature pad: draw your signature here"></canvas><span class="x"></span><span class="hint">Sign above the line with your finger</span><button class="pill" type="button" id="clearPad">Clear</button></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="c1"> I have read this agreement and I agree to it.</label>
+      <label class="chk"><input type="checkbox" id="c2"> I understand the price is an estimate for now, and that the J$15,000 commitment fee is due within 7 days and counts toward the total.</label>
+      <label class="chk"><input type="checkbox" id="c3"> I agree to sign electronically, and that my electronic signature counts the same as signing on paper.</label>
+      <button class="go" type="button" id="signBtn" disabled>Sign the agreement</button>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+    <div id="signed" hidden></div>
+    <div class="sigs">
+      <div class="sig"><div class="mk"><span class="typed">Aaron Prince</span></div><b>Aaron Prince</b>Technology &amp; Digital Solutions · Webber<br>Issued 5 December 2026</div>
+      <div class="sig"><div class="mk" id="clientMark"></div><b id="clientSigName">Antoney</b>Merchant’s Dessert Studio<br><span id="clientDate">Not signed yet</span></div>
+    </div>
+    <p class="fp" id="fp"></p>
+  </section>
+</article>
+<p class="foot">Aaron Prince · Technology &amp; Digital Solutions · Webber · Mandeville, Jamaica · 876-790-2268<br>Questions? <a href="https://wa.me/18767902268?text=Hi%20Aaron%2C%20I%20have%20a%20question%20about%20the%20website%20agreement.">WhatsApp Aaron</a></p>
+</main>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const C = window.MDS_ASSISTANT || {};
+  const PAY = C.payment || { plans: [], total: 60000, commitment: 15000 };
+  const money = (n) => 'J$' + Number(n).toLocaleString('en-US');
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const OWNER = 'mds-owner-v1', SIGNED = 'mds-agreement-v1';
+  const ownerState = () => { try { return JSON.parse(localStorage.getItem(OWNER)) || {}; } catch { return {}; } };
+  const VERSION = '1.0';
+  $('#ver').textContent = VERSION;
+
+  // ---------- plan choice (shared with the assistant) ----------
+  let chosen = ownerState().answers?.plan?.value;
+  if (!PAY.plans.some((p) => p.label === chosen)) chosen = PAY.plans[0]?.label;
+  const day = ownerState().answers?.pay_day?.value || '';
+  function drawPlans() {
+    $('#plans').innerHTML = PAY.plans.map((p, n) => `<label><input type="radio" name="plan" value="${n}" ${p.label === chosen ? 'checked' : ''}><span><b>${esc(p.label)}</b><br><small style="color:var(--muted)">${p.parts.map((x) => `${esc(x[0])} ${money(x[1])}`).join(' · ')}</small></span></label>`).join('');
+    $('#plans').querySelectorAll('input').forEach((i) => (i.onchange = () => { chosen = PAY.plans[+i.value].label; table(); }));
+    table();
+  }
+  function table() {
+    const p = PAY.plans.find((x) => x.label === chosen);
+    if (!p) return;
+    $('#planTable').innerHTML = `<table class="plan">${p.parts.map((x) => `<tr><td>${esc(x[0])}${day && !/sign/i.test(x[0]) ? ` · ${esc(day.replace(/^The /, 'the '))}` : ''}<small>${esc(x[2])}</small></td><td>${money(x[1])}</td></tr>`).join('')}<tr><td><b>Estimated total</b><small>Final price in writing by 31 January 2027</small></td><td>${money(PAY.total)}</td></tr></table>`;
+  }
+  drawPlans();
+
+  // ---------- signature pad ----------
+  const cv = $('#pad'), ctx = cv.getContext('2d');
+  let drawing = false, inked = 0, last = null;
+  function size() {
+    const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+    const keep = inked ? cv.toDataURL() : null;
+    cv.width = r.width * d; cv.height = r.height * d;
+    ctx.scale(d, d); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1c1a5a'; ctx.lineWidth = 2.4;
+    if (keep) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+  }
+  size(); addEventListener('resize', size);
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', (e) => { drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], 1.1, 0, 7); ctx.fillStyle = '#1c1a5a'; ctx.fill(); });
+  cv.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pt(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); inked += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; check(); });
+  const up = () => { drawing = false; check(); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  $('#clearPad').onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); inked = 0; check(); };
+  ['#fullName', '#c1', '#c2', '#c3'].forEach((s) => $(s).addEventListener('input', check));
+  function check() { $('#signBtn').disabled = !($('#fullName').value.trim().length >= 3 && inked > 60 && $('#c1').checked && $('#c2').checked && $('#c3').checked); }
+
+  // A fingerprint of the exact wording signed, so both sides can tell the text wasn't changed later.
+  async function fingerprint() {
+    const text = ['#short', '#money .note', '#terms', '#changes'].map((s) => $(s).innerText).join('\n') + '\n' + VERSION;
+    try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); } catch { return ''; }
+  }
+  function trimmed() {
+    // crop the drawing to the ink, on white, so it is small and looks right in the PDF
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (d[(y * cv.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const pad = 10, w = Math.max(1, x1 - x0 + pad * 2), h = Math.max(1, y1 - y0 + pad * 2);
+    const o = document.createElement('canvas'); o.width = w; o.height = h;
+    const c = o.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(cv, x0 - pad, y0 - pad, w, h, 0, 0, w, h);
+    return o.toDataURL('image/png');
+  }
+  $('#signBtn').onclick = async () => {
+    const btn = $('#signBtn'); btn.disabled = true; btn.textContent = 'Signing…'; $('#err').textContent = '';
+    const rec = { name: $('#fullName').value.trim(), at: new Date().toISOString(), plan: chosen, day, version: VERSION, fp: await fingerprint(), sig: trimmed() };
+    try {
+      if (C.inbox) {
+        const body = new URLSearchParams({ form: 'agreement', name: rec.name, business: C.business || '', plan: rec.plan || '', pay_day: rec.day, commitment: '15000', version: rec.version, fingerprint: rec.fp, signature: rec.sig, signed_at: rec.at, device: navigator.userAgent.slice(0, 200), session: ownerState().session || '' });
+        await fetch(C.inbox, { method: 'POST', mode: 'no-cors', body });
+      }
+    } catch (e) { /* kept on this phone and sent again when the page is next opened */ rec.unsent = true; }
+    rec.copy = 'pending';
+    try { localStorage.setItem(SIGNED, JSON.stringify(rec)); } catch {}
+    showSigned(rec, true);
+    sendCopy(rec);
+  };
+
+  // ---------- the signed copy: made on this phone as a PDF and sent to Aaron (saved in his Drive, emailed to him) ----------
+  let pdfBlob = null;
+  const loadLib = () => window.html2pdf ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => no(new Error('Could not load the PDF maker')); document.head.append(s); });
+  async function makePdf(rec) {
+    await loadLib();
+    const shut = [...document.querySelectorAll('details.cl:not([open])')];
+    shut.forEach((d) => (d.open = true));
+    document.body.classList.add('pdfmode');
+    try {
+      const file = `Website agreement - ${rec.name} - signed ${rec.at.slice(0, 10)}.pdf`;
+      const worker = window.html2pdf().set({ margin: [10, 10, 12, 10], filename: file, image: { type: 'jpeg', quality: 0.86 }, html2canvas: { scale: 1.6, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['details.cl', '.edge div', '.tldr li', '.sigs', '.party', '.money'] } }).from($('#doc'));
+      const uri = await worker.outputPdf('datauristring');
+      pdfBlob = await (await fetch(uri)).blob();
+      pdfBlob.name = file;
+      return uri.replace(/^data:application\/pdf;[^,]*,/,'data:application/pdf;base64,');
+    } finally { document.body.classList.remove('pdfmode'); shut.forEach((d) => (d.open = false)); }
+  }
+  async function sendCopy(rec) {
+    const note = (h) => { const n = $('#copyNote'); if (n) n.innerHTML = h; };
+    note('Sending your signed copy to Aaron…');
+    try {
+      const pdf = await makePdf(rec);
+      if (C.inbox) await fetch(C.inbox, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ form: 'agreement_copy', name: rec.name, fingerprint: rec.fp, signed_at: rec.at, pdf }) });
+      rec.copy = 'sent';
+      note('✓ Aaron has your signed copy.');
+    } catch (e) {
+      rec.copy = 'pending'; // tried again next time this page is opened
+      note('Your signature is saved. The signed copy will be sent next time you open this page.');
+    }
+    try { localStorage.setItem(SIGNED, JSON.stringify(rec)); } catch {}
+  }
+
+  function showSigned(rec, fresh) {
+    $('#signForm').hidden = true;
+    $('#clientMark').innerHTML = `<img src="${rec.sig}" alt="Signature of ${esc(rec.name)}">`;
+    $('#clientSigName').textContent = rec.name;
+    $('#clientName').textContent = rec.name;
+    const when = new Date(rec.at).toLocaleString('en-JM', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    $('#clientDate').textContent = 'Signed electronically ' + when;
+    $('#fp').textContent = rec.fp ? `Document fingerprint (SHA-256): ${rec.fp}` : '';
+    const k = C.contact || {};
+    const msg = `Hi Aaron, it’s ${rec.name.split(' ')[0]}. I’ve signed the website agreement (${rec.plan}). Please send me the invoice for the J$15,000 commitment fee.`;
+    const box = $('#signed');
+    box.hidden = false;
+    box.innerHTML = `<div class="done"><h3>✓ Signed. Thank you, ${esc(rec.name.split(' ')[0])}!</h3>
+      <p style="margin:0">Aaron has your signed agreement. <b>Next:</b> he’ll send you the invoice for the J$15,000 commitment fee, due within 7 days. Please wait for the invoice before sending money.</p>
+      <p id="copyNote" style="margin:.5rem 0 0;font-size:.88rem;color:var(--muted)">${rec.copy === 'sent' ? '✓ Aaron has your signed copy.' : ''}</p>
+      <div class="btns noprint"><button type="button" class="pv" id="pdf2">Save my signed copy (PDF)</button><a class="wa" href="https://wa.me/${esc(k.whatsapp || '18767902268')}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Tell Aaron on WhatsApp</a><a href="../">Back to my website</a></div></div>`;
+    $('#pdf2').onclick = () => { if (pdfBlob) { const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = pdfBlob.name; a.click(); } else savePdf(); };
+    document.querySelector('.steps a[data-s="sign"]').classList.add('done');
+    if (fresh) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const prev = (() => { try { return JSON.parse(localStorage.getItem(SIGNED)); } catch { return null; } })();
+  if (prev?.sig) {
+    showSigned(prev);
+    if (prev.copy === 'pending' && !prev.unsent) setTimeout(() => sendCopy(prev), 1200);
+    if (prev.unsent && C.inbox) fetch(C.inbox, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ form: 'agreement', name: prev.name, business: C.business || '', plan: prev.plan || '', pay_day: prev.day || '', commitment: '15000', version: prev.version, fingerprint: prev.fp, signature: prev.sig, signed_at: prev.at, device: navigator.userAgent.slice(0, 200), session: ownerState().session || '' }) }).then(() => { delete prev.unsent; localStorage.setItem(SIGNED, JSON.stringify(prev)); }).catch(() => {});
+  }
+
+  // ---------- PDF: the browser's own "Save as PDF", with every clause opened ----------
+  function savePdf() {
+    const shut = [...document.querySelectorAll('details.cl:not([open])')];
+    shut.forEach((d) => (d.open = true));
+    setTimeout(() => { print(); shut.forEach((d) => (d.open = false)); }, 60);
+  }
+  $('#pdf').onclick = savePdf;
+
+  // ---------- step chips light up as you read ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelector(`.steps a[data-s="${e.target.id}"]`)?.classList.add('done'); }), { rootMargin: '0px 0px -60% 0px' });
+  ['short', 'money', 'terms', 'changes'].forEach((id) => io.observe(document.getElementById(id)));
+
+  // ---------- a guided tour of the agreement ----------
+  const TOUR = [
+    ['#short', 'Start here', 'The short version', 'Six points that sum up the whole agreement. If you only read one part, read this.'],
+    ['#money .money', 'Money', 'Estimate and commitment fee', 'J$60,000 is an estimate. To keep going, Aaron asks for J$15,000 when you sign, and it counts toward the total.'],
+    ['#plans', 'Your choice', 'Pick how to pay the rest', 'Choose a plan. It stays tentative, and you can change it until the final price is set.'],
+    ['#terms', 'The details', 'Tap a heading to open it', 'Each clause is short and in plain words: what’s included, ownership, support, stopping, and so on.'],
+    ['#changes', 'Peace of mind', 'If things change', 'What happens if the price changes, you get busy, you want something new, or you want to stop.'],
+    ['#sign', 'Last step', 'Sign with your finger', 'Type your name, sign in the box, tick the three boxes, then tap Sign. Save your copy as a PDF.'],
+  ];
+  let ti = -1, dim, ring, card;
+  function tour(i) {
+    ti = i;
+    if (i < 0 || i >= TOUR.length) return endTour();
+    if (!dim) {
+      dim = document.createElement('div'); dim.className = 'tour-dim'; ring = document.createElement('div'); ring.className = 'tour-ring'; dim.append(ring);
+      card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
+      document.body.append(dim, card);
+      addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+    }
+    const [sel, k, t, p] = TOUR[i];
+    const target = document.querySelector(sel);
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.innerHTML = `<small>${i + 1} of ${TOUR.length} · ${esc(k)}</small><h4>${esc(t)}</h4><p>${esc(p)}</p><div class="row"><button class="pill" type="button" data-t="end">Close</button><span class="sp"></span>${i ? '<button class="pill" type="button" data-t="back">Back</button>' : ''}<button class="pill v" type="button" data-t="next">${i === TOUR.length - 1 ? 'Done' : 'Next'}</button></div>`;
+    card.querySelector('[data-t=end]').onclick = endTour;
+    card.querySelector('[data-t=next]').onclick = () => tour(i + 1);
+    card.querySelector('[data-t=back]')?.addEventListener('click', () => tour(i - 1));
+    card.querySelector('[data-t=next]').focus({ preventScroll: true });
+    setTimeout(place, 50); setTimeout(place, 500);
+  }
+  function place() {
+    if (ti < 0 || !ring) return;
+    const r = document.querySelector(TOUR[ti][0]).getBoundingClientRect();
+    const top = Math.max(r.top - 8, 70), bottom = Math.min(r.bottom + 8, innerHeight - (card.offsetHeight + 24));
+    Object.assign(ring.style, { left: `${r.left - 8}px`, top: `${top}px`, width: `${r.width + 16}px`, height: `${Math.max(60, bottom - top)}px` });
+  }
+  function endTour() { ti = -1; dim?.remove(); card?.remove(); dim = card = ring = null; removeEventListener('scroll', place); try { localStorage.setItem('mds-agreement-tour', '1'); } catch {} }
+  $('#tourBtn').onclick = () => tour(0);
+  addEventListener('keydown', (e) => { if (ti < 0) return; if (e.key === 'Escape') endTour(); if (e.key === 'ArrowRight') tour(ti + 1); if (e.key === 'ArrowLeft' && ti) tour(ti - 1); });
+  const q = new URLSearchParams(location.search);
+  if (q.has('print')) document.querySelectorAll('details.cl').forEach((d) => (d.open = true));
+  else if (!prev?.sig && (q.get('tour') === '1' || !localStorage.getItem('mds-agreement-tour'))) setTimeout(() => tour(0), 700);
+  window.MDS_AGREEMENT_DEBUG = { tour, fingerprint, showSigned };
+})();
+</script>
+</body>
+</html>

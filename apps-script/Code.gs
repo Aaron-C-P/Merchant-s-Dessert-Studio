@@ -24,6 +24,7 @@ const TABS = {
   Menu: ['Item', 'Price', 'Description', 'Sold out', 'Photo', 'Added'],
   Gallery: ['Date', 'Photo', 'Caption', 'Show'],
   Suggestions: ['Date', 'From', 'Suggestion', 'Photo', 'Status'],
+  Agreements: ['Date', 'Name', 'Business', 'Plan', 'Payment day', 'Commitment fee', 'Version', 'Fingerprint', 'Signature', 'Device', 'Session', 'Signed copy'],
   Settings: ['Setting', 'Value'],
 };
 const DEFAULT_MENU = [
@@ -69,6 +70,7 @@ const APPLY = {
   plan: { setting: 'Website payment plan' },
   pay_day: { setting: 'Website payment day' },
   agree: { setting: 'Website plan agreed', email: true },
+  contract: { setting: 'Website agreement' },
 };
 
 /**
@@ -146,7 +148,7 @@ function admin_(p) {
   if (settings['Account number']) settings['Account number'] = '•••• ' + String(settings['Account number']).slice(-4);
   return out({ ok: true, business: businessName_(), at: new Date().toISOString(), sheet: ss_().getUrl(),
     orders: rows('Orders'), answers: rows('Answers'), conversation: rows('Conversation', 3000), menu: menu_(), settings: settings, cleared: cleared, done: done,
-    gallery: rows('Gallery'), suggestions: rows('Suggestions') });
+    gallery: rows('Gallery'), suggestions: rows('Suggestions'), agreements: rows('Agreements') });
 }
 
 /**
@@ -231,17 +233,24 @@ function upload_(p) {
 }
 /** Saves a data: URL image (already made small by the admin page) into the website photos folder; returns its link. */
 function savePhoto_(dataUrl, name) {
-  const m = String(dataUrl).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
-  if (!m) throw new Error('That file is not a photo (JPEG, PNG or WebP).');
-  if (m[2].length > 8 * 1024 * 1024) throw new Error('That photo is too big.');
+  const file = saveFile_(dataUrl, name, /^image\/(jpeg|png|webp)$/, 'PHOTO_FOLDER', ' · Website photos', 8);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); // public, so the website can show it
+  return 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w1600';
+}
+/** Signatures and signed agreements: kept private in Aaron's Drive (only he can open the link). */
+function savePrivate_(dataUrl, name, types, maxMb) {
+  return saveFile_(dataUrl, name, types, 'AGREEMENT_FOLDER', ' · Signed agreements (private)', maxMb).getUrl();
+}
+function saveFile_(dataUrl, name, types, folderKey, folderName, maxMb) {
+  const m = String(dataUrl).match(/^data:([\w.+\/-]+);base64,([\s\S]+)$/);
+  if (!m || !types.test(m[1])) throw new Error('That file type is not allowed here.');
+  if (m[2].length > maxMb * 1024 * 1024 * 1.37) throw new Error('That file is too big.');
   const props = PropertiesService.getScriptProperties();
   let folder = null;
-  try { folder = props.getProperty('PHOTO_FOLDER') && DriveApp.getFolderById(props.getProperty('PHOTO_FOLDER')); } catch (err) { folder = null; }
-  if (!folder) { folder = DriveApp.createFolder(businessName_() + ' · Website photos'); props.setProperty('PHOTO_FOLDER', folder.getId()); }
+  try { folder = props.getProperty(folderKey) && DriveApp.getFolderById(props.getProperty(folderKey)); } catch (err) { folder = null; }
+  if (!folder) { folder = DriveApp.createFolder(businessName_() + folderName); props.setProperty(folderKey, folder.getId()); }
   const ext = m[1].split('/')[1].replace('jpeg', 'jpg');
-  const file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], clean_(name, 60).replace(/[^\w ·-]/g, '') + '.' + ext));
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  return 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w1600';
+  return folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2].replace(/\s/g, '')), m[1], clean_(name, 80).replace(/[^\w ·.-]/g, '') + '.' + ext));
 }
 
 // ---------- reading the sheet ----------
@@ -332,6 +341,8 @@ function doPost(e) {
   try {
     if (p.form === 'assistant') return saveAnswers_(p);
     if (p.form === 'log') return saveLog_(p);
+    if (p.form === 'agreement') return saveAgreement_(p);
+    if (p.form === 'agreement_copy') return saveAgreementCopy_(p);
     return saveOrder_(p);
   } catch (err) {
     return page_('Something went wrong', '<p>' + esc_(err.message) + '</p><p>Please go back and try again, or message us on WhatsApp.</p>');
@@ -373,7 +384,11 @@ function saveOrder_(p) {
   const totalText = unpriced ? (total ? money_(total) + ' + items to confirm' : 'To confirm') : money_(total);
 
   const initials = (s['Business name'] || 'MDS').split(/\s+/).map((w) => w[0]).join('').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 3) || 'ORD';
-  const ref = initials + '-' + Math.floor(1000 + Math.random() * 9000);
+  // A reference no other order has (the lock in doPost stops two orders taking the same one at once).
+  const used = {};
+  sheet_('Orders').getDataRange().getValues().forEach((r) => (used[r[1]] = true));
+  let ref = '';
+  for (let tries = 0; !ref || used[ref]; tries++) ref = initials + '-' + Math.floor((tries < 50 ? 1000 : 10000) + Math.random() * (tries < 50 ? 9000 : 90000));
   const items = lines.map((l) => l.qty + ' × ' + l.name).join('; ');
   sheet_('Orders').appendRow([new Date(), ref, 'New', safe_(name), safe_(phone), safe_(clean_(p.email, 120)), fulfilment, safe_(address), safe_(clean_(p.wanted, 120)), items, totalText, safe_(clean_(p.notes, 1000))]);
 
@@ -434,6 +449,47 @@ function saveLog_(p) {
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, 4).setValues(rows);
   }
   return page_('Saved', '<p>Saved ' + rows.length + ' messages.</p>');
+}
+
+/**
+ * The website agreement, signed on the owner's phone (owner/agreement.html). The drawn signature is kept privately in
+ * Aaron's Drive; the row keeps the name, plan, the wording's fingerprint and the time, and Aaron gets an email. A phone
+ * that sends the same signing twice (it retries when offline) does not make a second row.
+ */
+function agreementRow_(name, signedAt) {
+  const sh = sheet_('Agreements');
+  if (!sh.getRange(1, 12).getValue()) sh.getRange(1, 12).setValue('Signed copy').setFontWeight('bold');
+  const v = sh.getDataRange().getValues();
+  const at = v.findIndex((r, i) => i > 0 && String(r[1]) === name && r[0] instanceof Date && Math.abs(r[0] - new Date(signedAt)) < 1000);
+  return { sh: sh, row: at > 0 ? at + 1 : 0 };
+}
+function saveAgreement_(p) {
+  const name = clean_(p.name, 80);
+  if (!name) return page_('Not signed', '<p>Please type your name.</p>');
+  const when = p.signed_at && !isNaN(new Date(p.signed_at)) ? new Date(p.signed_at) : new Date();
+  const found = agreementRow_(safe_(name), when);
+  if (found.row) return page_('Signed', '<p>Already saved. Thank you.</p>');
+  let sig = '';
+  try { sig = p.signature ? savePrivate_(p.signature, 'Signature ' + name, /^image\/png$/, 1) : ''; } catch (err) { sig = 'Not saved: ' + err.message; }
+  found.sh.appendRow([when, safe_(name), safe_(clean_(p.business, 80)), safe_(clean_(p.plan, 120)),
+    safe_(clean_(p.pay_day, 60)), Number(p.commitment) || 15000, 'v' + clean_(p.version, 10), clean_(p.fingerprint, 64), sig, clean_(p.device, 200), clean_(p.session, 40), 'Waiting for the copy']);
+  setSetting_('Website agreement', 'Signed by ' + name + ' on ' + Utilities.formatDate(when, Session.getScriptTimeZone(), 'd MMM yyyy'));
+  const to = settings_()['Designer email'];
+  if (to) { try { MailApp.sendEmail(to, businessName_() + ': website agreement signed', name + ' signed the website agreement (version ' + clean_(p.version, 10) + ').\nPlan: ' + clean_(p.plan, 120) + '\nNext: send the invoice for the J$15,000 commitment fee.\nSignature: ' + sig + '\nThe signed PDF follows in a second email.'); } catch (err) { /* saved anyway */ } }
+  return page_('Signed', '<p>Thank you. Your agreement is signed.</p>');
+}
+/** The signed agreement as a PDF, made on the owner's phone: saved privately in Drive, linked in the row, emailed to Aaron. */
+function saveAgreementCopy_(p) {
+  const name = clean_(p.name, 80);
+  const when = p.signed_at && !isNaN(new Date(p.signed_at)) ? new Date(p.signed_at) : new Date();
+  const found = agreementRow_(safe_(name), when);
+  if (found.row && /^https?:\/\//.test(String(found.sh.getRange(found.row, 12).getValue()))) return page_('Saved', '<p>Already saved.</p>');
+  const file = saveFile_(p.pdf, 'Website agreement - ' + name + ' - signed ' + Utilities.formatDate(when, Session.getScriptTimeZone(), 'yyyy-MM-dd'), /^application\/pdf$/, 'AGREEMENT_FOLDER', ' · Signed agreements (private)', 20);
+  if (found.row) found.sh.getRange(found.row, 12).setValue(file.getUrl());
+  else found.sh.appendRow([when, safe_(name), '', '', '', '', '', clean_(p.fingerprint, 64), '', '', '', file.getUrl()]);
+  const to = settings_()['Designer email'];
+  if (to) { try { MailApp.sendEmail(to, businessName_() + ': signed website agreement (PDF)', 'The signed agreement from ' + name + ' is attached, and saved in your Drive: ' + file.getUrl(), { attachments: [file.getBlob()] }); } catch (err) { /* saved anyway */ } }
+  return page_('Saved', '<p>Saved.</p>');
 }
 
 // ---------- page ----------

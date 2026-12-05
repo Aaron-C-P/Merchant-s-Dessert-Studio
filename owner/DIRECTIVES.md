@@ -17,13 +17,14 @@ These are the rules the owner's assistant follows (built into `owner/bot.js`; th
    - Choices are buttons. A price must be a number.
    - **Skip** is always allowed. Skipped questions come back once at the end.
    - **Change my last answer** and **See my answers** are always available.
-4. **Work out the website payment.** It shows the quote history (J$45,000–75,000 quoted on 18 November, a payment plan agreed on 29 November), and a total of **J$60,000**.
-   - It offers three plans: 4 × J$15,000 (December to March), half now and half at launch, or pay in full.
-   - It asks which day of the month suits him, shows the full schedule, and asks him to agree.
+4. **Work out the website payment, as tentative.** J$45,000–75,000 (18 November) was an idea, not a quote; **J$60,000 is a working estimate**, and the final price is given in writing by 31 January 2027. To continue, Aaron needs a **J$15,000 commitment fee** on signing, which counts toward the total.
+   - It offers three plans, each starting with the J$15,000 commitment: then 3 monthly payments, the rest at launch, or the estimate in full. It always calls the total an *estimated* total.
+   - It asks which day of the month suits him, shows the full schedule, and asks him to agree to send it to Aaron.
+   - **Then it gives him the agreement** (`owner/agreement.html`, PDF at `owner/agreement.pdf`): Aaron Prince · Technology & Digital Solutions (Webber). The page has a guided tour, a plain-words summary, the full terms and a "what if things change" section. He signs with his finger; the signed copy is saved in the Sheet's **Agreements** tab (signature picture in Drive) and he can save it as a PDF. The assistant notices the signature by itself and moves on. It never asks for money before Aaron's invoice.
    - "I want to talk to Aaron first" shows Aaron's WhatsApp and phone buttons instead.
 5. **Hold a voice conversation (talk mode)**, like a Jarvis-style assistant. A status orb with Aaron's photo shows the state: listening (ripples), thinking (spinning), speaking (pulsing) or paused.
    - It reads each question in a natural voice, listens, shows his words live as captions, and answers.
-   - It understands choices said naturally ("both", "the second one", "yes"), prices in words ("three thousand five hundred", "fifteen hundred", "3.5k"), and these commands: **skip, go back, repeat, pause, stop, help, my answers, tour, payment plan, who are you, what is Aaron doing, change voice**.
+   - It understands choices said naturally ("both", "the second one", "yes"), prices in words ("three thousand five hundred", "fifteen hundred", "3.5k"), and these commands: **skip, go back, repeat, pause, stop, help, my answers, tour, payment plan, agreement / contract, commitment fee, who are you, what is Aaron doing, change voice**.
    - It answers from what Aaron knows: "How much is the website?", "When does it launch?", "What do I get?", "Call Aaron".
    - Tapping the orb while it speaks interrupts it and listens.
    - It never listens while it is speaking, so it doesn't hear itself. After 3 silent tries it pauses.

@@ -11,7 +11,9 @@ window.MDS_ASSISTANT = {
   "contact": { "phone": "876-790-2268", "whatsapp": "18767902268", "message": "Hi Aaron, it’s Antoney. I’d like to talk about my website, the quote and the payment." },
   // What the assistant knows, from the voice notes and messages.
   "knowledge": {
-    "quote": "On 18 November Aaron quoted J$45,000 to J$75,000 for your website, and you said “Ok sounds good”. On 29 November you agreed to a payment plan. The total is J$60,000.",
+    "quote": "On 18 November Aaron gave an idea of J$45,000 to J$75,000 for your website. J$60,000 is his working estimate, not the final price: he gives you the final price in writing once your menu and cake options are settled, by the end of January. To keep going, he needs a J$15,000 commitment fee when you sign the agreement, and it counts toward the total.",
+    "commitment": "The commitment fee is J$15,000, due within 7 days of signing the agreement. It covers the setup already done and counts toward your total. Aaron sends an invoice first, so please wait for it before paying.",
+    "contract": "Your website agreement explains the estimate, the J$15,000 commitment fee, what’s included, who owns what, and what happens if things change or you want to stop. You sign it on your phone, and you can save a copy as a PDF.",
     "launch": "Your website launches in March, for your anniversary. Christmas orders can start before that if you want them.",
     "included": "Your website with online ordering, your menu and prices, a Google Sheet with every order, your own login, a short tutorial, and later your own web address and reviews."
   },
@@ -22,22 +24,26 @@ window.MDS_ASSISTANT = {
     { "t": "Set up online ordering", "d": "Every order goes into your Google Sheet with an order number", "status": "done" },
     { "t": "Collecting your answers", "d": "Prices, sizes, flavours, delivery and your story", "auto": "answers" },
     { "t": "Putting your prices and details on the site", "d": "Happens by itself as you answer", "auto": "live" },
-    { "t": "Agreeing the payment plan", "d": "Right here in the chat", "auto": "plan" },
+    { "t": "Agreeing the payment plan", "d": "Right here in the chat (tentative until the final price)", "auto": "plan" },
+    { "t": "Signing the agreement and the J$15,000 commitment fee", "d": "So Aaron can carry on", "auto": "contract" },
     { "t": "Full menu with cake options", "d": "Flavour, colour and topping, each with its price", "status": "next" },
     { "t": "Your own web address, reviews and final photos", "d": "January to February", "status": "later" },
     { "t": "Launch", "d": "March, for your anniversary", "status": "later" }
   ],
   // Answers to these questions change the website automatically (the Apps Script writes them into the Menu and Settings tabs).
   "live": ["christmas", "p_banana", "p_loaf", "p_jelly", "p_classic", "fulfil", "delivery", "notice", "deposit", "location", "hours", "story", "instagram"],
-  // The website payment plan agreed in the chat. Change "total" and the amounts here if the final price is different.
+  // The website payment plan, chosen in the chat. It is TENTATIVE: "total" is the working estimate, and the payments after the
+  // J$15,000 commitment fee are adjusted when the final price is set. Change the numbers here (and in owner/agreement.html) if needed.
   "payment": {
     "total": 60000,
+    "commitment": 15000,
+    "estimate": true,
     "currency": "J$",
-    "how": "By bank transfer. Aaron sends you a simple invoice for each payment, with his bank details.",
+    "how": "By bank transfer. Aaron sends you an invoice for each payment, with his bank details. The amounts after the commitment fee follow the estimate, and change to match the final price.",
     "plans": [
-      { "label": "4 monthly payments of J$15,000", "parts": [["December", 15000, "Site set up, photos and menu in, your login and a short tutorial"], ["January", 15000, "Full menu with prices and options for each cake"], ["February", 15000, "Your own web address, reviews, final photos, testing on your phone"], ["March", 15000, "Your website goes live for your anniversary"]] },
-      { "label": "Half now, half at launch", "parts": [["December", 30000, "To start the work"], ["March", 30000, "When your website goes live"]] },
-      { "label": "Pay in full now", "parts": [["December", 60000, "Everything up to the March launch"]] }
+      { "label": "J$15,000 to commit, then 3 monthly payments", "parts": [["On signing", 15000, "Commitment fee: setup so far, and Aaron carries on"], ["January", 15000, "Full menu with prices and options for each cake"], ["February", 15000, "Your web address, reviews, final photos, testing on your phone"], ["March", 15000, "Launch for your anniversary"]] },
+      { "label": "J$15,000 to commit, the rest at launch", "parts": [["On signing", 15000, "Commitment fee: setup so far, and Aaron carries on"], ["March", 45000, "When your website goes live"]] },
+      { "label": "Pay the estimate in full", "parts": [["On signing", 60000, "Commitment fee included; adjusted to the final price"]] }
     ]
   },
   "questions": [
@@ -218,7 +224,7 @@ window.MDS_ASSISTANT = {
       "id": "plan",
       "kind": "plan",
       "ask": "Now, your website. How would you like to pay for it?",
-      "context": "On 18 November Aaron quoted J$45,000 to J$75,000, and on 29 November you agreed to a payment plan. Pick the one that suits you best.",
+      "context": "On 18 November Aaron gave an idea of J$45,000 to J$75,000. J$60,000 is the working estimate, not the final price: the final price comes in writing once your menu and options are settled. To carry on, Aaron needs a J$15,000 commitment fee, which counts toward the total. Every plan starts with it.",
       "choices": [],
       "placeholder": "",
       "optional": false
@@ -227,7 +233,7 @@ window.MDS_ASSISTANT = {
       "id": "pay_day",
       "kind": "choice",
       "needs": "plan",
-      "ask": "Which day of the month suits you for payments?",
+      "ask": "After the commitment fee, which day of the month suits you for payments?",
       "context": "",
       "choices": [
         "The 1st",
@@ -242,8 +248,18 @@ window.MDS_ASSISTANT = {
       "id": "agree",
       "kind": "agree",
       "needs": "plan",
-      "ask": "Here is your plan. Shall I send it to Aaron as agreed?",
+      "ask": "Here is your plan. It’s tentative until the final price is set. Shall I send it to Aaron?",
       "context": "",
+      "choices": [],
+      "placeholder": "",
+      "optional": false
+    },
+    {
+      "id": "contract",
+      "kind": "contract",
+      "needs": "plan",
+      "ask": "Last step for the payment: your website agreement. Please read it and sign it on your phone.",
+      "context": "It explains the estimate, the J$15,000 commitment fee, what’s included, who owns what, and what happens if things change. It takes about five minutes, and there’s a short guided tour.",
       "choices": [],
       "placeholder": "",
       "optional": false

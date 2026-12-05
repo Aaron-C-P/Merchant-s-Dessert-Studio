@@ -30,7 +30,7 @@ fetch("https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv
   document.querySelectorAll('[data-item]').forEach((p) => {
     const it = m.items.find((x) => x.name.toLowerCase() === p.dataset.item.toLowerCase());
     if (!it) return;
-    p.textContent = it.price ? m.currency + it.price.toLocaleString('en-US') : 'Price on request';
+    p.textContent = it.price ? m.currency + it.price.toLocaleString('en-US', { minimumFractionDigits: it.price % 1 ? 2 : 0, maximumFractionDigits: 2 }) : 'Price on request';
     const card = p.closest('.mi');
     const qty = card && card.querySelector('input[type=number]');
     if (it.soldOut && qty) { qty.value = 0; qty.disabled = true; card.classList.add('out'); p.textContent += ' · Sold out'; }
@@ -66,7 +66,7 @@ fetch("https://script.google.com/macros/s/AKfycbz3vD1w_YX2H81mrHbyB4JIVJnHR-_KDv
 // ---------- Products and photos added from the admin page (Menu and Gallery tabs of the Sheet) ----------
 function mdsExtras(m) {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const money = (n) => (n ? m.currency + n.toLocaleString('en-US') : 'Price on request');
+  const money = (n) => (n ? m.currency + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) : 'Price on request');
   const slug = (s) => 'x' + Array.from(s).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16);
   const items = (m.items || []).filter((it) => it.name);
   const onPage = (name) => [...document.querySelectorAll('.pgrid h3')].some((h) => h.textContent.trim().toLowerCase() === name.toLowerCase());
@@ -141,11 +141,11 @@ function mdsSteppers() {
       const q = Number(mi.querySelector('input[type=number]')?.value) || 0;
       if (!q) return;
       n += q;
-      const p = Number((mi.querySelector('.price')?.textContent.match(/[\d,]+/) || [''])[0].replace(/,/g, ''));
+      const p = Number((mi.querySelector('.price')?.textContent.match(/[\d,]+(\.\d+)?/) || [''])[0].replace(/,/g, ''));
       if (p) sum += p * q; else unknown = true;
     });
     bar.querySelector('span').textContent = n + (n === 1 ? ' item' : ' items');
-    bar.querySelector('b').textContent = sum ? 'J$' + sum.toLocaleString('en-US') + (unknown ? ' +' : '') : 'To confirm';
+    bar.querySelector('b').textContent = sum ? 'J$' + sum.toLocaleString('en-US', { minimumFractionDigits: sum % 1 ? 2 : 0, maximumFractionDigits: 2 }) + (unknown ? ' +' : '') : 'To confirm';
     bar.classList.toggle('on', n > 0 && !bar.dataset.near);
   }
   total();

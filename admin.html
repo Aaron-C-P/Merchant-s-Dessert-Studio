@@ -27,7 +27,8 @@ button.primary{background:var(--gold);border-color:var(--gold);color:#fff}
 .stat b{display:block;font-family:"Playfair Display",serif;font-size:1.7rem;font-weight:500}.stat span{font-size:.8rem;opacity:.75}
 main{padding:1.4rem 0 4rem}
 .grid{display:grid;grid-template-columns:320px 1fr;gap:1.2rem;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid>*{min-width:0}.msg,.work small,.idea p{overflow-wrap:anywhere}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem}
 .card h2{margin:0 0 .6rem;font-size:1.15rem;font-weight:500}
 .work ol{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
@@ -79,6 +80,7 @@ mark{background:#fde68a;border-radius:3px}
 .idea img{width:64px;height:64px;object-fit:cover;border-radius:8px}.idea p{margin:0 0 .2rem;white-space:pre-wrap}.idea small{color:var(--muted)}.idea.done{opacity:.6}
 .idea select{font:inherit;font-size:.82rem;padding:.35rem;border:1px solid var(--line);border-radius:8px}
 @media(max-width:560px){.idea{grid-template-columns:1fr}.idea img{width:100%;height:auto}}
+.agr{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:1rem 1.1rem;margin-bottom:.8rem}.agr h3{margin:.4rem 0 .2rem}.agr p{margin:0;font-size:.9rem}.agr .fp{display:block;margin-top:.4rem;font-family:ui-monospace,monospace;font-size:.7rem;color:var(--muted);word-break:break-all}.agrb{display:flex;flex-direction:column;gap:.5rem;min-width:180px}.agrb .btn{text-align:center}
 </style>
 </head>
 <body>
@@ -131,7 +133,7 @@ mark{background:#fde68a;border-radius:3px}
     try {
       const r = await fetch(C.inbox, { method: 'POST', body: new URLSearchParams({ form: 'admin', key }) });
       const j = await r.json();
-      if (!j.ok) throw Object.assign(new Error(j.error || 'Could not load'), { auth: /key|setup/i.test(j.error || '') });
+      if (!j.ok) throw Object.assign(new Error(j.error || 'Could not load'), { auth: /key|password|setup/i.test(j.error || '') });
       D = j;
       try { localStorage.setItem(CACHE, JSON.stringify(j)); } catch {}
       $('#status').textContent = 'Updated ' + new Date().toLocaleTimeString();
@@ -186,14 +188,15 @@ mark{background:#fde68a;border-radius:3px}
       [`${answered}/${qs.length}`, 'questions answered'],
       [(D.conversation || []).length, 'messages recorded'],
       [last ? ago(last) : '—', 'Antoney last active'],
-      [A.agree ? 'Agreed' : A.plan ? 'Talking' : 'Not yet', 'payment plan'],
+      [A.agree ? 'Agreed' : A.plan ? 'Talking' : 'Not yet', 'payment plan (tentative)'],
+      [(D.agreements || []).length ? 'Signed' : 'Not yet', (D.agreements || []).length ? `agreement · ${fmt(D.agreements[D.agreements.length - 1].Date)}` : 'agreement · J$15,000 to commit'],
     ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
     renderWork(A, qs, answered);
-    const TABS = [['answers', 'Answers'], ['conversation', 'Conversation'], ['orders', 'Orders'], ['uploads', 'Photos & products'], ['ideas', 'Suggestions' + ((D.suggestions || []).filter((s) => s.Status === 'New').length ? ' · ' + (D.suggestions || []).filter((s) => s.Status === 'New').length : '')], ['site', 'On the website']];
+    const TABS = [['answers', 'Answers'], ['conversation', 'Conversation'], ['orders', 'Orders'], ['uploads', 'Photos & products'], ['agreement', 'Agreement' + ((D.agreements || []).length ? ' ✓' : '')], ['ideas', 'Suggestions' + ((D.suggestions || []).filter((s) => s.Status === 'New').length ? ' · ' + (D.suggestions || []).filter((s) => s.Status === 'New').length : '')], ['site', 'On the website']];
     $('#tabs').innerHTML = TABS.map(([id, l]) => `<button role="tab" type="button" aria-selected="${tab === id}" data-t="${id}">${l}</button>`).join('');
     $('#tabs').querySelectorAll('button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; render(); }));
     renderFilters();
-    ({ answers: vAnswers, conversation: vChat, orders: vOrders, uploads: vUploads, ideas: vIdeas, site: vSite })[tab](A);
+    ({ answers: vAnswers, conversation: vChat, orders: vOrders, uploads: vUploads, agreement: vAgreement, ideas: vIdeas, site: vSite })[tab](A);
   }
   function renderWork(A, qs, answered) {
     const liveIds = C.live || [];
@@ -202,6 +205,7 @@ mark{background:#fde68a;border-radius:3px}
       let status = w.status, note = w.d;
       if (w.auto === 'answers') { const need = qs.filter((q) => !q.optional && !A[q.id]?.Answer).length; status = !need ? 'done' : answered ? 'now' : 'next'; note = `${answered} of ${qs.length} answered`; }
       if (w.auto === 'live') { status = liveDone >= liveIds.length ? 'done' : liveDone ? 'now' : 'next'; note = `${liveDone} of ${liveIds.length} details on the website`; }
+      if (w.auto === 'contract') { const g = (D.agreements || []).slice(-1)[0]; status = g ? 'done' : A.agree ? 'now' : 'next'; note = g ? `Signed by ${g.Name}, ${fmt(g.Date)}. Send the J$15,000 invoice` : w.d; }
       if (w.auto === 'plan') { status = A.agree ? 'done' : A.plan ? 'now' : 'next'; note = A.agree ? A.agree.Answer : A.plan ? A.plan.Answer : w.d; }
       return { ...w, status, note };
     });
@@ -217,7 +221,7 @@ mark{background:#fde68a;border-radius:3px}
     if (tab === 'answers') h += `<label style="font-size:.85rem;display:flex;gap:.3rem;align-items:center"><input type="checkbox" data-f="latest" ${F.latest ? 'checked' : ''} style="min-height:0"> Latest answer only</label>`;
     if (tab === 'conversation') h += sel('who', [['', 'Everyone'], ['Owner', 'Antoney'], ['Assistant', 'Assistant']], F.who);
     if (tab === 'orders') h += sel('status', [['', 'Any status'], ...['New', 'Waiting for payment', 'Paid', 'Ready', 'Completed', 'Cancelled'].map((s) => [s, s])], F.status);
-    if (!['site', 'uploads', 'ideas'].includes(tab)) h += `<input type="date" data-f="from" value="${esc(F.from)}" aria-label="From"><input type="date" data-f="to" value="${esc(F.to)}" aria-label="To"><button type="button" id="csv">⇩ CSV</button>`;
+    if (!['site', 'uploads', 'ideas', 'agreement'].includes(tab)) h += `<input type="date" data-f="from" value="${esc(F.from)}" aria-label="From"><input type="date" data-f="to" value="${esc(F.to)}" aria-label="To"><button type="button" id="csv">⇩ CSV</button>`;
     if (tab === 'answers' || tab === 'conversation') h += `<select id="clear" aria-label="Clear Antoney's records" class="danger"><option value="">🗑 Clear…</option><option value="answers">Clear answers</option><option value="conversation">Clear conversation</option><option value="both">Clear answers and conversation</option></select>`;
     h += '<span class="count" id="count"></span>';
     f.innerHTML = h;
@@ -293,7 +297,7 @@ mark{background:#fde68a;border-radius:3px}
     table(rows, cols, (c, r) => c === 'Date' ? fmt(r.Date) : c === 'Status' ? `<span class="tag ${r.Status === 'Completed' || r.Status === 'Paid' ? 'ok' : r.Status === 'New' ? 'warn' : ''}">${esc(r.Status)}</span>` : c === 'Phone' ? `<a href="https://wa.me/${esc(String(r.Phone).replace(/\D/g, '').replace(/^(?=876)/, '1'))}" target="_blank" rel="noopener">${hl(r.Phone)}</a>` : hl(r[c]));
   }
   function vSite() {
-    const menu = (D.menu || []).map((m) => ({ What: 'Menu · ' + m.name, Value: (m.price ? 'J$' + m.price.toLocaleString('en-US') : 'Price on request') + (m.soldOut ? ' · Sold out' : '') }));
+    const menu = (D.menu || []).map((m) => ({ What: 'Menu · ' + m.name, Value: (m.price ? 'J$' + m.price.toLocaleString('en-US', { minimumFractionDigits: m.price % 1 ? 2 : 0, maximumFractionDigits: 2 }) : 'Price on request') + (m.soldOut ? ' · Sold out' : '') }));
     const set = Object.entries(D.settings || {}).map(([k, v]) => ({ What: k, Value: v }));
     const rows = [...menu, ...set].filter(hit);
     setRows(rows, ['What', 'Value']);
@@ -351,7 +355,7 @@ mark{background:#fde68a;border-radius:3px}
         <label>Caption <small>(optional)</small><input name="caption" maxlength="200"></label>
         <button class="btn" type="submit">Upload photo</button></form>
     </div>
-    <h3 class="sub">Menu on the website</h3><div class="tiles">${menu.map((m) => `<div class="tile">${pic(m.photo, m.name)}<b>${esc(m.name)}</b><small>${m.price ? 'J$' + m.price.toLocaleString('en-US') : 'Price on request'}${m.soldOut ? ' · Sold out' : ''}${m.added ? ' · added here' : ''}</small></div>`).join('') || '<div class="empty">No menu yet.</div>'}</div>
+    <h3 class="sub">Menu on the website</h3><div class="tiles">${menu.map((m) => `<div class="tile">${pic(m.photo, m.name)}<b>${esc(m.name)}</b><small>${m.price ? 'J$' + m.price.toLocaleString('en-US', { minimumFractionDigits: m.price % 1 ? 2 : 0, maximumFractionDigits: 2 }) : 'Price on request'}${m.soldOut ? ' · Sold out' : ''}${m.added ? ' · added here' : ''}</small></div>`).join('') || '<div class="empty">No menu yet.</div>'}</div>
     <h3 class="sub">Gallery photos you uploaded</h3><div class="tiles">${gal.map((g) => `<div class="tile">${pic(g.Photo, g.Caption)}<small>${esc(g.Caption || '')} · ${fmt(g.Date)}</small><button type="button" data-hide="${esc(g.Photo)}">Remove from website</button></div>`).join('') || '<div class="empty">None yet. The site shows its own photos until you add some.</div>'}</div>`;
     const fp = $('#fp'), fg = $('#fg'); preview(fp); preview(fg);
     fp.onsubmit = async (e) => { e.preventDefault(); const d = new FormData(fp); let image = ''; try { image = await shrink(fp.querySelector('input[type=file]').files[0]); } catch (er) { return alert(er.message); }
@@ -359,6 +363,17 @@ mark{background:#fde68a;border-radius:3px}
     fg.onsubmit = async (e) => { e.preventDefault(); let image = ''; try { image = await shrink(fg.querySelector('input[type=file]').files[0]); } catch (er) { return alert(er.message); }
       send({ action: 'photo', caption: new FormData(fg).get('caption'), image }, fg.querySelector('button'), 'Photo added'); };
     $('#view').querySelectorAll('[data-hide]').forEach((b) => (b.onclick = () => confirm('Take this photo off the website? It stays in your Drive folder.') && send({ action: 'hide_photo', photo: b.dataset.hide }, b, 'Photo removed')));
+  }
+  function vAgreement() {
+    const rows = [...(D.agreements || [])].reverse();
+    setRows(rows, ['Date', 'Name', 'Plan', 'Payment day', 'Commitment fee', 'Version', 'Fingerprint', 'Signature', 'Signed copy']);
+    const link = (u, l) => /^https?:\/\//.test(String(u || '')) ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : `<span class="tag warn">${esc(u || 'Not received yet')}</span>`;
+    $('#view').innerHTML = (rows.length ? rows.map((g) => `<div class="card agr"><div><span class="tag ok">Signed</span><h3>${esc(g.Name)}</h3>
+        <p>${fmt(g.Date)} · ${esc(/^v/.test(String(g.Version)) ? g.Version : "v" + g.Version)}<br>${esc(g.Plan)}${g['Payment day'] ? ' · ' + esc(g['Payment day']) : ''}<br>Commitment fee J$${Number(g['Commitment fee'] || 15000).toLocaleString('en-US')}: send the invoice</p>
+        <small class="fp">Fingerprint ${esc(g.Fingerprint)}</small></div>
+        <div class="agrb">${link(g['Signed copy'], 'Open the signed PDF')}${link(g.Signature, 'Signature')}</div></div>`).join('')
+      : '<div class="empty">Not signed yet. When Antoney signs, the signed PDF appears here, goes to your Drive (private), and is emailed to the Designer email in Settings.</div>') +
+      `<p class="hint" style="margin-top:1rem"><a href="owner/agreement.html" target="_blank" rel="noopener">Open the agreement page</a> · <a href="owner/agreement.pdf" target="_blank" rel="noopener">Blank PDF</a></p>`;
   }
   function vIdeas() {
     const rows = [...(D.suggestions || [])].reverse().filter(hit);

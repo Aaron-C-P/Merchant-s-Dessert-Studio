@@ -8,6 +8,7 @@ Custom desserts, made for you. The website for Merchant's Dessert Studio, Jamaic
 | `assets/site.css`, `assets/site.js` | Shared styles and script for every page: live prices, products and gallery photos from the Sheet, the order +/− buttons and running total. |
 | `owner/` | **Aaron's assistant**, for the owner only (`bot.js`, `bot.css`). Its questions, payment plan, contact, knowledge and work steps live in `config.js`. Its rules are in [`owner/DIRECTIVES.md`](owner/DIRECTIVES.md). |
 | `admin.html` | Aaron's admin page: orders, answers, the full conversation, what's on the website, and progress. It has filters, CSV export and auto-refresh. **Photos & products** adds menu items (with a photo) and gallery photos to the website; **Suggestions** collects ideas for Aaron; **Clear…** deletes Antoney's answers or conversation (one visit or all). |
+| `owner/agreement.html`, `owner/agreement.pdf` | The website services agreement (Aaron Prince · Technology & Digital Solutions): estimate, J$15,000 commitment fee, terms, edge cases, guided tour and e-signature. Signatures go to the **Agreements** tab. Re-make the PDF after editing: print `owner/agreement.html?print=1` to PDF. |
 | `assistant.html` | The old link; it now opens the welcome on the site |
 | `apps-script/Code.gs` | The Google Apps Script. It records everything in the Google Sheet and puts answers onto the website. |
 

@@ -220,3 +220,7 @@
 }
 @media (max-width:560px){.has-tabbar .mdsb-panel{bottom:calc(84px + env(safe-area-inset-bottom));height:calc(100dvh - 96px - env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.mdsb *,.mdsb-fab,.mdsb-panel,.mdsb-spot,.mdsb-tip,.mdsb-wel{animation:none!important;transition:none!important}.mdsb-ww>span,.mdsb-wfade{transform:none!important;opacity:1!important}}
+/* the website agreement card */
+.mdsb-doc{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.mdsb-docic{flex:none;display:grid;place-items:center;width:46px;height:56px;border-radius:8px;background:#fff;border:1px solid var(--mb-line);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);font-size:1.4rem}
+.mdsb-doc b{display:block}.mdsb-doc span{display:block;font-size:.8rem;opacity:.75}.mdsb-doc small{display:block;font-size:.78rem;margin-top:2px}

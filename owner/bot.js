@@ -185,7 +185,7 @@
       ['🔊', S.speak ? 'Stop reading questions out loud' : 'Read questions out loud', () => { S.speak = !S.speak; save(); if (!S.speak && !talk) speechSynthesis?.cancel(); }],
       ['🗣️', 'Choose a voice', () => chooseVoice()],
       ['🛠️', `What is ${C.designer} doing?`, () => showWork()],
-      ['🧭', 'Take the tour again', () => startTour()], ['📝', 'See my answers', () => review()], ['💳', 'My payment plan', () => planAgain()],
+      ['🧭', 'Take the tour again', () => startTour()], ['📝', 'See my answers', () => review()], ['💳', 'My payment plan', () => planAgain()], ['📄', 'My website agreement', () => agreementCard()],
       ['📞', `Call or WhatsApp ${C.designer}`, () => contactCard()],
       ['❓', 'What can you do?', () => abilities()], ['✨', 'Watch the welcome again', () => welcome()],
       ['👋', 'Hide the assistant on this phone', () => hideForGood()]].forEach(([i, label, fn]) => {
@@ -277,6 +277,7 @@
       let status = w.status, note = w.d;
       if (w.auto === 'answers') { status = done >= total ? 'done' : done ? 'now' : 'next'; note = `${done} of ${total} answered`; }
       if (w.auto === 'live') { status = liveDone >= LIVE.size ? 'done' : liveDone ? 'now' : 'next'; note = liveDone ? `${liveDone} of ${LIVE.size} details are on your website` : w.d; }
+      if (w.auto === 'contract') { const sg = signed(); status = sg ? 'done' : S.answers.agree?.value ? 'now' : 'next'; if (sg) note = `Signed by ${sg.name}, ${new Date(sg.at).toLocaleDateString('en-JM', { day: 'numeric', month: 'short' })}. Next: the J$15,000 invoice`; }
       if (w.auto === 'plan') { status = S.answers.agree?.value ? 'done' : S.answers.plan?.value === TALK_TO_AARON ? 'now' : S.answers.plan?.value ? 'now' : 'next'; if (S.answers.agree?.value) note = plan()?.label || w.d; }
       return { ...w, status, note };
     });
@@ -360,11 +361,13 @@
     if (revisit) { S.answers[q.id].revisited = true; save(); await say('One you skipped earlier:', '', 300); }
     if (q.kind === 'plan') await planCards();
     else if (q.kind === 'agree') await planSummary();
+    else if (q.kind === 'contract') await agreementCard(q);
     else await say(q.ask, q.context);
     busy = false;
     askFor(q, i);
   }
-  const choicesOf = (q) => (q.kind === 'plan' ? PAY.plans.map((p) => p.label).concat(TALK_TO_AARON) : q.kind === 'agree' ? ['Yes, that’s agreed', 'Change the plan'] : q.choices);
+  const SIGN_CHOICES = ['I’ve signed it', 'I’ll sign it later', 'I have a question for Aaron'];
+  const choicesOf = (q) => (q.kind === 'plan' ? PAY.plans.map((p) => p.label).concat(TALK_TO_AARON) : q.kind === 'agree' ? ['Yes, that’s agreed', 'Change the plan'] : q.kind === 'contract' ? SIGN_CHOICES : q.choices);
 
   function askFor(q, i) {
     ctl.innerHTML = '';
@@ -380,7 +383,7 @@
     const links = el('div', 'mdsb-links');
     links.append(back, skip);
 
-    if (['choice', 'plan', 'agree'].includes(q.kind)) {
+    if (['choice', 'plan', 'agree', 'contract'].includes(q.kind)) {
       chips(choicesOf(q).map((c) => [c, () => answer(q, c)]));
       ctl.append(links);
       return;
@@ -439,6 +442,13 @@
       busy = false;
       return next(Q.findIndex((x) => x.id === 'plan'));
     }
+    if (q.kind === 'contract' && !skipped) {
+      if (value === SIGN_CHOICES[2]) { me(value); busy = false; await contactCard('Questions about the agreement or the commitment fee'); return askFor(q, Q.indexOf(q)); }
+      if (value === SIGN_CHOICES[1]) { busy = false; return answer(q, '', true); }
+      const sg = signed();
+      if (!sg) { me(value); await say('I don’t see your signature yet.', 'Tap “Read and sign the agreement”, sign at the bottom of the page, then come back here.', 300); busy = false; return askFor(q, Q.indexOf(q)); }
+      value = `Signed by ${sg.name} on ${new Date(sg.at).toLocaleString('en-JM', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' })} (${sg.plan || 'plan'})`;
+    }
     if (q.kind === 'agree' && !skipped) value = `Agreed: ${planText()}`;
     if (skipped) {
       S.answers[q.id] = { ...S.answers[q.id], skipped: true };
@@ -447,14 +457,17 @@
     } else {
       S.answers[q.id] = { value, skipped: false, sent: false, at: Date.now() };
       save();
-      me(q.kind === 'agree' ? 'Yes, that’s agreed' : value, q.id);
+      me(q.kind === 'agree' ? 'Yes, that’s agreed' : q.kind === 'contract' ? 'I’ve signed it' : value, q.id);
       queue(q, value);
     }
     renderBadge();
     const done = answeredCount();
     if (q.kind === 'agree' && !skipped) {
       celebrate();
-      await say('Wonderful. Your plan is agreed and Aaron has it now.', `${PAY.how} You can see your plan any time from the menu.`, 450);
+      await say('Wonderful. Aaron has your plan now.', `It’s tentative until the final price is set. ${PAY.how}`, 450);
+    } else if (q.kind === 'contract' && !skipped) {
+      celebrate();
+      await say('Thank you for signing! Aaron has your agreement.', 'Next he’ll send you the invoice for the J$15,000 commitment fee, due within 7 days. Please wait for the invoice before paying.', 450);
     } else if (q.id === 'plan' && value === TALK_TO_AARON) {
       await say(`No problem. I’ve let ${C.designer} know you’d like to talk about the payment first.`, 'Here is how to reach him:', 400);
       await contactCard('About the quote and the payment plan');
@@ -504,14 +517,14 @@
     const p = plan();
     if (!p) return '';
     const day = S.answers.pay_day?.value;
-    return `${p.label} (${p.parts.map((x) => `${x[0]} ${money(x[1])}`).join(', ')}), total ${money(PAY.total)}${day ? `, paid on ${day.replace(/^The /, 'the ')}` : ''}.`;
+    return `${p.label} (${p.parts.map((x) => `${x[0]} ${money(x[1])}`).join(', ')}), estimated total ${money(PAY.total)}${day ? `, paid on ${day.replace(/^The /, 'the ')}` : ''}.`;
   };
   function planTable(p, day) {
-    return `<div class="mdsb-plan"><b>${esc(p.label)}</b><ul>${p.parts.map((x) => `<li><span>${esc(x[0])}${day ? ` · ${esc(day.replace(/^The /, ''))}` : ''}<small>${esc(x[2])}</small></span><em>${money(x[1])}</em></li>`).join('')}</ul><div class="mdsb-plantotal"><span>Total</span><em>${money(PAY.total)}</em></div></div>`;
+    return `<div class="mdsb-plan"><b>${esc(p.label)}</b><ul>${p.parts.map((x) => `<li><span>${esc(x[0])}${day ? ` · ${esc(day.replace(/^The /, ''))}` : ''}<small>${esc(x[2])}</small></span><em>${money(x[1])}</em></li>`).join('')}</ul><div class="mdsb-plantotal"><span>${PAY.estimate ? 'Estimated total' : 'Total'}</span><em>${money(PAY.total)}</em></div></div>`;
   }
   async function planCards() {
     const pq = Q.find((q) => q.kind === 'plan');
-    await say(pq.ask, `${pq.context} The total is ${money(PAY.total)}.`);
+    await say(pq.ask, `${pq.context} The estimate is ${money(PAY.total)}.`);
     const b = bubble('mdsb-bot mdsb-wide', PAY.plans.map((p) => planTable(p)).join(''));
     record(NAME, PAY.plans.map((p) => `${p.label}: ${p.parts.map((x) => `${x[0]} ${money(x[1])}`).join(', ')}`).join(' | '));
     b.querySelectorAll('.mdsb-plan').forEach((c, n) => { c.style.animationDelay = `${n * 120}ms`; });
@@ -531,6 +544,26 @@
     } else if (!busy) next(Q.findIndex((x) => x.id === 'plan'));
   }
 
+  // ---------- the website agreement (owner/agreement.html), signed on the phone ----------
+  const AGREE_URL = (document.querySelector('script[src*="owner/config.js"]')?.getAttribute('src') || 'owner/config.js').replace('config.js', 'agreement.html');
+  const signed = () => { try { const r = JSON.parse(localStorage.getItem('mds-agreement-v1')); return r?.sig ? r : null; } catch { return null; } };
+  async function agreementCard(q) {
+    openPanel();
+    const sg = signed();
+    const K = C.knowledge || {};
+    if (q) await say(q.ask, q.context);
+    else await say(sg ? 'Here is your signed agreement.' : 'Here is your website agreement.', sg ? '' : K.contract || '', 300);
+    bubble('mdsb-bot mdsb-wide', `<div class="mdsb-doc"><div class="mdsb-docic" aria-hidden="true">📄</div><div><b>Website services agreement</b><span>Aaron Prince · Technology &amp; Digital Solutions</span><small>${sg ? `✓ Signed by ${esc(sg.name)}` : 'Estimate J$60,000 · J$15,000 to commit · about 5 minutes'}</small></div></div>
+      <div class="mdsb-cbtns"><a class="mdsb-cbtn wa" href="${esc(AGREE_URL)}${sg ? '' : '?tour=1'}" target="_blank" rel="noopener">${sg ? 'Open my signed copy' : 'Read and sign the agreement'}</a><a class="mdsb-cbtn" href="${esc(AGREE_URL.replace('.html', '.pdf'))}" target="_blank" rel="noopener">Download the PDF</a></div>`);
+    record(NAME, sg ? `Agreement signed by ${sg.name}` : 'Shared the website agreement to read and sign');
+    scrollDown();
+    if (talk && !q) { await speak(sg ? 'Your agreement is signed. The buttons open your copy.' : 'Tap Read and sign the agreement. It takes about five minutes, and it shows you around first.'); ready(); }
+  }
+  // When the agreement is signed in another tab, carry on here by itself.
+  const onSigned = () => { if (signed() && current?.q.kind === 'contract' && !busy) answer(current.q, SIGN_CHOICES[0]); };
+  addEventListener('storage', (e) => { if (e.key === 'mds-agreement-v1') onSigned(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) onSigned(); });
+
   // ---------- what it can do (its directives, in plain words) ----------
   async function abilities() {
     openPanel();
@@ -538,7 +571,8 @@
       ['❓', 'Ask the questions Aaron needs, one at a time'],
       ['🎙️', 'Talk with you: tap the sound-wave button, then just speak. Say “skip”, “go back”, “repeat”, “pause” or “stop” any time'],
       ['🧭', 'Show you around your website'],
-      ['💳', 'Agree your website payment plan with you'],
+      ['💳', 'Agree your website payment plan with you (tentative until the final price)'],
+      ['📄', 'Give you your website agreement to read, sign on your phone, and save as a PDF'],
       ['📝', 'Show your answers and let you change any of them'],
       ['🍰', 'Put your prices and details on your website for you'],
       ['🛠️', `Show what ${C.designer} is working on`],
@@ -731,12 +765,14 @@
     if (cmd(/\b(my answers|review|read (them|my answers) back)\b/)) { me(t); return review(); }
     if (cmd(/\b(show me around|tour)\b/)) { me(t); ctl.innerHTML = ''; return startTour(); }
     if (cmd(/\b(payment plan|my plan)\b/) && !current) { me(t); return planAgain(); }
+    if (cmd(/\b(contract|agreement)\b/) && current?.q.kind !== 'contract') { me(t); return agreementCard(); }
     // Questions the owner might ask, answered from what Aaron knows.
     const K = C.knowledge || {};
     const knows = async (text) => { me(t); await say(text, '', 300); return current ? reAsk() : ready(); };
     if (current?.q.kind !== 'plan' && cmd(/\b(call|phone|whatsapp|reach|contact|speak to|talk to) (aaron|him)\b|\baarons (number|phone)\b/)) { me(t); return contactCard(); }
     if (cmd(/\b(how much|cost|price|quote)\b.*\b(website|site|it all|you|aaron)\b|\bthe quote\b/)) return knows(K.quote || '');
     if (cmd(/\bwhen\b.*\b(launch|ready|finished|done|live)\b/)) return knows(K.launch || '');
+    if (cmd(/\b(commitment|deposit|fifteen thousand|15000|15 000|15k)\b/)) return knows(K.commitment || '');
     if (cmd(/\bwhat (do i get|is included|am i getting)\b/)) return knows(K.included || '');
     if (cmd(/\bwhat (is|s) aaron doing\b|\bprogress\b|\bhow far\b/)) { me(t); return showWork(); }
     if (cmd(/\b(change|different|another) voice\b/)) { me(t); return chooseVoice(); }
@@ -747,6 +783,7 @@
       if (cmd(/\b(go back|change (my )?last|previous|undo)\b/) && current.prev) { userSays(t); return next(Q.indexOf(current.prev)); }
       let v = null;
       if (q.kind === 'agree') v = /^(yes|yeah|yep|yah|agreed|i agree|ok|okay|sure|thats right|correct|send it)\b/.test(s) ? choicesOf(q)[0] : /\b(change|different|no|not)\b/.test(s) ? choicesOf(q)[1] : null; // agreeing to pay needs a clear yes
+      else if (q.kind === 'contract') v = /\b(signed|done|finished|i did)\b/.test(s) ? SIGN_CHOICES[0] : /\b(later|not now|tomorrow)\b/.test(s) ? SIGN_CHOICES[1] : /\b(question|ask|talk|call)\b/.test(s) ? SIGN_CHOICES[2] : null;
       else if (['choice', 'plan'].includes(q.kind)) v = matchChoice(t, choicesOf(q));
       else if (q.kind === 'price') { const n = toNumber(t); v = n ? String(n) : null; }
       else v = q.kind === 'long' ? t.charAt(0).toUpperCase() + t.slice(1) : t; // keep emails and @names exactly as heard
