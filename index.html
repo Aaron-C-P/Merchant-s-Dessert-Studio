@@ -6,10 +6,10 @@
 <title>Merchant&#39;s Dessert Studio — Custom dessert bakery in Jamaica</title>
 <meta name="description" content="Merchant&#39;s Dessert Studio bakes custom desserts to order in Jamaica: cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holiday">
 <meta property="og:title" content="Merchant&#39;s Dessert Studio — Custom dessert bakery in Jamaica"><meta property="og:description" content="Merchant&#39;s Dessert Studio bakes custom desserts to order in Jamaica: cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holiday"><meta property="og:type" content="website">
-<meta name="theme-color" content="#140e0c">
+<meta name="theme-color" content="#fdfbf7">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&family=Allura&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Merchant's Dessert Studio","description":"Merchant's Dessert Studio bakes custom desserts to order in Jamaica: cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holidays and every reason to celebrate. Customize, create, celebrate.","telephone":"876 598 7831","address":{"@type":"PostalAddress","addressLocality":"Jamaica"},"sameAs":[]}</script>
 <style>
 :root{--brand:#b8892f;--ink:#14161c;--muted:#5b6170;--bg:#fbfaf7;--card:#fff;--line:#e8e5de;--radius:2px;--hw:600;--head:'Playfair Display',system-ui,sans-serif;--body:'Lato',system-ui,sans-serif}
@@ -143,125 +143,219 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 }
 @media (max-width:600px){.hero h1{font-size:2.4rem}.btn{width:100%}.ctas{flex-direction:column}.nav .btn{display:none}}
 
-/* ===== Editorial layer (after aaronprince.vercel.app): cocoa dark, warm glow, serif reveals, numbered chapters ===== */
-:root{--cocoa:#140e0c;--cream:#fbf7f1;--blush:#e8a3a8;--berry:#c0394b;--bg:var(--cream);--line:#ebe3d8;--ease:cubic-bezier(.22,1,.36,1)}
-body{letter-spacing:.005em}
-.eyebrow{letter-spacing:.32em;font-size:.7rem}
-.eyebrow.line{display:inline-flex;align-items:center;gap:.9rem}.eyebrow.line::before{content:"";width:2.6rem;height:1px;background:currentColor;opacity:.7}
-.btn{border-radius:999px;letter-spacing:.04em}
-.nav{background:color-mix(in srgb,var(--cream) 82%,transparent)}
-.logo{font-size:1.15rem;letter-spacing:.01em}.logo img{border-radius:50%;height:2.4rem}
-.links a{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+/* ===== Brand layer: taken from the logo. Ivory and white, gold foil capitals, powder-blue script, round seal, thin gold rules with dots ===== */
+:root{--gold:#b8892f;--gold-d:#8a6420;--gold-l:#e9c98a;--blue:#7fa9d4;--blue-d:#4f7fb0;--blue-l:#eef4fa;--ivory:#fdfbf7;--ink:#2a241c;--muted:#756a5b;--line:#ece3d3;--bg:var(--ivory);--brand:var(--gold);
+  --head:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel','Cormorant Garamond',serif;--script:'Allura','Cormorant Garamond',cursive;--ease:cubic-bezier(.22,1,.36,1);--slow:cubic-bezier(.65,0,.35,1)}
+body{background:var(--ivory);color:var(--ink);font-size:1.05rem}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:0}
+.foil{background:linear-gradient(100deg,#7a5517 0%,#b8892f 22%,#f2d796 42%,#b8892f 58%,#8a6420 78%,#d9b46a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 9s ease-in-out infinite}
+@keyframes foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.script{font-family:var(--script);font-weight:400;color:var(--blue-d);letter-spacing:0}
+.btn{border-radius:999px;font-family:var(--caps);font-size:.78rem;letter-spacing:.16em;font-weight:600;padding:.95rem 1.6rem;min-height:48px}
+.btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);background-size:180% 100%;color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7);transition:background-position .8s var(--ease),transform .3s var(--ease),box-shadow .3s}
+.btn-primary:hover{background-position:100% 0;box-shadow:0 18px 36px -14px rgba(138,100,32,.8)}
+.btn-ghost{border:1px solid var(--gold);color:var(--gold-d);background:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:#fff}
+.eyebrow{font-family:var(--caps);letter-spacing:.3em;font-size:.72rem;color:var(--gold)}
 
-/* intro */
+/* nav: the seal and the two-line name, like the logo */
+.nav{background:rgba(253,251,247,.86);border-bottom:1px solid var(--line)}
+.nav .wrap{padding:.55rem 0}
+.logo{gap:.75rem}
+.logo img{height:3.3rem;width:3.3rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-l),0 6px 16px -8px rgba(138,100,32,.5);transition:transform .6s var(--ease)}
+.logo:hover img{transform:rotate(-8deg) scale(1.04)}
+.wm{display:grid;line-height:1}
+.wm b{font-family:var(--caps);font-weight:600;font-size:1.02rem;letter-spacing:.14em}
+.wm em{font-family:var(--script);font-style:normal;font-size:1.45rem;color:var(--blue-d);margin-top:-.05rem;padding-left:.15rem}
+.links a{font-family:var(--caps);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.links a::after{background:var(--gold)}
+.nav .btn{font-size:.7rem;padding:.6rem 1.1rem;min-height:40px}
+
+/* intro: the seal draws itself, the logo settles in, the motto follows, then the curtain lifts. Unhurried. */
 .intro{display:none}
-.js .intro{display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:var(--cocoa);color:#f6efe6;overflow:hidden;transition:clip-path 1s var(--ease);clip-path:inset(0 0 0 0)}
-.intro.out{clip-path:inset(0 0 100% 0)}
-.intro .glow{opacity:.75}
-.intro-in{text-align:center;position:relative;padding:0 6%}
-.mono{font-family:var(--head);font-size:clamp(3.2rem,12vw,6rem);font-weight:500;letter-spacing:.06em;line-height:1;opacity:0;animation:fadeUp 1s var(--ease) .1s forwards}
-.mono span{font-style:italic;color:var(--brand)}
-.intro-l{margin-top:1rem;font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;opacity:0;animation:fadeUp 1s var(--ease) .4s forwards}
-.intro-t{margin-top:2.2rem;font-family:var(--head);font-style:italic;font-size:clamp(1.3rem,4vw,1.9rem)}
-.intro-t span,.mask span{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
-.intro-t i,.mask i{display:inline-block;font-style:inherit;transform:translateY(110%);animation:wordUp .9s var(--ease) forwards;animation-delay:calc(.75s + var(--w,0) * .22s)}
-.intro-bar{margin:2.4rem auto 0;width:min(220px,50vw);height:1px;background:rgba(255,255,255,.18);overflow:hidden}
-.intro-bar i{display:block;height:100%;background:var(--brand);transform-origin:left;animation:bar 2.6s var(--ease) forwards}
-.intro-skip{position:absolute;right:5%;bottom:5%;background:none;border:0;color:#f6efe6;opacity:.7;font:inherit;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.js .intro{display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:radial-gradient(60% 50% at 50% 42%,#fff 0%,var(--ivory) 55%,#f3ece0 100%);color:var(--ink);overflow:hidden;
+  transition:opacity 1.2s var(--slow),clip-path 1.4s var(--slow);clip-path:inset(0 0 0 0)}
+.intro.out{clip-path:inset(0 0 100% 0);opacity:.2}
+.intro::before,.intro::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.intro::before{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:radial-gradient(circle,rgba(233,201,138,.55),transparent 65%);animation:drift 16s ease-in-out infinite}
+.intro::after{width:40vmax;height:40vmax;right:-14vmax;bottom:-16vmax;background:radial-gradient(circle,rgba(127,169,212,.38),transparent 65%);animation:drift 18s ease-in-out infinite reverse}
+.intro-in{position:relative;text-align:center;z-index:1}
+.seal{position:relative;width:min(64vmin,340px);aspect-ratio:1;margin:0 auto}
+.seal svg{position:absolute;inset:-7%;width:114%;height:114%;transform:rotate(-90deg)}
+.seal circle{fill:none;stroke:var(--gold);stroke-linecap:round}
+.seal .r1{stroke-width:1.2;stroke-dasharray:604;stroke-dashoffset:604;animation:draw 1.8s var(--slow) .2s forwards}
+.seal .r2{stroke-width:.6;opacity:.55;stroke-dasharray:566;stroke-dashoffset:566;animation:draw 1.8s var(--slow) .5s forwards}
+.seal img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;filter:blur(10px);transform:scale(.94);animation:sealIn 1.6s var(--ease) 1.1s forwards;box-shadow:0 30px 60px -30px rgba(138,100,32,.45)}
+.seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;opacity:0;animation:sheen 1.6s ease-in-out 2.7s forwards;mix-blend-mode:soft-light}
+.intro-t{margin-top:2.2rem;display:flex;justify-content:center;align-items:center;gap:.9rem;font-family:var(--caps);font-size:clamp(.72rem,2.6vw,.9rem);letter-spacing:.38em;color:var(--gold-d)}
+.intro-t b{color:var(--blue);font-size:.7rem;opacity:0;animation:fadeUp .8s var(--ease) forwards}
+.intro-t b:nth-of-type(1){animation-delay:2.75s}.intro-t b:nth-of-type(2){animation-delay:3.1s}
+.intro-t span,.mask span{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+.intro-t i,.mask i{display:inline-block;font-style:inherit;transform:translateY(110%);animation:wordUp 1.1s var(--ease) forwards}
+.intro-t i{animation-delay:calc(2.4s + var(--w,0) * .35s)}
+.intro-skip{position:absolute;right:5%;bottom:5%;z-index:2;background:none;border:0;color:var(--gold-d);opacity:.75;font-family:var(--caps);font-size:.68rem;letter-spacing:.3em;cursor:pointer;min-height:44px}
 .intro-skip:hover{opacity:1}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sealIn{to{opacity:1;filter:none;transform:none}}
+@keyframes sheen{0%{opacity:0;background-position:120% 0}30%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes wordUp{to{transform:none}}
 
-/* glows */
-.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 14s ease-in-out infinite}
-.g1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle,rgba(184,137,47,.55),transparent 65%)}
-.g2{width:40vmax;height:40vmax;right:-14vmax;bottom:-16vmax;background:radial-gradient(circle,rgba(192,57,75,.45),transparent 65%);animation-delay:-6s}
-.g3{width:26vmax;height:26vmax;right:18%;top:-8vmax;background:radial-gradient(circle,rgba(232,163,168,.35),transparent 65%);animation-delay:-3s}
+/* hero: light and airy, text left, photos in an arch right, the seal resting on the arch */
+.hero{display:block;min-height:auto;color:var(--ink);background:radial-gradient(70% 80% at 85% 20%,var(--blue-l),transparent 60%),radial-gradient(50% 60% at 0% 100%,#f8eedc,transparent 60%),var(--ivory);overflow:hidden;isolation:isolate}
+.hero::after{display:none}
+.hero .wrap{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,5.5rem)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.kicker{display:flex;align-items:center;gap:.8rem;font-family:var(--caps);font-size:.72rem;letter-spacing:.32em;color:var(--gold-d);margin-bottom:1.3rem}
+.kicker i{display:inline-flex;align-items:center;width:3rem;height:1px;background:var(--gold);position:relative}
+.kicker i::before{content:"";position:absolute;left:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.kicker i:last-child::before{left:auto;right:-3px}
+.hero h1{font-size:clamp(2.9rem,5.4vw,5rem);line-height:1;font-weight:600;margin-bottom:1.3rem;max-width:none;letter-spacing:-.01em}
+.hero h1 .scriptline{display:block;margin-top:-.05em}
+.hero h1 .script{font-size:1.12em;line-height:1.1;padding:0 .1em}
+.hero .lede{font-size:1.12rem;line-height:1.7;color:var(--muted);max-width:31rem;margin-bottom:2rem}
+.hero .btn-ghost{color:var(--gold-d)}
+.hero .btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);background-size:180% 100%;color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7)}
+.hfacts{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.hfacts b{font-family:var(--caps);font-weight:600;color:var(--gold-d);letter-spacing:.08em;font-size:.82rem}
+.hvisual{position:relative;justify-self:center;width:min(100%,460px)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(90,64,20,.55);clip-path:inset(100% 0 0 0 round 999px 999px 22px 22px);animation:archIn 1.6s var(--ease) .5s forwards}
+.arch .slides{position:absolute;inset:0;z-index:0}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(42,36,28,.25));pointer-events:none}
+.hvisual::before{content:"";position:absolute;inset:-14px -14px -14px -14px;border:1px solid var(--gold-l);border-radius:999px 999px 30px 30px;pointer-events:none}
+.medal{position:absolute;left:-2.2rem;bottom:2.2rem;width:clamp(6.5rem,14vw,8.5rem);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold-l),0 24px 40px -18px rgba(90,64,20,.55);opacity:0;transform:scale(.6) rotate(-25deg);animation:medalIn 1.2s cubic-bezier(.2,1.3,.4,1) 1.5s forwards}
+.hmeta{position:absolute;right:-.4rem;bottom:-2.4rem;display:flex;align-items:center;gap:.8rem;color:var(--gold-d);font-family:var(--caps);font-size:.7rem;letter-spacing:.25em}
+.hmeta b{font-family:var(--head);font-size:1.15rem;font-weight:600;letter-spacing:.05em}
+.hmeta .hl{width:3rem;height:1px;background:var(--line);overflow:hidden}.hmeta .hl i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:bar 6s linear infinite}
+.js .hero .rise,.js .mask i,.js .arch,.js .medal{animation-play-state:paused}
+.ready .hero .rise,.ready .mask i,.ready .arch,.ready .medal{animation-play-state:running}
+.hero .rise{animation-duration:1.2s}
+.mask i{animation-delay:calc(.15s + var(--w,0) * .16s)}
+@keyframes archIn{to{clip-path:inset(0 0 0 0 round 999px 999px 22px 22px)}}
+@keyframes medalIn{to{opacity:1;transform:none}}
+.dots,.scrollcue{display:none}
 
-/* hero */
-.hero{background:var(--cocoa);min-height:min(92vh,820px)}
-.hero::after{background:linear-gradient(180deg,rgba(20,14,12,.35) 0%,rgba(20,14,12,.55) 45%,rgba(20,14,12,.92) 100%)}
-.hero .glow{z-index:-1;mix-blend-mode:screen;opacity:.8}
-.hero h1{font-weight:500;font-size:clamp(2.8rem,8vw,6rem);line-height:1.02;max-width:12ch;letter-spacing:-.02em}
-.hero h1 em{font-style:italic;color:#f1d9a6}
-.hero p{font-size:1.05rem;max-width:32rem;color:#efe6da}
-.js .hero .rise{animation-play-state:paused}.ready .hero .rise{animation-play-state:running}
-.js .mask i{animation-play-state:paused}.ready .mask i{animation-play-state:running}
-.mask i{animation-delay:calc(.1s + var(--w,0) * .12s)}
-.hero .btn-primary{background:#f6efe6}
-.hero .btn-ghost{border-width:1px;border-color:rgba(255,255,255,.45)}
-.hmeta{position:absolute;right:4%;bottom:2.2rem;display:flex;align-items:center;gap:1.1rem;color:#f6efe6;font-size:.72rem;letter-spacing:.3em}
-.hmeta b{font-family:var(--head);font-size:1.1rem;font-weight:500;letter-spacing:.05em}
-.hmeta .hl{width:3.4rem;height:1px;background:rgba(255,255,255,.25);overflow:hidden}.hmeta .hl i{display:block;height:100%;background:var(--brand);transform-origin:left;animation:bar 6s linear infinite}
-.dots{display:none}
-.scrollcue{position:absolute;left:50%;bottom:1.4rem;width:1px;height:2.6rem;background:linear-gradient(rgba(255,255,255,.6),transparent);animation:cue 2.4s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* marquee */
-.trust{background:var(--cocoa);color:#f6efe6;border:0;padding:1.05rem 0;overflow:hidden}
+/* motto band: powder blue, like the script in the logo */
+.trust{background:linear-gradient(90deg,var(--blue-l),#f7fafd,var(--blue-l));color:var(--blue-d);border-block:1px solid #dfe9f4;padding:1rem 0;overflow:hidden}
 .trust .wrap{width:auto}
-.trust ul{flex-wrap:nowrap;justify-content:flex-start;gap:0;width:max-content;animation:marq 38s linear infinite;font-family:var(--head);font-style:italic;font-weight:500;font-size:1.15rem}
-.trust li{padding:0 1.6rem;white-space:nowrap}.trust li::before{content:"✦";font-style:normal;color:var(--brand);margin-right:3.2rem;font-size:.7rem;vertical-align:middle}
+.trust ul{flex-wrap:nowrap;justify-content:flex-start;gap:0;width:max-content;animation:marq 60s linear infinite;font-family:var(--head);font-style:italic;font-weight:500;font-size:1.25rem}
+.trust li{padding:0 1.8rem;white-space:nowrap}.trust li::before{content:"•";font-style:normal;color:var(--gold);margin-right:3.6rem}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* chapters */
-.head h2{font-weight:500;letter-spacing:-.015em}
-.head h2 em{font-style:italic;color:var(--brand)}
-.chap{display:flex;align-items:center;gap:.9rem;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
-.chap b{font-family:var(--head);font-size:1rem;font-weight:500;letter-spacing:.05em;color:var(--brand)}
-.chap::after{content:"";flex:0 0 3rem;height:1px;background:var(--line)}
-.gallery .chap{color:#b9bcc6}.gallery .chap::after{background:rgba(255,255,255,.2)}
-.order{background:linear-gradient(180deg,#f6eee3,var(--cream))}
-.order .badge{background:var(--berry);letter-spacing:.06em}
-.mi,.ofields,.card,.prod,.cform{border-radius:14px}
-.mi{transition:border-color .2s,transform .25s var(--ease),box-shadow .25s}
-.mi:hover{transform:translateX(4px);box-shadow:0 14px 30px -24px rgba(20,14,12,.5)}
-.mi h3{font-family:var(--head);font-weight:500;font-size:1.2rem}
-.ofields{box-shadow:0 30px 60px -40px rgba(20,14,12,.45)}
-.ofields h3,.card h3,.prod h3{font-weight:500}
-.card{padding:2rem;background:linear-gradient(180deg,#fff,#fdf9f3)}
-.prod img{aspect-ratio:4/5;transition:transform .8s var(--ease)}.prod{position:relative}.prod:hover img{transform:scale(1.05)}
-.prod .tag{position:absolute;top:.8rem;left:.8rem;background:rgba(20,14,12,.78);color:#f6efe6;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
-.prod .art{aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f1d9a6,#c99a4a 55%,#7a5524);color:#fff8ec;font-family:var(--head);font-style:italic;font-size:1.6rem;text-align:center;padding:1rem}
-.gallery{background:var(--cocoa);position:relative;overflow:hidden;isolation:isolate}.gallery .glow{z-index:-1;opacity:.6}
-.grid{grid-template-columns:repeat(3,1fr)}
-.grid figure{border-radius:14px}
-.about .pic{border-radius:220px 220px 14px 14px}
-.ctaband{background:var(--cocoa);border-radius:22px;isolation:isolate}
-.ctaband .glow{z-index:-1;opacity:.7}
-.ctaband h2{font-weight:500}
-.owner-card{margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 1.3rem;border:1px dashed color-mix(in srgb,var(--brand) 55%,var(--line));border-radius:14px;background:#fff}
-.owner-card p{color:var(--muted);font-size:.92rem}.owner-card strong{color:var(--ink);font-family:var(--head);font-weight:500;font-size:1.05rem;display:block}
-.owner-card a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--brand);text-decoration:none;white-space:nowrap}
+/* chapters: dot — numeral — dot, as on the logo's rules */
+.head h2{font-weight:600;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.02}
+.head h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--blue-d);font-size:1.15em;padding:0 .05em}
+.head p{font-size:1.05rem}
+.chap{display:flex;align-items:center;gap:.8rem;font-family:var(--caps);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-bottom:1rem}
+.chap b{font-family:var(--head);font-size:1.15rem;font-weight:600;letter-spacing:.04em;color:var(--gold)}
+.chap::before,.chap::after{content:"";width:2.6rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.chap::before{display:none}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+
+/* order */
+.order{background:linear-gradient(180deg,#fff,var(--ivory))}
+.order .badge{background:var(--blue-l);color:var(--blue-d);border:1px solid #d7e4f2;font-family:var(--caps);font-size:.7rem;letter-spacing:.14em;padding:.45rem .9rem}
+.mi,.ofields,.card,.prod,.cform{border-radius:18px;border-color:var(--line)}
+.mi{background:#fff;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.mi:hover{transform:translateY(-2px);box-shadow:0 18px 36px -28px rgba(90,64,20,.5);border-color:var(--gold-l)}
+.mi h3{font-family:var(--head);font-weight:600;font-size:1.35rem}
+.mi .mic{background:var(--blue-l);color:var(--blue-d);border-radius:50%}
+.mi .price{color:var(--gold-d)}
+.mi .qty input{border-radius:12px}
+.ofields{background:#fff;box-shadow:0 30px 60px -44px rgba(90,64,20,.5)}
+.ofields h3{font-family:var(--head);font-size:1.6rem;font-weight:600}
+.ofields input,.ofields textarea,.cform input,.cform textarea{border-radius:12px;background:var(--ivory)}
+
+/* specialities */
+.card{background:#fff;padding:2.1rem;text-align:center}
+.card b{margin:0 auto 1.2rem;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--blue-l);color:var(--blue-d);box-shadow:0 0 0 1px #d7e4f2,0 0 0 6px #fff,0 0 0 7px var(--gold-l)}
+.card h3{font-size:1.55rem;font-weight:600}
+.hov:hover{border-color:var(--gold-l);box-shadow:0 26px 50px -32px rgba(90,64,20,.45)}
+
+/* menu */
+.prod{background:#fff;position:relative}
+.prod img,.prod .art{aspect-ratio:4/5;transition:transform 1.2s var(--ease)}.prod:hover img{transform:scale(1.05)}
+.prod div:not(.art){padding:1.2rem 1.3rem 1.4rem}
+.prod h3{font-size:1.4rem;font-weight:600}
+.prod .tag{position:absolute;top:.9rem;left:.9rem;background:rgba(255,255,255,.92);color:var(--gold-d);font-family:var(--caps);font-size:.6rem;letter-spacing:.18em;padding:.4rem .7rem;border-radius:999px;box-shadow:0 0 0 1px var(--gold-l)}
+.prod .art{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fff 0%,var(--blue-l) 55%,#dce8f4 100%);color:var(--blue-d);font-family:var(--script);font-style:normal;font-size:2.6rem;line-height:1;text-align:center;padding:1rem;position:relative}
+.prod .art::before{content:"";position:absolute;inset:12%;border:1px solid var(--gold-l);border-radius:50%}
+
+/* gallery */
+.gallery{background:var(--blue-l);color:var(--ink);position:relative;overflow:hidden;isolation:isolate}
+.gallery .head p{color:var(--muted)}
+.gallery .glow{display:none}
+.grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid figure{border-radius:999px 999px 18px 18px;box-shadow:0 26px 50px -34px rgba(60,80,110,.6)}
+.grid img{aspect-ratio:3/4}
+.grid figure:nth-child(even){margin-top:3rem}
+
+/* about */
+.about .pic{border-radius:999px 999px 22px 22px;box-shadow:0 0 0 10px #fff,0 0 0 11px var(--gold-l),0 40px 70px -40px rgba(90,64,20,.5)}
+
+/* closing band: a gold-ringed card with the seal on top */
+.ctaband{background:radial-gradient(80% 120% at 50% 0%,#fff,var(--ivory) 70%);color:var(--ink);border:1px solid var(--gold-l);border-radius:28px;padding:clamp(4.5rem,9vw,6rem) clamp(1.5rem,6vw,4rem) clamp(2.5rem,6vw,3.5rem);margin-top:3rem;overflow:visible;isolation:isolate}
+.ctaband .glow{display:none}
+.ctaband::before{content:"";position:absolute;left:50%;top:0;width:6.5rem;height:6.5rem;transform:translate(-50%,-50%);border-radius:50%;background:#fff url(assets/logo-a95362.jpg) center/cover;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold-l),0 18px 30px -16px rgba(90,64,20,.5)}
+.ctaband h2{font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem)}
+.ctaband h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--blue-d)!important;font-size:1.15em}
+.ctaband p{color:var(--muted);opacity:1}
+.ctaband .btn-primary{background:linear-gradient(135deg,#9a7224,#c99a45 45%,#e2bf78 60%,#b8892f);color:#fff;box-shadow:0 14px 30px -14px rgba(138,100,32,.7)}
+.ctaband .btn-ghost{color:var(--gold-d)}
+
+/* contact and owner card */
+.contact-box li span{font-family:var(--caps);letter-spacing:.2em;color:var(--gold-d)}
+.contact-box li a,.contact-box li p{font-family:var(--head);font-size:1.4rem;font-weight:600}
+.owner-card{margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 1.3rem;border:1px dashed var(--gold-l);border-radius:16px;background:#fff}
+.owner-card p{color:var(--muted);font-size:.92rem}.owner-card strong{color:var(--ink);font-family:var(--head);font-weight:600;font-size:1.2rem;display:block}
+.owner-card a{font-family:var(--caps);font-size:.68rem;letter-spacing:.2em;font-weight:600;color:var(--gold-d);text-decoration:none;white-space:nowrap}
 .owner-card a:hover{text-decoration:underline}
-footer{background:var(--cocoa);color:#b9b1a6;border:0}
-footer a{color:#f6efe6;text-decoration:none}footer a:hover{color:var(--brand)}
-@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.grid figure:nth-child(3){grid-column:1/-1}.grid figure:nth-child(3) img{aspect-ratio:16/9}.hmeta{display:none}}
-@media (prefers-reduced-motion:reduce){.js .intro{display:none}.mask i,.intro-t i{transform:none}.trust ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+
+/* footer: the seal and the motto */
+footer{background:#fff;color:var(--muted);border-top:1px solid var(--line);padding:3rem 0 3.5rem}
+footer .wrap{flex-direction:column;text-align:center;gap:1rem}
+.fseal{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold-l)}
+.motto{font-family:var(--caps);font-size:.72rem;letter-spacing:.38em;color:var(--gold-d)}.motto b{color:var(--blue);font-weight:400;margin:0 .6rem}
+footer a{color:var(--gold-d);text-decoration:none;font-family:var(--caps);font-size:.68rem;letter-spacing:.18em}footer a:hover{color:var(--ink)}
+.progress{background:linear-gradient(90deg,var(--gold),var(--blue))}
+
+@media (max-width:860px){
+  .hgrid{grid-template-columns:1fr}
+  .hvisual{width:min(86%,380px);margin-top:1rem}
+  .medal{left:-1.2rem;width:6rem}
+  .hmeta{display:none}
+  .grid{grid-template-columns:1fr 1fr}.grid figure:nth-child(even){margin-top:1.5rem}.grid figure:nth-child(3){grid-column:1/-1;width:60%;justify-self:center}
+  .wm b{font-size:.9rem}.wm em{font-size:1.25rem}.logo img{height:2.9rem;width:2.9rem}
+}
+@media (max-width:600px){.kicker{letter-spacing:.2em;gap:.55rem;font-size:.66rem}.kicker i{width:1.4rem}.hero h1{font-size:clamp(2.8rem,13vw,3.6rem)}.hfacts{gap:.4rem 1rem}}
+@media (prefers-reduced-motion:reduce){.js .intro{display:none}.mask i,.intro-t i{transform:none}.arch{clip-path:none}.medal{opacity:1;transform:none}.foil{animation:none}.trust ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>
-  <div class="intro-in"><div class="mono">M<span>D</span>S</div><p class="intro-l">Merchant&#39;s Dessert Studio</p>
-    <div class="intro-t"><span><i style="--w:0">Customize.</i></span> <span><i style="--w:1">Create.</i></span> <span><i style="--w:2">Celebrate.</i></span></div>
-    <div class="intro-bar"><i></i></div></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in"><div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" cx="100" cy="100" r="90"/></svg><img src="assets/logo-a95362.jpg" alt="" width="340" height="340"></div>
+    <p class="intro-t"><span><i style="--w:0">Customize</i></span><b>•</b><span><i style="--w:1">Create</i></span><b>•</b><span><i style="--w:2">Celebrate</i></span></p></div>
   <button class="intro-skip" type="button" tabindex="-1">Skip</button></div>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#home"><img src="assets/logo-a95362.jpg" alt="Merchant&#39;s Dessert Studio logo">Merchant&#39;s Dessert Studio</a>
+  <a class="logo" href="#home" aria-label="Merchant&#39;s Dessert Studio, home"><img src="assets/logo-a95362.jpg" alt="" width="53" height="53"><span class="wm" aria-hidden="true"><b>MERCHANT’S</b><em>Dessert Studio</em></span></a>
   <input type="checkbox" id="nv" class="nvt" aria-label="Toggle menu"><label for="nv" class="burger" aria-hidden="true"><span></span></label>
   <nav class="links" aria-label="Main"><a href="#order">Order</a><a href="#services">Services</a><a href="#products">Menu & products</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn btn-primary" href="#order">Order now</a>
 </div></header>
 <main>
-<style>@keyframes sw{0%{opacity:0}5.56%{opacity:1}33.33%{opacity:1}38.89%{opacity:0}100%{opacity:0}}</style><section id="home" class="hero"><div class="slides" aria-hidden="false"><div class="slide" style="animation:sw 18s linear infinite;animation-delay:0s"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Merchant&#39;s Dessert Studio — photo" fetchpriority="high"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:6s"><img src="assets/strawberry-jelly-cake-1707f8.jpg" alt="" loading="lazy"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:12s"><img src="assets/cheesecake-loaf-f0d593.webp" alt="" loading="lazy"></div></div>
-  <i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i>
-  <div class="wrap"><span class="eyebrow line rise" style="--d:1">Jamaica · Baked to order</span>
-      <h1 class="mask"><span><i style="--w:0">Custom</i></span> <span><i style="--w:1">desserts,</i></span> <span><i style="--w:2"><em>made</em></i></span> <span><i style="--w:3"><em>for you.</em></i></span></h1>
-      <p class="rise" style="--d:3">Cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holidays and every reason to celebrate.</p>
-      <div class="ctas rise" style="--d:4"><a class="btn btn-primary" href="#order">Order for Christmas</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div></div>
-  <div class="hmeta" aria-hidden="true"><b id="hnum">01</b><span class="hl"><i></i></span><span>03</span></div><span class="scrollcue" aria-hidden="true"></span></section>
+<style>@keyframes sw{0%{opacity:0}5.56%{opacity:1}33.33%{opacity:1}38.89%{opacity:0}100%{opacity:0}}</style><section id="home" class="hero"><div class="wrap hgrid">
+  <div class="htext">
+    <p class="kicker rise" style="--d:1"><i></i>Jamaica · Baked to order<i></i></p>
+    <h1 class="mask"><span><i style="--w:0"><span class="foil">Custom</span></i></span> <span><i style="--w:1"><span class="foil">desserts,</span></i></span><span class="scriptline"><span><i style="--w:3" class="script">made for you</i></span></span></h1>
+    <p class="lede rise" style="--d:4">Cheesecake loaves, strawberry cream cakes and celebration cakes for birthdays, holidays and every reason to celebrate. Tell us the occasion, and we’ll make it beautiful.</p>
+    <div class="ctas rise" style="--d:5"><a class="btn btn-primary" href="#order">Order for Christmas</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div>
+    <ul class="hfacts rise" style="--d:6"><li><b>Baked</b> to order</li><li><b>Pickup</b> or delivery</li><li><b>Custom</b> cakes</li></ul>
+  </div>
+  <div class="hvisual"><div class="arch"><div class="slides" aria-hidden="false"><div class="slide" style="animation:sw 18s linear infinite;animation-delay:0s"><img src="assets/strawberry-cheesecake-loaf-d8cc90.jpg" alt="Merchant&#39;s Dessert Studio — photo" fetchpriority="high"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:6s"><img src="assets/strawberry-jelly-cake-1707f8.jpg" alt="" loading="lazy"></div><div class="slide" style="animation:sw 18s linear infinite;animation-delay:12s"><img src="assets/cheesecake-loaf-f0d593.webp" alt="" loading="lazy"></div></div></div><img class="medal" src="assets/logo-a95362.jpg" alt="Merchant&#39;s Dessert Studio logo" width="136" height="136">
+    <div class="hmeta" aria-hidden="true"><b id="hnum">01</b><span class="hl"><i></i></span><span>03</span></div></div>
+</div></section>
 
 <!--s:trust-->
 <div class="trust" aria-label="What we bake"><div class="wrap"><ul><li>Cheesecake loaves</li><li>Strawberry jelly cream cakes</li><li>Banana bread</li><li>Custom celebration cakes</li><li>Baked to order in Jamaica</li><li>Call or WhatsApp us</li><li aria-hidden="true">Cheesecake loaves</li><li aria-hidden="true">Strawberry jelly cream cakes</li><li aria-hidden="true">Banana bread</li><li aria-hidden="true">Custom celebration cakes</li><li aria-hidden="true">Baked to order in Jamaica</li><li aria-hidden="true">Call or WhatsApp us</li></ul></div></div>
@@ -340,7 +434,7 @@ footer a{color:#f6efe6;text-decoration:none}footer a:hover{color:var(--brand)}
 <!--/s:about-->
 
 <!--s:cta-->
-<section id="cta" style="padding-bottom:0"><div class="wrap"><div class="ctaband rv"><i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i><h2>Make this Christmas <em style="color:#f1d9a6">a little sweeter</em></h2>
+<section id="cta" style="padding-bottom:0"><div class="wrap"><div class="ctaband rv"><i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i><h2>Make this Christmas <em>a little sweeter</em></h2>
     <p>Order by 20 December. Message us, call, or order online.</p><div class="ctas"><a class="btn btn-primary" href="#order">Order now</a><a class="btn btn-ghost" href="tel:8765987831">Call 876 598 7831</a></div></div></div></section>
 <!--/s:cta-->
 
@@ -352,7 +446,10 @@ footer a{color:#f6efe6;text-decoration:none}footer a:hover{color:var(--brand)}
     <div class="owner-card rv"><p><strong>Antoney, this part is for you</strong>Answer a few questions so Aaron can finish your website. It takes about 10 minutes.</p><a href="./?owner=1">Open your assistant →</a></div></div></section>
 <!--/s:contact-->
 </main>
-<footer><div class="wrap"><span>© 2026 Merchant&#39;s Dessert Studio · Jamaica</span><span style="display:flex;gap:1.2rem"><a href="./?owner=1">For the owner</a><a href="admin.html" rel="nofollow">Admin</a></span></div></footer>
+<footer><div class="wrap"><img class="fseal" src="assets/logo-a95362.jpg" alt="Merchant&#39;s Dessert Studio" width="88" height="88" loading="lazy">
+  <p class="motto">Customize<b>•</b>Create<b>•</b>Celebrate</p>
+  <span>© 2026 Merchant&#39;s Dessert Studio · Jamaica</span>
+  <span style="display:flex;gap:1.4rem"><a href="./?owner=1">For the owner</a><a href="admin.html" rel="nofollow">Admin</a></span></div></footer>
 <script>
 // Intro: once per visit, skippable, skipped for the owner's assistant links and reduced motion.
 (function () {
@@ -369,12 +466,12 @@ footer a{color:#f6efe6;text-decoration:none}footer a:hover{color:var(--brand)}
     if (!intro) return;
     if (fast) { intro.remove(); return; }
     intro.classList.add('out');
-    setTimeout(() => intro.remove(), 1000);
+    setTimeout(() => intro.remove(), 1500);
   }
   if (!intro || seen || quiet || q.has('owner') || q.has('start') || location.hash) return go(true);
   document.body.style.overflow = 'hidden';
   const release = () => { document.body.style.overflow = ''; };
-  const t = setTimeout(() => { release(); go(); }, 3300);
+  const t = setTimeout(() => { release(); go(); }, 4900);
   intro.addEventListener('click', () => { clearTimeout(t); release(); go(); });
   addEventListener('keydown', function k(e) { if (!done) { clearTimeout(t); release(); go(); } removeEventListener('keydown', k); });
 })();

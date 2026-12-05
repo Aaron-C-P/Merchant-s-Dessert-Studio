@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin Â· Merchant's Dessert Studio</title>
+<title>Admin · Merchant's Dessert Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,8 +69,8 @@ mark{background:#fde68a;border-radius:3px}
 <section class="login" id="login" hidden>
   <div class="card">
     <div class="kick" style="color:var(--gold)">Admin</div>
-    <h1 class="serif">Merchantâ€™s Dessert Studio</h1>
-    <p>Orders, the ownerâ€™s answers and the full assistant conversation, straight from the Google Sheet.</p>
+    <h1 class="serif">Merchant’s Dessert Studio</h1>
+    <p>Orders, the owner’s answers and the full assistant conversation, straight from the Google Sheet.</p>
     <form id="lf"><label for="key" class="kick" style="opacity:1">Admin password</label>
       <input id="key" type="password" autocomplete="current-password" required placeholder="Your admin password">
       <label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem"><input type="checkbox" id="remember" checked style="width:auto;min-height:0;margin:0"> Remember on this computer</label>
@@ -81,10 +81,10 @@ mark{background:#fde68a;border-radius:3px}
 
 <div id="app" hidden>
 <header><div class="wrap">
-  <div class="top"><div><div class="kick">Admin Â· live from the Google Sheet</div><h1 class="serif">Merchantâ€™s Dessert <em>Studio</em></h1></div>
+  <div class="top"><div><div class="kick">Admin · live from the Google Sheet</div><h1 class="serif">Merchant’s Dessert <em>Studio</em></h1></div>
     <div class="btns"><span class="status" id="status"></span>
       <label class="status" style="display:flex;gap:.35rem;align-items:center"><input type="checkbox" id="auto" checked> Auto-refresh</label>
-      <button id="refresh" type="button">â†» Refresh</button><a class="btn" id="sheet" target="_blank" rel="noopener">Open Sheet</a><button id="out" type="button">Sign out</button></div></div>
+      <button id="refresh" type="button">↻ Refresh</button><a class="btn" id="sheet" target="_blank" rel="noopener">Open Sheet</a><button id="out" type="button">Sign out</button></div></div>
   <div class="stats" id="stats"></div>
 </div></header>
 <main><div class="wrap grid">
@@ -105,13 +105,13 @@ mark{background:#fde68a;border-radius:3px}
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const fmt = (d) => { const t = new Date(d); return isNaN(t) ? esc(d) : t.toLocaleString('en-JM', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
-  const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (!(s >= 0)) return 'â€”'; if (s < 90) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' days ago'; };
+  const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (!(s >= 0)) return '—'; if (s < 90) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' days ago'; };
   let key = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '';
   let D = null, tab = 'answers', timer = 0;
   const F = { q: '', session: '', who: '', status: '', from: '', to: '', latest: true };
 
   async function load(quiet) {
-    $('#status').textContent = 'Loadingâ€¦';
+    $('#status').textContent = 'Loading…';
     try {
       const r = await fetch(C.inbox, { method: 'POST', body: new URLSearchParams({ form: 'admin', key }) });
       const j = await r.json();
@@ -125,7 +125,7 @@ mark{background:#fde68a;border-radius:3px}
       if (e.auth) { signOut(e.message); return false; }
       const c = JSON.parse(localStorage.getItem(CACHE) || 'null');
       if (c && !D) { D = c; render(); }
-      $('#status').textContent = (c ? 'Offline Â· showing the copy from ' + fmt(c.at) : 'Could not reach the Sheet') + (quiet ? '' : ' (' + e.message + ')');
+      $('#status').textContent = (c ? 'Offline · showing the copy from ' + fmt(c.at) : 'Could not reach the Sheet') + (quiet ? '' : ' (' + e.message + ')');
       return !!c;
     }
   }
@@ -137,7 +137,7 @@ mark{background:#fde68a;border-radius:3px}
   $('#lf').onsubmit = async (e) => {
     e.preventDefault();
     key = $('#key').value.trim();
-    $('#lerr').textContent = 'Checkingâ€¦';
+    $('#lerr').textContent = 'Checking…';
     $('#app').hidden = false; $('#login').hidden = true;
     if (await load()) { ($('#remember').checked ? localStorage : sessionStorage).setItem(KEY, key); start(); }
   };
@@ -166,10 +166,10 @@ mark{background:#fde68a;border-radius:3px}
     const orders = D.orders || [];
     const last = [...(D.conversation || []), ...(D.answers || [])].map((r) => r.Date).sort().pop();
     $('#stats').innerHTML = [
-      [orders.length, `orders Â· ${orders.filter((o) => o.Status === 'New').length} new`],
+      [orders.length, `orders · ${orders.filter((o) => o.Status === 'New').length} new`],
       [`${answered}/${qs.length}`, 'questions answered'],
       [(D.conversation || []).length, 'messages recorded'],
-      [last ? ago(last) : 'â€”', 'Antoney last active'],
+      [last ? ago(last) : '—', 'Antoney last active'],
       [A.agree ? 'Agreed' : A.plan ? 'Talking' : 'Not yet', 'payment plan'],
     ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
     renderWork(A, qs, answered);
@@ -190,18 +190,18 @@ mark{background:#fde68a;border-radius:3px}
       return { ...w, status, note };
     });
     $('#wsum').textContent = `${steps.filter((s) => s.status === 'done').length} of ${steps.length} steps done`;
-    $('#work').innerHTML = steps.map((s, n) => `<li class="${s.status}"><span class="n">${s.status === 'done' ? 'âœ“' : n + 1}</span><div><b>${esc(s.t)}</b><small>${esc(s.note)}</small></div></li>`).join('');
+    $('#work').innerHTML = steps.map((s, n) => `<li class="${s.status}"><span class="n">${s.status === 'done' ? '✓' : n + 1}</span><div><b>${esc(s.t)}</b><small>${esc(s.note)}</small></div></li>`).join('');
   }
   function renderFilters() {
     const f = $('#filters');
     const ss = sessions();
     const sel = (id, opts, val) => `<select data-f="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-    let h = `<input type="search" data-f="q" placeholder="Searchâ€¦" value="${esc(F.q)}">`;
+    let h = `<input type="search" data-f="q" placeholder="Search…" value="${esc(F.q)}">`;
     if (tab === 'answers' || tab === 'conversation') h += sel('session', [['', 'All phones / visits'], ...ss.map((s) => [s, 'Visit ' + s.slice(-6)])], F.session);
     if (tab === 'answers') h += `<label style="font-size:.85rem;display:flex;gap:.3rem;align-items:center"><input type="checkbox" data-f="latest" ${F.latest ? 'checked' : ''} style="min-height:0"> Latest answer only</label>`;
     if (tab === 'conversation') h += sel('who', [['', 'Everyone'], ['Owner', 'Antoney'], ['Assistant', 'Assistant']], F.who);
     if (tab === 'orders') h += sel('status', [['', 'Any status'], ...['New', 'Waiting for payment', 'Paid', 'Ready', 'Completed', 'Cancelled'].map((s) => [s, s])], F.status);
-    if (tab !== 'site') h += `<input type="date" data-f="from" value="${esc(F.from)}" aria-label="From"><input type="date" data-f="to" value="${esc(F.to)}" aria-label="To"><button type="button" id="csv">â‡© CSV</button>`;
+    if (tab !== 'site') h += `<input type="date" data-f="from" value="${esc(F.from)}" aria-label="From"><input type="date" data-f="to" value="${esc(F.to)}" aria-label="To"><button type="button" id="csv">⇩ CSV</button>`;
     h += '<span class="count" id="count"></span>';
     f.innerHTML = h;
     f.querySelectorAll('[data-f]').forEach((i) => {
@@ -222,7 +222,7 @@ mark{background:#fde68a;border-radius:3px}
     if (c) c.onclick = () => {
       const csv = [cols, ...rows.map((r) => cols.map((k) => r[k]))].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob(['ï»¿' + csv], { type: 'text/csv' }));
+      a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
       a.download = `mds-${tab}-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     };
@@ -246,7 +246,7 @@ mark{background:#fde68a;border-radius:3px}
       const d = new Date(r.Date).toDateString();
       const sep = d !== day ? `<div class="day">${esc(new Date(r.Date).toLocaleDateString('en-JM', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>` : '';
       day = d;
-      return `${sep}<div class="msg ${r.Who === 'Owner' ? 'o' : 'a'}">${hl(r.Message)}<small>${r.Who === 'Owner' ? 'Antoney' : 'Assistant'} Â· ${new Date(r.Date).toLocaleTimeString('en-JM', { hour: 'numeric', minute: '2-digit' })}</small></div>`;
+      return `${sep}<div class="msg ${r.Who === 'Owner' ? 'o' : 'a'}">${hl(r.Message)}<small>${r.Who === 'Owner' ? 'Antoney' : 'Assistant'} · ${new Date(r.Date).toLocaleTimeString('en-JM', { hour: 'numeric', minute: '2-digit' })}</small></div>`;
     }).join('')}</div>`;
     const c = $('#view .chat'); c.scrollTop = c.scrollHeight;
   }
@@ -257,7 +257,7 @@ mark{background:#fde68a;border-radius:3px}
     table(rows, cols, (c, r) => c === 'Date' ? fmt(r.Date) : c === 'Status' ? `<span class="tag ${r.Status === 'Completed' || r.Status === 'Paid' ? 'ok' : r.Status === 'New' ? 'warn' : ''}">${esc(r.Status)}</span>` : c === 'Phone' ? `<a href="https://wa.me/${esc(String(r.Phone).replace(/\D/g, '').replace(/^(?=876)/, '1'))}" target="_blank" rel="noopener">${hl(r.Phone)}</a>` : hl(r[c]));
   }
   function vSite() {
-    const menu = (D.menu || []).map((m) => ({ What: 'Menu Â· ' + m.name, Value: (m.price ? 'J$' + m.price.toLocaleString('en-US') : 'Price on request') + (m.soldOut ? ' Â· Sold out' : '') }));
+    const menu = (D.menu || []).map((m) => ({ What: 'Menu · ' + m.name, Value: (m.price ? 'J$' + m.price.toLocaleString('en-US') : 'Price on request') + (m.soldOut ? ' · Sold out' : '') }));
     const set = Object.entries(D.settings || {}).map(([k, v]) => ({ What: k, Value: v }));
     const rows = [...menu, ...set].filter(hit);
     setRows(rows, ['What', 'Value']);
