@@ -54,4 +54,8 @@ Everything is stored in **one Google Sheet**, which has these tabs:
 
 The total and the plans are in `owner/config.js` under `payment`. They are currently J$60,000, inside the J$45,000–75,000 quote. Change them there and push.
 
+## Brought into The Webber
+
+This site was the first full import into The Webber. Webber was given only its link, read the HTML and CSS (no vision model looking at screenshots), and rebuilt the same layout, sections, menu and photos as a Webber site that can be edited. Earlier attempts only guessed at the layout. A business with a fixed site can bring it in the same way and manage it from then on.
+
 Built with The Webber.
